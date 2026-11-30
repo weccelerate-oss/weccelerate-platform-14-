@@ -190,7 +190,7 @@ export const servicesHe: Service[] = [
     isPremium: false,
     imageSrc: '/images/investors-hero.png',
     fullContent: {
-      intro: 'חוסכים לכם כ-80% מפעולת הסינון. מיזמים שעברו אקסלרציה מלאה, מוכנים להשקעה ומותאמים לתחומים שלכם.',
+      intro: 'מיזמים שעברו אקסלרציה מלאה, מוכנים להשקעה ומותאמים לתחומים שלכם.',
       sections: [
         {
           title: 'סינון חכם שחוסך זמן',
@@ -224,7 +224,7 @@ export const servicesHe: Service[] = [
     id: 'investor-preparation',
     title: 'מעטפת הכנה למשקיעים',
     shortDescription:
-      'תיכנסו לפגישת המשקיעים עם ביטחון מלא. סימולציות, תרגול Pitch, הכנה ל-100 השאלות הקשות וחיבור ישיר למשקיעים רלוונטיים.',
+      'היכנסו לפגישת המשקיעים מוכנים. סימולציות, תרגול Pitch, הכנה לשאלות הקשות וחיבור ישיר למשקיעים רלוונטיים.',
     isPremium: false,
     imageSrc: '/images/investor-prep-hero.png',
     fullContent: {
@@ -241,7 +241,7 @@ export const servicesHe: Service[] = [
           image: '/images/investor-prep-elevator.png',
         },
         {
-          title: 'הכנה ל-100 השאלות הקשות',
+          title: 'הכנה לשאלות הקשות',
           text: 'תהיו מוכנים לכל שאלה שמשקיע יזרוק עליכם. מאגר של 100 שאלות לפי נושאים וקטגוריות — עם תשובות מוכנות שמראות שאתם שולטים בחומר.',
           image: '/images/investor-prep-questions.png',
         },
@@ -435,7 +435,7 @@ export const servicesEn: Service[] = [
     isPremium: false,
     imageSrc: '/images/investors-hero.png',
     fullContent: {
-      intro: 'We save you ~80% of the screening process. Accelerated ventures, investment-ready and matched to your domain.',
+      intro: 'Accelerated ventures, investment-ready and matched to your domain.',
       sections: [
         {
           title: 'Smart Screening That Saves Time',
@@ -469,7 +469,7 @@ export const servicesEn: Service[] = [
     id: 'investor-preparation',
     title: 'Investor Preparation Package',
     shortDescription:
-      'Walk into investor meetings with full confidence. Simulations, pitch practice, preparation for the 100 toughest questions and direct connections to relevant investors.',
+      'Walk into investor meetings prepared. Simulations, pitch practice, preparation for the toughest questions and direct connections to relevant investors.',
     isPremium: false,
     imageSrc: '/images/investor-prep-hero.png',
     fullContent: {

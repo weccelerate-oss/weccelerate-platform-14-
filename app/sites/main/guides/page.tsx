@@ -252,7 +252,7 @@ export default async function GuidesHubPage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-7 py-3.5 text-base font-bold rounded-xl shadow-lg shadow-[#c8a951]/20 hover:shadow-xl hover:shadow-[#c8a951]/30 transition-all"
               >
-                שיחת הכרות ללא עלות
+                שיחת הכרות
                 <ArrowLeft className="w-5 h-5" />
               </Link>
             </div>

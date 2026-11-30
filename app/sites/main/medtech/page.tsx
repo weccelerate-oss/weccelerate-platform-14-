@@ -10,7 +10,7 @@ import { LeadFormSection } from '@/components/forms/LeadFormSection';
 export const metadata: Metadata = constructMetadata({
   title: 'מסלול MedTech | Medical Accelerator',
   description:
-    'מסלול MedTech של WeCcelerate (וויסלרייט) בשותפות עם לאומית שירותי בריאות: חוות דעת רפואיות, ליווי רגולטורי, מחקר שוק ופיילוט ליזמים בתחום הבריאות. שיחת היכרות חינם.',
+    'מסלול MedTech של WeCcelerate (וויסלרייט) בשותפות עם לאומית שירותי בריאות: חוות דעת רפואיות, ליווי רגולטורי, מחקר שוק ופיילוט ליזמים בתחום הבריאות.',
   keywords: [
     'Medical Accelerator',
     'Medical Accelerator Israel',

@@ -410,7 +410,7 @@ export default async function GuideDetailPageEn({ params }: { params: Promise<Pa
             <div className="relative z-10">
               <h2 className="mb-3 text-2xl md:text-3xl font-bold text-white">{guide.ctaLabel}</h2>
               <p className="mb-6 text-white/70 leading-relaxed">
-                The WeCcelerate team has supported ventures launched that collectively significant capital raised. Start with a free introductory call.
+                Start with an introductory call with the WeCcelerate team.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link

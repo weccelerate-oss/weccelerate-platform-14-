@@ -90,7 +90,7 @@ const metaMap: Record<string, { title: string; description: string; keywords: st
   'investor-preparation': {
     title: 'הכנה לפגישת משקיעים ו-Pitch | WeCcelerate',
     description:
-      'תיכנסו לפגישת המשקיעים עם ביטחון מלא. סימולציות, תרגול Pitch, הכנה ל-100 השאלות הקשות וחיבור ישיר למשקיעים רלוונטיים.',
+      'היכנסו לפגישת המשקיעים מוכנים. סימולציות, תרגול Pitch, הכנה לשאלות הקשות וחיבור ישיר למשקיעים רלוונטיים.',
     keywords: [
       'הכנה למשקיעים',
       'Pitch Deck',

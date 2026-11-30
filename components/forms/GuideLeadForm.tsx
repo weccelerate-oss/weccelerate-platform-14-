@@ -35,7 +35,7 @@ const BY_CATEGORY: Record<string, GuideCta> = {
     service: 'business-consulting',
     servicePath: '/services/business-consulting',
     heading: 'רוצים לדבר על הרעיון שלכם?',
-    sub: 'שיחת היכרות חינם עם יועץ. נבין יחד מה השלב, מה חסר ומה הצעד הבא.',
+    sub: 'שיחת היכרות עם יועץ. נבין יחד מה השלב, מה חסר ומה הצעד הבא.',
     midHeading: 'יש לכם רעיון בשלב הזה? דברו איתנו',
   },
   fundraising: {
@@ -43,7 +43,7 @@ const BY_CATEGORY: Record<string, GuideCta> = {
     service: 'investors',
     servicePath: '/services/investors',
     heading: 'מתכוננים לגיוס?',
-    sub: 'שיחת היכרות חינם על המצגת, המודל והמשקיעים שמתאימים לשלב שלכם.',
+    sub: 'שיחת היכרות על המצגת, המודל והמשקיעים שמתאימים לשלב שלכם.',
     midHeading: 'רוצים חוות דעת על הגיוס שלכם?',
   },
   'product-development': {
@@ -51,7 +51,7 @@ const BY_CATEGORY: Record<string, GuideCta> = {
     service: 'digital-product',
     servicePath: '/services/digital-product',
     heading: 'צריכים לבנות את המוצר?',
-    sub: 'שיחת היכרות חינם על ה-MVP, הטכנולוגיה והצוות שמתאימים לרעיון.',
+    sub: 'שיחת היכרות על ה-MVP, הטכנולוגיה והצוות שמתאימים לרעיון.',
     midHeading: 'רוצים לדבר על המוצר שלכם?',
   },
   medtech: {
@@ -59,7 +59,7 @@ const BY_CATEGORY: Record<string, GuideCta> = {
     service: 'medtech-leumit',
     servicePath: '/services/medtech-leumit',
     heading: 'מיזם רפואי? יש לנו מסלול ייעודי',
-    sub: 'שיחת היכרות חינם על המסלול עם לאומית שירותי בריאות, הרגולציה והפיילוט.',
+    sub: 'שיחת היכרות על המסלול עם לאומית שירותי בריאות, הרגולציה והפיילוט.',
     midHeading: 'מיזם רפואי? דברו איתנו על המסלול',
   },
   regulatory: {
@@ -67,7 +67,7 @@ const BY_CATEGORY: Record<string, GuideCta> = {
     service: 'medtech-leumit',
     servicePath: '/services/medtech-leumit',
     heading: 'צריכים ליווי ברגולציה?',
-    sub: 'שיחת היכרות חינם על הדרך הרגולטורית שמתאימה למוצר שלכם.',
+    sub: 'שיחת היכרות על הדרך הרגולטורית שמתאימה למוצר שלכם.',
     midHeading: 'שאלה על רגולציה? דברו איתנו',
   },
   comparison: {
@@ -75,7 +75,7 @@ const BY_CATEGORY: Record<string, GuideCta> = {
     service: 'business-consulting',
     servicePath: '/services/business-consulting',
     heading: 'לא בטוחים מה מתאים לכם?',
-    sub: 'שיחת היכרות חינם. נעזור לכם להבין איזה מסלול נכון למיזם.',
+    sub: 'שיחת היכרות. נעזור לכם להבין איזה מסלול נכון למיזם.',
     midHeading: 'רוצים עזרה בבחירה?',
   },
 };

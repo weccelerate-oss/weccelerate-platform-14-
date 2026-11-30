@@ -260,15 +260,14 @@ export default function FundingGuidePillar() {
  <section className="mt-12 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 p-10 text-center text-white">
  <h2 className="mb-3 text-2xl font-bold md:text-3xl">מוכנים לגיוס הון?</h2>
  <p className="mb-6 text-lg opacity-90">
- שיחת הכרות 30 דקות — נבחן את שלב המיזם, נמליץ על מסלול גיוס, ונחבר אליך בהיכרויות חמות.
- ללא עלות.
+ בשיחת הכרות נבחן את שלב המיזם ונחשוב יחד על מסלול הגיוס שמתאים לו.
  </p>
  <div className="flex flex-wrap justify-center gap-3">
  <Link
  href="/contact"
  className="rounded-lg bg-white px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100"
  >
- שיחת הכרות חינם →
+ שיחת הכרות →
  </Link>
  <Link
  href="/services/investor-preparation"

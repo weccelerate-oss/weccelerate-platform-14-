@@ -177,27 +177,10 @@ export function InvestorsContent() {
         />
         <div className="absolute inset-0 bg-[#0d1321]/85 z-[1]" />
         <div className="container-corporate relative z-10 text-center">
-          <h2 id="network-heading" className="heading-1 text-white mb-12">
+          <h2 id="network-heading" className="heading-1 text-white mb-6">
             {t('investors.network.title')}
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div>
-              <p className="text-4xl font-bold text-white">50+</p>
-              <p className="text-sm text-white/60 mt-1">{t('investors.network.vcs')}</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-white">200+</p>
-              <p className="text-sm text-white/60 mt-1">{t('investors.network.angels')}</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-white">$50M+</p>
-              <p className="text-sm text-white/60 mt-1">{t('investors.network.raised')}</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-white">85%</p>
-              <p className="text-sm text-white/60 mt-1">{t('investors.network.success')}</p>
-            </div>
-          </div>
+          <p className="mx-auto max-w-2xl text-lg text-white/70">{t('investors.network.text')}</p>
         </div>
       </section>
 
