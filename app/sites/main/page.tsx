@@ -197,8 +197,12 @@ async function getSuccessStoriesFromDB() {
 // =============================================================================
 
 export const metadata: Metadata = constructMetadata({
-  title: 'WeCcelerate (וויסלרייט) | Venture Builder & MedTech Accelerator Israel',
-  description: 'WeCcelerate (וויסלרייט) — Venture Builder ישראלי. בונים ומאיצים סטארטאפים ב-MedTech, AI, SaaS ו-Consumer. ליווי מלא מהרעיון ועד האקזיט.',
+  // Hebrew category phrase first: on 30.11.2026 both StartPlan and TARGO led their home <title>
+  // with "חברת ייעוץ לסטארטאפים" while ours was brand + English only, and we had no page-1
+  // result for "ליווי סטארטאפים" / "ייעוץ לסטארטאפים". Brand, Hebrew name and "Venture Builder"
+  // stay in the title: the home page held #2 for "venture builder ישראל" on the same day.
+  title: 'ליווי סטארטאפים ויזמים | WeCcelerate (וויסלרייט) – Venture Builder',
+  description: 'WeCcelerate (וויסלרייט) מלווה סטארטאפים, מיזמים ויזמים משלב הרעיון: ייעוץ עסקי, תוכנית עסקית, פיתוח מוצר, שיווק והכנה לגיוס. Venture Builder ומאיץ סטארטאפים בתל אביב, עם מסלול MedTech בשיתוף לאומית.',
   siteKey: 'main',
   path: '/',
   keywords: [

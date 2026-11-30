@@ -9,7 +9,7 @@ import { SERVICE_FAQS } from '@/lib/services-faqs';
 // =============================================================================
 
 export const metadata: Metadata = constructMetadata({
- title: 'ייעוץ עסקי לסטארטאפים ויזמים | WeCcelerate',
+ title: 'ייעוץ לסטארטאפים: ייעוץ עסקי וליווי ליזמים | WeCcelerate',
  description:
  'ייעוץ עסקי מלא ליזמים — תוכנית עסקית, מחקר שוק, תוכנית פיננסית ותקציר מנהלים. בונים את היסודות לגיוס הון והצלחה עסקית.',
  keywords: [

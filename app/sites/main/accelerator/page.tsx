@@ -28,7 +28,7 @@ const URL = `${SITE_CONFIG.url}${PATH}`;
 const TITLE = 'אקסלרטור לסטארטאפים בישראל';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'אקסלרטור לסטארטאפים בישראל: מה זה ואיך בוחרים | WeCcelerate',
+  title: 'אקסלרטור ומאיץ סטארטאפים בישראל: איך בוחרים | WeCcelerate',
   description:
     'מה זה אקסלרטור לסטארטאפים, מה ההבדל בינו לבין חממה ו-Venture Builder, איך בוחרים מאיץ, ומה כולל הליווי של WeCcelerate ליזמים בישראל.',
   keywords: [

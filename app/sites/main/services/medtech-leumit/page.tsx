@@ -9,7 +9,7 @@ import { SERVICE_FAQS } from '@/lib/services-faqs';
 // =============================================================================
 
 export const metadata: Metadata = constructMetadata({
- title: 'מסלול MedTech עם לאומית — מאיץ רפואי | WeCcelerate',
+ title: 'מאיץ רפואי למיזמי MedTech בשיתוף לאומית | WeCcelerate',
  description:
  'המסלול היוקרתי למיזמים רפואיים בשיתוף לאומית שירותי בריאות. חוות דעת מרופאים מומחים, ליווי רגולטורי מלא וסקירות שוק לסטארטאפים בשלבים מוקדמים.',
  keywords: [
