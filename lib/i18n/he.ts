@@ -437,7 +437,7 @@ const heCore: Record<string, string> = {
   'service.consulting.tag': 'Business Consulting',
   'service.consulting.title': 'ייעוץ עסקי ואסטרטגי',
   'service.consulting.title.line1': 'ייעוץ עסקי',
-  'service.consulting.title.line2': 'ואסטרטגי',
+  'service.consulting.title.line2': 'לסטארטאפים ויזמים',
   'service.consulting.subtitle': 'תדעו בדיוק לאן אתם הולכים — תוכנית עסקית חדה, מודל פיננסי שמשכנע משקיעים ומצגת שגורמת להם להוציא צ׳ק.',
 
   // Physical Product
@@ -451,8 +451,8 @@ const heCore: Record<string, string> = {
   // Digital Product
   'service.digital.tag': 'Digital Product Development',
   'service.digital.title': 'פיתוח מוצר דיגיטלי',
-  'service.digital.title.line1': 'פיתוח מוצר',
-  'service.digital.title.line2': 'דיגיטלי',
+  'service.digital.title.line1': 'פיתוח אפליקציות',
+  'service.digital.title.line2': 'ומוצר דיגיטלי',
   'service.digital.subtitle': 'תשיקו אפליקציה או מערכת שמשתמשים אוהבים — מעיצוב שמנצח, דרך קוד יציב, ועד הורדות בחנויות ומשתמשים אמיתיים.',
 
   // MedTech

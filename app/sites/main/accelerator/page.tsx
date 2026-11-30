@@ -25,7 +25,7 @@ export const revalidate = 86400;
 
 const PATH = '/accelerator';
 const URL = `${SITE_CONFIG.url}${PATH}`;
-const TITLE = 'אקסלרטור לסטארטאפים בישראל';
+const TITLE = 'אקסלרטור ומאיץ סטארטאפים בישראל';
 
 export const metadata: Metadata = constructMetadata({
   title: 'אקסלרטור ומאיץ סטארטאפים בישראל: איך בוחרים | WeCcelerate',
