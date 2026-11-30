@@ -16,6 +16,7 @@ import { GUIDES } from '@/lib/seo/guides-catalog';
 import { GUIDES_EN } from '@/lib/seo/guides-catalog-en';
 import { guideFigures } from '@/lib/seo/guide-schema';
 import { TEAM_SLUGS } from '@/lib/seo/founders';
+import { MERGED_GUIDE_SLUGS } from '@/lib/seo/guide-redirects';
 
 // =============================================================================
 // STATIC PAGES
@@ -106,7 +107,7 @@ async function getDynamicContent() {
         // David's agent-written guides. Without these entries the articles are
         // invisible to Google/LLM crawlers — no other page links to them.
         prisma.generatedGuide.findMany({
-          where: { status: 'published' },
+          where: { status: 'published', slug: { notIn: MERGED_GUIDE_SLUGS } },
           select: { slug: true, updatedAt: true },
         }),
       ]);

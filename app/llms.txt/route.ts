@@ -12,6 +12,7 @@ import { prisma } from '@/lib/db';
 import { LLMS_BASE } from '@/lib/seo/llms-base';
 import { GUIDES, type GuideSource } from '@/lib/seo/guides-catalog';
 import { GUIDES_EN } from '@/lib/seo/guides-catalog-en';
+import { MERGED_GUIDE_SLUGS } from '@/lib/seo/guide-redirects';
 
 export const revalidate = 3600; // re-render at most hourly
 
@@ -42,7 +43,7 @@ export async function GET() {
   let dynamicSection = '';
   try {
     const guides = await prisma.generatedGuide.findMany({
-      where: { status: 'published' },
+      where: { status: 'published', slug: { notIn: MERGED_GUIDE_SLUGS } },
       orderBy: { publishedAt: 'desc' },
       select: { slug: true, titleHe: true, titleEn: true, metaDescription: true, publishedAt: true },
     });

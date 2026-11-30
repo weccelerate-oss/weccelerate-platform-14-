@@ -8,6 +8,7 @@ import {
   type GuideCategory,
 } from '@/lib/seo/guides-catalog';
 import { prisma } from '@/lib/db';
+import { MERGED_GUIDE_SLUGS } from '@/lib/seo/guide-redirects';
 
 export const revalidate = 86400;
 
@@ -28,7 +29,7 @@ interface AgentGuide {
 async function getAgentGuides(): Promise<AgentGuide[]> {
   try {
     return await prisma.generatedGuide.findMany({
-      where: { status: 'published' },
+      where: { status: 'published', slug: { notIn: MERGED_GUIDE_SLUGS } },
       orderBy: { publishedAt: 'desc' },
       select: {
         slug: true,

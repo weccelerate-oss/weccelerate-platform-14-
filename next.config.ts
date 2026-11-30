@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MERGED_GUIDES } from "./lib/seo/guide-redirects";
 
 const nextConfig: NextConfig = {
   // Image optimization
@@ -94,6 +95,8 @@ const nextConfig: NextConfig = {
         // Linked from the daily content brief (2026-10-18); the real page is medtech-leumit.
         ['/services/medtech', '/services/medtech-leumit'],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Guides merged into a stronger guide on the same intent (see lib/seo/guide-redirects.ts).
+      ...Object.entries(MERGED_GUIDES).map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 

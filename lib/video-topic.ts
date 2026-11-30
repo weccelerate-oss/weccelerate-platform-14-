@@ -10,6 +10,7 @@
 
 import { prisma } from '@/lib/db';
 import { GUIDES } from '@/lib/seo/guides-catalog';
+import { MERGED_GUIDE_SLUGS } from '@/lib/seo/guide-redirects';
 
 export type VideoTopic = 'medtech' | 'fundraising' | 'product-development' | 'startup-basics';
 
@@ -55,7 +56,7 @@ export async function relatedGuides(topic: VideoTopic, videoText: string, limit 
 
   try {
     const generated = await prisma.generatedGuide.findMany({
-      where: { status: 'published', category: { in: cats } },
+      where: { status: 'published', category: { in: cats }, slug: { notIn: MERGED_GUIDE_SLUGS } },
       select: { slug: true, titleHe: true },
       orderBy: { publishedAt: 'desc' },
       take: 60,
