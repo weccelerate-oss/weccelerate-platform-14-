@@ -823,6 +823,8 @@ function Footer() {
       // Direct links to highest-traffic guides — boosts internal PageRank
       // by giving Google strong site-wide signals on the most commercial
       // pages. Order: highest-volume keyword first.
+      { name: t('footer.guideHaveIdea'), href: en ? guidesHub : '/guides/yesh-li-rayon-le-startup' },
+      { name: t('footer.guideStartupSupport'), href: en ? guidesHub : '/guides/livui-startupim' },
       { name: t('footer.guideStartVenture'), href: en ? guidesHub : '/guides/eich-lehakim-mizam' },
       { name: t('footer.guideRaiseInvestors'), href: en ? '/en/guides/raise-funding-israel' : '/guides/eich-mgayisim-mashkim' },
       { name: t('footer.guideMedtechTrack'), href: en ? '/en/guides/medtech-startup-israel' : '/guides/eich-lehakim-startup-refui' },

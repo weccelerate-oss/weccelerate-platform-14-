@@ -134,6 +134,8 @@ const heCore: Record<string, string> = {
   'footer.blog': 'בלוג',
   'footer.videos': 'פודקאסטים וראיונות',
   'footer.guides': 'מדריכים',
+  'footer.guideHaveIdea': 'יש לי רעיון לסטארטאפ',
+  'footer.guideStartupSupport': 'ליווי סטארטאפים',
   'footer.guideStartVenture': 'איך להקים מיזם',
   'footer.guideRaiseInvestors': 'איך מגייסים משקיעים',
   'footer.guideMedtechTrack': 'מסלול MedTech עם לאומית',

@@ -134,6 +134,8 @@ const enCore: Record<string, string> = {
   'footer.blog': 'Blog',
   'footer.videos': 'Videos',
   'footer.guides': 'Guides',
+  'footer.guideHaveIdea': 'I have a startup idea',
+  'footer.guideStartupSupport': 'Startup support',
   'footer.guideStartVenture': 'How to start a venture',
   'footer.guideRaiseInvestors': 'How to raise from investors',
   'footer.guideMedtechTrack': 'MedTech track with Leumit',
