@@ -12,7 +12,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Linkedin,
-  Users,
   Award,
   Star,
   Youtube,
@@ -93,50 +92,6 @@ function Monogram({ name }: { name: string }) {
     </div>
   );
 }
-
-const coreTeam: TeamMember[] = [
-  {
-    id: 'tomer',
-    name: '\u05EA\u05D5\u05DE\u05E8',
-    nameEn: 'Tomer',
-    role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
-    roleEn: 'Core Team',
-    bio: '\u05DC\u05D9\u05D5\u05D5\u05D9 \u05E1\u05D8\u05D0\u05E8\u05D8\u05D0\u05E4\u05D9\u05DD \u05DE\u05D4\u05D0\u05E4\u05D9\u05D5\u05DF \u05D4\u05E8\u05D0\u05E9\u05D5\u05E0\u05D9 \u05D5\u05E2\u05D3 \u05D4\u05E9\u05E7\u05D4 \u05D1\u05E9\u05D5\u05E7.',
-  },
-  {
-    id: 'meital',
-    name: '\u05DE\u05D9\u05D8\u05DC',
-    nameEn: 'Meital',
-    role: '\u05E4\u05D9\u05E0\u05E0\u05E1\u05D9\u05DD',
-    roleEn: 'Finance',
-    bio: '\u05E0\u05D9\u05D4\u05D5\u05DC \u05E4\u05D9\u05E0\u05E0\u05E1\u05D9, \u05EA\u05E7\u05E6\u05D9\u05D1 \u05D5\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05DC\u05DB\u05DC\u05D9 \u05DC\u05DE\u05D9\u05D6\u05DE\u05D9\u05DD.',
-    credentials: ['\u05E4\u05D9\u05E0\u05E0\u05E1\u05D9\u05DD'],
-  },
-  {
-    id: 'susan',
-    name: '\u05E1\u05D5\u05D6\u05DF \u05D4\u05DC\u05E4\u05E8\u05D8',
-    nameEn: 'Susan Halperlt',
-    role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
-    roleEn: 'Core Team',
-    bio: '\u05DE\u05D5\u05DE\u05D7\u05D9\u05EA \u05D1\u05E4\u05D9\u05EA\u05D5\u05D7 \u05E2\u05E1\u05E7\u05D9 \u05D1\u05D9\u05E0\u05DC\u05D0\u05D5\u05DE\u05D9 \u05D5\u05D9\u05E6\u05D9\u05E8\u05EA \u05E9\u05D5\u05EA\u05E4\u05D5\u05D9\u05D5\u05EA \u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9\u05D5\u05EA.',
-  },
-  {
-    id: 'amir-shaul',
-    name: '\u05D0\u05DE\u05D9\u05E8 \u05E9\u05D0\u05D5\u05DC',
-    nameEn: 'Amir Shaul',
-    role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
-    roleEn: 'Core Team',
-    bio: '\u05E0\u05D9\u05E1\u05D9\u05D5\u05DF \u05D1\u05E0\u05D9\u05D4\u05D5\u05DC \u05DE\u05D5\u05E6\u05E8 \u05D5\u05DC\u05D9\u05D5\u05D5\u05D9 \u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9 \u05DC\u05E1\u05D8\u05D0\u05E8\u05D8\u05D0\u05E4\u05D9\u05DD.',
-  },
-  {
-    id: 'dani-topaz',
-    name: '\u05D3\u05E0\u05D9 \u05D8\u05D5\u05E4\u05D6',
-    nameEn: 'Dani Topaz',
-    role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
-    roleEn: 'Core Team',
-    bio: '\u05DE\u05D5\u05DE\u05D7\u05D4 \u05D1\u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9\u05D4 \u05E2\u05E1\u05E7\u05D9\u05EA \u05D5\u05D7\u05D9\u05D1\u05D5\u05E8 \u05DC\u05E9\u05D5\u05E7.',
-  },
-];
 
 const ecosystemPartners = [
   {
@@ -296,7 +251,7 @@ export default function TeamContent() {
                       src={member.image}
                       alt={member.name}
                       fill
-                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      className="object-cover"
                       itemProp="image"
                     />
                   ) : (
@@ -336,59 +291,6 @@ export default function TeamContent() {
                     ))}
                   </ul>
                 )}
-                <meta itemProp="alternateName" content={member.nameEn} />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Core Team */}
-      <section className="section-padding bg-[#070b1e]" aria-labelledby="core-team-heading">
-        <div className="container-corporate">
-          <div className="flex items-center gap-3 mb-2">
-            <Users className="w-6 h-6 text-[#c8a951]" />
-            <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider">
-              {t('team.core.tag')}
-            </span>
-          </div>
-          <h2 id="core-team-heading" className="heading-1 text-white mb-4">
-            {t('team.core.title')}
-          </h2>
-          <p className="body-large text-white/60 max-w-2xl mb-12">
-            {t('team.core.text')}
-          </p>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
-            {coreTeam.map((member) => (
-              <article
-                key={member.id}
-                className="group text-center"
-                itemScope
-                itemType="https://schema.org/Person"
-              >
-                <div className="relative aspect-square mb-4 overflow-hidden bg-white/[0.05] mx-auto max-w-[200px]">
-                  {member.image ? (
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                      itemProp="image"
-                    />
-                  ) : (
-                    <Monogram name={member.name} />
-                  )}
-                </div>
-                <h3 className="text-base font-semibold text-white" itemProp="name">
-                  {member.name}
-                </h3>
-                <p className="text-sm text-[#c8a951] font-medium mb-1" itemProp="jobTitle">
-                  {member.role}
-                </p>
-                <p className="text-xs text-white/40" itemProp="description">
-                  {member.bio}
-                </p>
                 <meta itemProp="alternateName" content={member.nameEn} />
               </article>
             ))}
