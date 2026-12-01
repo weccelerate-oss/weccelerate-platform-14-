@@ -95,7 +95,7 @@ function Monogram({ name }: { name: string }) {
 
 // FOMO (פומו) is the group's marketing subsidiary — Maor, 2026-12-01.
 // Role/description come from i18n (roleKey/textKey) so they translate.
-const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string; logo?: string }[] = [
+const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string; logo?: string; /** Padding inside the logo plate; tall or square marks need less than wide wordmarks. */ logoPad?: string }[] = [
   {
     name: 'FOMO (פומו)',
     nameEn: 'FOMO',
@@ -103,6 +103,7 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     textKey: 'team.partner.fomo.text',
     url: 'https://fomo7.co.il/',
     logo: '/images/partners/fomo.webp',
+    logoPad: 'p-2.5',
   },
   {
     name: 'Firefly',
@@ -111,6 +112,7 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     textKey: 'team.partner.firefly.text',
     url: 'https://firefly-tec.com/',
     logo: '/images/partners/firefly.png',
+    logoPad: 'p-3',
   },
   {
     name: '\u05DC\u05D0\u05D5\u05DE\u05D9\u05EA \u05E9\u05D9\u05E8\u05D5\u05EA\u05D9 \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA',
@@ -124,7 +126,8 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     name: '\u05D4\u05E8\u05E6\u05D5\u05D2 \u05E4\u05D5\u05E7\u05E1 \u05E0\u05D0\u05DE\u05DF',
     nameEn: 'Herzog Fox & Neeman',
     url: 'https://herzoglaw.co.il/he/',
-    logo: '/images/logos/herzog-fox-neeman.webp',
+    logo: '/images/partners/herzog.png',
+    logoPad: 'p-4',
     role: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9',
     description: '\u05DC\u05D9\u05D5\u05D5\u05D9 \u05DE\u05E9\u05E4\u05D8\u05D9 \u2014 \u05D4\u05E1\u05DB\u05DE\u05D9 \u05D4\u05E9\u05E7\u05E2\u05D4, IP \u05D5\u05E8\u05D2\u05D5\u05DC\u05E6\u05D9\u05D4.',
   },
@@ -354,13 +357,13 @@ export default function TeamContent() {
                 className="border border-white/[0.06] bg-white/[0.03] p-8 hover:border-[#c8a951]/40 transition-colors"
               >
                 {partner.logo && (
-                  <div className="relative mb-6 h-24 w-full overflow-hidden bg-white">
+                  <div className="relative mb-6 h-28 w-full overflow-hidden bg-white">
                     <Image
                       src={partner.logo}
                       alt={`${partner.nameEn} logo`}
                       fill
                       sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
-                      className="object-contain px-8 py-4"
+                      className={`object-contain ${partner.logoPad ?? 'px-10 py-7'}`}
                     />
                   </div>
                 )}
