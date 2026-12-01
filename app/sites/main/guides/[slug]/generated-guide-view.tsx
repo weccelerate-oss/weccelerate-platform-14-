@@ -212,9 +212,18 @@ function extractFaqs(markdown: string): FaqPair[] {
   const re = /###\s*(.+?)\n+([^#]+?)(?=\n###|\n##|\n*$)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(tail)) !== null) {
-    pairs.push({ q: m[1].trim(), a: m[2].trim() });
+    pairs.push({ q: plainText(m[1]), a: plainText(m[2]) });
   }
   return pairs;
+}
+
+/** FAQ text goes into FAQPage structured data, where `[label](url)` and `**`
+ *  would be read literally by search engines and AI answer engines. */
+function plainText(md: string): string {
+  return md
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .trim();
 }
 
 /**
@@ -260,12 +269,12 @@ function parseMarkdown(md: string, midInsert?: React.ReactNode): React.ReactNode
       flushParagraph(); flushList();
       h2Count += 1;
       if (h2Count === 3 && midInsert) out.push(midInsert);
-      out.push(<h2 key={`h${out.length}`} className="mt-10 mb-4 text-2xl md:text-3xl font-bold tracking-tight text-white">{line.slice(3)}</h2>);
+      out.push(<h2 key={`h${out.length}`} className="mt-10 mb-4 text-2xl md:text-3xl font-bold tracking-tight text-white">{renderInline(line.slice(3))}</h2>);
       continue;
     }
     if (line.startsWith('### ')) {
       flushParagraph(); flushList();
-      out.push(<h3 key={`h${out.length}`} className="mt-6 mb-3 text-xl font-semibold text-[#e8d48b]">{line.slice(4)}</h3>);
+      out.push(<h3 key={`h${out.length}`} className="mt-6 mb-3 text-xl font-semibold text-[#e8d48b]">{renderInline(line.slice(4))}</h3>);
       continue;
     }
     if (/^\s*[-*]\s+/.test(line)) {

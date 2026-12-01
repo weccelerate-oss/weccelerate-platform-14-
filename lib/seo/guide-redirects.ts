@@ -54,6 +54,13 @@ export const MERGED_GUIDES: Record<string, string> = {
 
   // "ועדת הלסינקי" — target has 936 impressions and 14 clicks vs 222 and 4.
   '/guides/how-to-pass-the-helsinki-committee-in-israel-who-can-help': '/guides/vaadat-helsinki-madrich',
+
+  // "הסכם מייסדים" — the one exception to the "lower page folds into higher" rule.
+  // Both sat far from page 1 (position 32 vs 42, 11 vs 8 clicks in 50 days) on identical
+  // queries. The target is the hand-written guide whose legal statements were checked
+  // against sources in the 10.2026 overhaul; the merged page is machine-generated,
+  // unreviewed, and padded with template FAQs. On a legal topic the reviewed page stays.
+  '/guides/founders-agreement-for-israeli-startups-2026': '/guides/heskem-meyasdim',
 };
 
 /** Slugs (no `/guides/` prefix) of merged guides — use to filter listings. */
