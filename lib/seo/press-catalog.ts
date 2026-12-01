@@ -262,18 +262,6 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     featured: true,
   },
   {
-    id: 'calcalist-tag-page',
-    date: '2025-07-15',
-    title: 'WeCcelerate — דף תגית כלכליסט',
-    outlet: 'calcalist',
-    category: 'profile',
-    url: 'https://www.calcalist.co.il/tags/WeCcelerate',
-    excerpt:
-      'דף תגית ייעודי ב-Calcalist המאגד כתבות, מאמרים, חדשות ועדכונים על WeCcelerate.',
-    language: 'he',
-    featured: true,
-  },
-  {
     id: 'calcalist-2025-hinoch-data-budget',
     date: '2025-07-15',
     title: 'תקציב הדאטה הלאומי: התחלה מבורכת אך האתגרים עוד לפנינו',

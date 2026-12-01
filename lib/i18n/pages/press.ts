@@ -45,7 +45,6 @@ export const pressHe: Record<string, string> = {
     'חברות ב-IATI — Israel Advanced Technology Industries',
   'press.item.globes-2022-leumit-partnership.title':
     '"העלאת הריבית האגרסיבית גורמת ליזמים רבים לוותר על החלום"',
-  'press.item.calcalist-tag-page.title': 'WeCcelerate — דף תגית כלכליסט',
   'press.item.calcalist-2025-hinoch-data-budget.title':
     'תקציב הדאטה הלאומי: התחלה מבורכת אך האתגרים עוד לפנינו',
   'press.item.geektime-2025-cto-innovation-authority.title':
@@ -62,8 +61,6 @@ export const pressHe: Record<string, string> = {
     'WeCcelerate is a member of the Start-Up Nation Central ecosystem platform.',
   'press.item.globes-2022-leumit-partnership.excerpt':
     'ראיון המציין את שותפות Leumit-WeCcelerate כחברה משותפת עם לאומית שירותי בריאות למסלול יוזמות בריאות דיגיטלית.',
-  'press.item.calcalist-tag-page.excerpt':
-    'דף תגית ייעודי ב-Calcalist המאגד כתבות, מאמרים, חדשות ועדכונים על WeCcelerate.',
   'press.item.calcalist-2025-hinoch-data-budget.excerpt':
     'טור דעה מאת אברהם הינוך, סמנכ"ל השיווק בחברת WeCcelerate, על תקציב הדאטה הלאומי ואתגרי תשתיות המידע.',
   'press.item.geektime-2025-cto-innovation-authority.excerpt':
@@ -113,7 +110,6 @@ export const pressEn: Record<string, string> = {
     'Member of IATI — Israel Advanced Technology Industries',
   'press.item.globes-2022-leumit-partnership.title':
     '"The aggressive interest-rate hikes are pushing many entrepreneurs to give up on the dream"',
-  'press.item.calcalist-tag-page.title': 'WeCcelerate — Calcalist tag page',
   'press.item.calcalist-2025-hinoch-data-budget.title':
     'The national data budget: a welcome start, but the challenges still lie ahead',
   'press.item.geektime-2025-cto-innovation-authority.title':
@@ -130,8 +126,6 @@ export const pressEn: Record<string, string> = {
     'WeCcelerate is a member of the Start-Up Nation Central ecosystem platform.',
   'press.item.globes-2022-leumit-partnership.excerpt':
     'An interview noting the Leumit-WeCcelerate partnership as a joint venture with Leumit Health Services for a digital-health initiatives track.',
-  'press.item.calcalist-tag-page.excerpt':
-    'A dedicated Calcalist tag page aggregating articles, features, news, and updates about WeCcelerate.',
   'press.item.calcalist-2025-hinoch-data-budget.excerpt':
     'An opinion column by Avraham Hinoch, VP of Marketing at WeCcelerate, on the national data budget and the challenges of information infrastructure.',
   'press.item.geektime-2025-cto-innovation-authority.excerpt':

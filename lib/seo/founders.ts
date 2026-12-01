@@ -50,7 +50,7 @@ export interface TeamPerson {
 }
 
 export const FOUNDER: TeamPerson = {
-  id: 'alon-pinchas',
+  id: 'alon-pinhas',
   name: 'אלון פנחס',
   nameEn: 'Alon Pinhas',
   role: 'מייסד ומנכ"ל',
@@ -70,7 +70,6 @@ export const FOUNDER: TeamPerson = {
     'arutz7-2026-pinhas-robots',
     'israeldefense-2026-pinhas-influence-apps',
     'globes-2022-leumit-partnership',
-    'calcalist-tag-page',
   ],
   expertGuides: [
     'mah-ze-venture-builder',

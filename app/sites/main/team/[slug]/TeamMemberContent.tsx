@@ -76,7 +76,8 @@ export default function TeamMemberContent({
               alt={imageAlt}
               fill
               priority
-              sizes="224px"
+              sizes="(min-width: 768px) 448px, 352px"
+              quality={90}
               className="object-cover"
             />
           </div>
