@@ -43,15 +43,15 @@ const advisoryBoard: TeamMember[] = [
     id: 'izhar-laufer',
     name: 'יזהר לאופר',
     nameEn: 'Yizhar Laufer',
-    role: 'מנהל יחידת החדשנות',
-    roleEn: 'Head of the Innovation Unit',
-    bio: 'לאומית שירותי בריאות, Leumit Start',
+    role: 'מנהל החדשנות של לאומית',
+    roleEn: 'Head of Innovation, Leumit',
+    bio: 'Leumit Start, יחידת החדשנות של לאומית שירותי בריאות',
     image: '/images/team/izhar-laufer.webp',
     credentials: ['ועדה מייעצת'],
   },
   {
     id: 'avidan-shor',
-    name: 'אבידן שור',
+    name: 'רו"ח אבידן שור',
     nameEn: 'Avidan Shor',
     role: 'מנכ"ל חברות הבת',
     roleEn: 'CEO of Subsidiaries',
@@ -65,7 +65,7 @@ const advisoryBoard: TeamMember[] = [
     nameEn: 'Amit Eshel',
     role: 'מנהל פרויקטי חדשנות',
     roleEn: 'Innovation Projects Manager',
-    bio: 'לאומית שירותי בריאות, Leumit Start',
+    bio: 'Leumit Start, לאומית שירותי בריאות',
     image: '/images/team/amit-eshel.webp',
     credentials: ['ועדה מייעצת'],
   },
@@ -106,24 +106,28 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
   {
     name: '\u05DC\u05D0\u05D5\u05DE\u05D9\u05EA \u05E9\u05D9\u05E8\u05D5\u05EA\u05D9 \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA',
     nameEn: 'Leumit Health Care',
+    url: 'https://www.leumit.co.il/',
     role: '\u05E9\u05D5\u05EA\u05E3 \u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9',
     description: '\u05D2\u05D9\u05E9\u05D4 \u05DC\u05D3\u05D0\u05D8\u05D4 \u05E8\u05E4\u05D5\u05D0\u05D9, \u05E4\u05D9\u05D9\u05DC\u05D5\u05D8\u05D9\u05DD \u05E7\u05DC\u05D9\u05E0\u05D9\u05D9\u05DD \u05D5\u05D4\u05DB\u05D5\u05D5\u05E0\u05D4 \u05E8\u05D2\u05D5\u05DC\u05D8\u05D5\u05E8\u05D9\u05EA.',
   },
   {
     name: '\u05D4\u05E8\u05E6\u05D5\u05D2 \u05E4\u05D5\u05E7\u05E1 \u05E0\u05D0\u05DE\u05DF',
     nameEn: 'Herzog Fox & Neeman',
+    url: 'https://herzoglaw.co.il/he/',
     role: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9',
     description: '\u05DC\u05D9\u05D5\u05D5\u05D9 \u05DE\u05E9\u05E4\u05D8\u05D9 \u2014 \u05D4\u05E1\u05DB\u05DE\u05D9 \u05D4\u05E9\u05E7\u05E2\u05D4, IP \u05D5\u05E8\u05D2\u05D5\u05DC\u05E6\u05D9\u05D4.',
   },
   {
     name: '\u05D2\u05D5\u05E8\u05E0\u05D9\u05E6\u05E7\u05D9',
     nameEn: 'Gornitzky & Co.',
+    url: 'https://www.gornitzky.co.il/',
     role: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9',
     description: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9 \u05D1\u05EA\u05D7\u05D5\u05DE\u05D9 \u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05D4 \u05D5\u05D4\u05E1\u05DB\u05DE\u05D9\u05DD \u05DE\u05E1\u05D7\u05E8\u05D9\u05D9\u05DD.',
   },
   {
     name: '\u05D0\u05E4\u05E8\u05D9\u05E7\u05D4 \u05D9\u05E9\u05E8\u05D0\u05DC',
     nameEn: 'Africa Israel',
+    url: 'https://res.afi-g.com/',
     role: '\u05E9\u05D5\u05EA\u05E3 \u05E2\u05E1\u05E7\u05D9',
     description: '\u05EA\u05E9\u05EA\u05D9\u05D5\u05EA, \u05E0\u05D3\u05DC"\u05DF \u05D5\u05E4\u05D9\u05EA\u05D5\u05D7 \u05E2\u05E1\u05E7\u05D9 \u05DC\u05E1\u05D8\u05D0\u05E8\u05D8\u05D0\u05E4\u05D9\u05DD.',
   },
@@ -245,6 +249,13 @@ export default function TeamContent() {
           <p className="body-large text-white/60 max-w-2xl mb-12">
             {t('team.advisory.text')}
           </p>
+          <Link
+            href="/services/medtech-leumit"
+            className="inline-flex items-center gap-2 -mt-8 mb-12 text-sm font-semibold text-[#e8d48b] hover:text-[#c8a951]"
+          >
+            {t('team.advisory.link')}
+            <DirArrow className="w-4 h-4" aria-hidden="true" />
+          </Link>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {advisoryBoard.map((member) => (

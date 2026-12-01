@@ -237,17 +237,11 @@ export function ContactForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="space-y-6"
+      className="space-y-5"
       noValidate
     >
       {/* Spam envelope + source / UTM / channel attribution + site/formType/service */}
       <LeadHiddenFields site="main" formType="contact" service={serviceParam} />
-
-      {/* The offer: what the visitor gets for filling this in */}
-      <div className="border border-[#c8a951]/25 bg-[#c8a951]/[0.06] p-4 rounded-sm">
-        <p className="text-white font-semibold">{t('lead.offer.title')}</p>
-        <p className="text-white/55 text-sm mt-1">{t('lead.offer.sub')} {t('lead.trust.reply')}.</p>
-      </div>
 
       {/* Accepted but not delivered (rate limit / soft hold): honest inline message */}
       {state.success && !redirecting && (
@@ -291,7 +285,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('name') ? 'true' : undefined}
           aria-describedby={getFieldError('name') ? 'name-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('name') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -300,6 +294,7 @@ export function ContactForm() {
         />
       </FormField>
 
+      <div className="grid sm:grid-cols-2 gap-5">
       {/* Email Field */}
       <FormField
         id="email"
@@ -320,7 +315,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('email') ? 'true' : undefined}
           aria-describedby={getFieldError('email') ? 'email-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('email') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -350,7 +345,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('phone') ? 'true' : undefined}
           aria-describedby={getFieldError('phone') ? 'phone-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('phone') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -359,7 +354,9 @@ export function ContactForm() {
           dir="ltr"
         />
       </FormField>
+      </div>
 
+      <div className="grid sm:grid-cols-2 gap-5">
       {/* Company Field */}
       <FormField
         id="company"
@@ -376,7 +373,7 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('company') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -399,7 +396,7 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white appearance-none
+            w-full px-10 py-3 bg-white/[0.05] border text-white appearance-none
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('stage') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -418,6 +415,7 @@ export function ContactForm() {
           </svg>
         </div>
       </FormField>
+      </div>
 
       {/* Message Field */}
       <FormField
@@ -429,12 +427,12 @@ export function ContactForm() {
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={4}
           onBlur={handleBlur}
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30 resize-none
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30 resize-none
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('message') ? 'border-red-500' : 'border-white/[0.08]'}
