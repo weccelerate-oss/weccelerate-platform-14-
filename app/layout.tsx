@@ -205,17 +205,27 @@ export default function RootLayout({
         />
       </head>
 
-      {/* Google Analytics */}
-      <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-BQDD91KSJG"
-        strategy="afterInteractive"
-      />
+      {/* Google Analytics.
+          gtag.js was the single heaviest thing on every page: one ~0.8s
+          main-thread task during loading (Lighthouse trace, 1.12.2026), which
+          made phones slow to respond and dragged the PageSpeed score. The
+          dataLayer queue and the config call run immediately, so the page view
+          and any event pushed meanwhile are kept; the library itself loads
+          4s after the load event and then sends them. Lead attribution does
+          not depend on GA (lib/analytics/attribution.ts). */}
       <Script id="google-analytics" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', 'G-BQDD91KSJG');
+          (function(){
+            function go(){var s=document.createElement('script');s.async=true;
+              s.src='https://www.googletagmanager.com/gtag/js?id=G-BQDD91KSJG';
+              document.head.appendChild(s);}
+            function later(){setTimeout(go,4000);}
+            if(document.readyState==='complete')later();else window.addEventListener('load',later);
+          })();
         `}
       </Script>
 
