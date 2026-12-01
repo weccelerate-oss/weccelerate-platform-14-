@@ -24,7 +24,14 @@ export function StickyLeadBar() {
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
-  const enabled = SHOW_ON.some((re) => re.test(pathname));
+  // The path is only trusted after mount. Middleware rewrites every request to
+  // /sites/main/..., and on prerendered pages the server-side usePathname() saw
+  // that internal path: the server rendered nothing, the browser rendered the
+  // bar, and React threw hydration error #418 and rebuilt the whole page on
+  // every guide and service page (found 2026-12-01).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const enabled = mounted && SHOW_ON.some((re) => re.test(pathname));
 
   useEffect(() => {
     if (!enabled) return;
