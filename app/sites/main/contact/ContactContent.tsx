@@ -7,7 +7,7 @@
 
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Clock } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { ContactForm } from './ContactForm';
 import { NavigationButtons, LocationMap } from '@/components/ui/NavigationButtons';
@@ -20,8 +20,7 @@ export default function ContactContent() {
   return (
     <main id="main-content">
       {/* Hero */}
-      <section className="relative bg-[#070b1e] py-16 md:py-24">
-        <div className="absolute bottom-0 start-0 end-0 h-px bg-gradient-to-r from-transparent via-[#c8a951]/30 to-transparent" />
+      <section className="relative bg-[#070b1e] pt-14 pb-12 md:pt-20 md:pb-14">
         <div className="container-corporate">
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex items-center gap-2 text-sm text-white/40">
@@ -52,111 +51,102 @@ export default function ContactContent() {
         </div>
       </section>
 
-      {/* Contact Content */}
-      <section className="section-padding bg-[#070b1e]">
+      {/* Contact Content — form first (it is the point of the page), one
+          details card beside it. Redesigned 2026-12-01: the old layout had
+          seven separate boxes and read as cluttered. */}
+      <section className="pb-20 md:pb-28 bg-[#070b1e]">
         <div className="container-corporate">
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Contact Details Sidebar */}
-            <aside className="lg:col-span-1 space-y-8">
-              <div>
-                <h2 className="heading-3 text-white mb-6">{t('contact.details.title')}</h2>
-                <ul className="space-y-5">
-                  <li>
-                    <TrackedLink
-                      trackAction="click.phone"
-                      trackMeta={{ location: 'contact-page' }}
-                      href="tel:+972555647538"
-                      className="flex items-start gap-3 group"
-                    >
-                      <div className="w-10 h-10 bg-white/[0.05] group-hover:bg-[#c8a951] flex items-center justify-center flex-shrink-0 transition-colors">
-                        <Phone className="w-5 h-5 text-white/60 group-hover:text-[#070b1e] transition-colors" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-white/40">{t('contact.info.phone')}</p>
-                        <p className="font-medium text-white" dir="ltr">
-                          055-564-7538
-                        </p>
-                      </div>
-                    </TrackedLink>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => openWhatsAppGate({ location: 'contact-page' })}
-                      className="flex items-start gap-3 group text-start"
-                    >
-                      <div className="w-10 h-10 bg-emerald-500/10 group-hover:bg-emerald-500 flex items-center justify-center flex-shrink-0 transition-colors">
-                        <MessageCircle className="w-5 h-5 text-emerald-400 group-hover:text-white transition-colors" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-white/40">WhatsApp</p>
-                        <p className="font-medium text-emerald-400">{t('contact.details.whatsapp')}</p>
-                      </div>
-                    </button>
-                  </li>
-                  <li>
-                    <TrackedLink
-                      trackAction="click.email"
-                      trackMeta={{ location: 'contact-page' }}
-                      href="mailto:info@weccelerate.co.il"
-                      className="flex items-start gap-3 group"
-                    >
-                      <div className="w-10 h-10 bg-white/[0.05] group-hover:bg-[#c8a951] flex items-center justify-center flex-shrink-0 transition-colors">
-                        <Mail className="w-5 h-5 text-white/60 group-hover:text-[#070b1e] transition-colors" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-white/40">{t('contact.info.email')}</p>
-                        <p className="font-medium text-white">
-                          info@weccelerate.co.il
-                        </p>
-                      </div>
-                    </TrackedLink>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-white/[0.05] flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-white/60" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-white/40">{t('contact.details.office')}</p>
-                      <p className="font-medium text-white mb-3">
-                        {t('contact.info.addressValue')}
-                      </p>
-                      <NavigationButtons variant="dark" size="md" />
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="bg-gradient-to-br from-[#c8a951]/10 to-[#c8a951]/5 border border-[#c8a951]/20 p-6">
-                <h3 className="text-sm font-semibold text-[#c8a951] mb-2">
-                  {t('contact.accompaniment.title')}
-                </h3>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  {t('contact.accompaniment')}
-                </p>
-              </div>
-
-              <div className="bg-white/[0.03] border border-white/[0.06] p-6">
-                <h3 className="text-sm font-semibold text-white mb-2">
-                  {t('contact.hours.title')}
-                </h3>
-                <ul className="space-y-1 text-sm text-white/60">
-                  <li>{t('contact.hours.weekdays')}</li>
-                  <li>{t('contact.hours.weekend')}</li>
-                </ul>
-              </div>
-
-              {/* Embedded Map */}
-              <LocationMap variant="dark" height="250px" />
-            </aside>
-
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <h2 className="heading-3 text-white mb-6">{t('contact.form.sendMessage')}</h2>
+            <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 md:p-10">
+              <h2 className="text-2xl font-bold text-white">{t('lead.offer.title')}</h2>
+              <p className="text-white/55 mt-2 mb-8 leading-relaxed">{t('lead.offer.sub')}</p>
               <Suspense fallback={<div className="py-12 text-center text-white/40">{t('contact.form.loading')}</div>}>
                 <ContactForm />
               </Suspense>
             </div>
+
+            {/* Contact details */}
+            <aside className="lg:col-span-5 space-y-6">
+              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 md:p-8">
+                <h2 className="text-lg font-semibold text-white mb-6">{t('contact.details.title')}</h2>
+                <ul className="divide-y divide-white/[0.06]">
+                  <li className="pb-5">
+                    <TrackedLink
+                      trackAction="click.phone"
+                      trackMeta={{ location: 'contact-page' }}
+                      href="tel:+972555647538"
+                      className="flex items-center gap-4 group"
+                    >
+                      <span className="w-11 h-11 rounded-xl bg-white/[0.05] group-hover:bg-[#c8a951] flex items-center justify-center flex-shrink-0 transition-colors">
+                        <Phone className="w-5 h-5 text-white/60 group-hover:text-[#070b1e] transition-colors" aria-hidden="true" />
+                      </span>
+                      <span>
+                        <span className="block text-sm text-white/45">{t('contact.info.phone')}</span>
+                        <span className="block font-medium text-white" dir="ltr">055-564-7538</span>
+                      </span>
+                    </TrackedLink>
+                  </li>
+                  <li className="py-5">
+                    <button
+                      type="button"
+                      onClick={() => openWhatsAppGate({ location: 'contact-page' })}
+                      className="flex items-center gap-4 group text-start"
+                    >
+                      <span className="w-11 h-11 rounded-xl bg-emerald-500/10 group-hover:bg-emerald-500 flex items-center justify-center flex-shrink-0 transition-colors">
+                        <MessageCircle className="w-5 h-5 text-emerald-400 group-hover:text-white transition-colors" aria-hidden="true" />
+                      </span>
+                      <span>
+                        <span className="block text-sm text-white/45">WhatsApp</span>
+                        <span className="block font-medium text-emerald-400">{t('contact.details.whatsapp')}</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li className="py-5">
+                    <TrackedLink
+                      trackAction="click.email"
+                      trackMeta={{ location: 'contact-page' }}
+                      href="mailto:info@weccelerate.co.il"
+                      className="flex items-center gap-4 group"
+                    >
+                      <span className="w-11 h-11 rounded-xl bg-white/[0.05] group-hover:bg-[#c8a951] flex items-center justify-center flex-shrink-0 transition-colors">
+                        <Mail className="w-5 h-5 text-white/60 group-hover:text-[#070b1e] transition-colors" aria-hidden="true" />
+                      </span>
+                      <span>
+                        <span className="block text-sm text-white/45">{t('contact.info.email')}</span>
+                        <span className="block font-medium text-white">info@weccelerate.co.il</span>
+                      </span>
+                    </TrackedLink>
+                  </li>
+                  <li className="py-5">
+                    <div className="flex items-start gap-4">
+                      <span className="w-11 h-11 rounded-xl bg-white/[0.05] flex items-center justify-center flex-shrink-0">
+                        <MapPin className="w-5 h-5 text-white/60" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-sm text-white/45">{t('contact.details.office')}</p>
+                        <p className="font-medium text-white mb-3">{t('contact.info.addressValue')}</p>
+                        <NavigationButtons variant="dark" size="md" />
+                      </div>
+                    </div>
+                  </li>
+                  <li className="pt-5">
+                    <div className="flex items-start gap-4">
+                      <span className="w-11 h-11 rounded-xl bg-white/[0.05] flex items-center justify-center flex-shrink-0">
+                        <Clock className="w-5 h-5 text-white/60" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-sm text-white/45">{t('contact.hours.title')}</p>
+                        <p className="font-medium text-white">{t('contact.hours.weekdays')}</p>
+                        <p className="text-sm text-white/45">{t('contact.hours.weekend')}</p>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <LocationMap variant="dark" height="220px" className="rounded-2xl" />
+            </aside>
           </div>
         </div>
       </section>

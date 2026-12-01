@@ -237,17 +237,11 @@ export function ContactForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="space-y-6"
+      className="space-y-5"
       noValidate
     >
       {/* Spam envelope + source / UTM / channel attribution + site/formType/service */}
       <LeadHiddenFields site="main" formType="contact" service={serviceParam} />
-
-      {/* The offer: what the visitor gets for filling this in */}
-      <div className="border border-[#c8a951]/25 bg-[#c8a951]/[0.06] p-4 rounded-sm">
-        <p className="text-white font-semibold">{t('lead.offer.title')}</p>
-        <p className="text-white/55 text-sm mt-1">{t('lead.offer.sub')} {t('lead.trust.reply')}.</p>
-      </div>
 
       {/* Accepted but not delivered (rate limit / soft hold): honest inline message */}
       {state.success && !redirecting && (
@@ -300,6 +294,7 @@ export function ContactForm() {
         />
       </FormField>
 
+      <div className="grid sm:grid-cols-2 gap-5">
       {/* Email Field */}
       <FormField
         id="email"
@@ -359,7 +354,9 @@ export function ContactForm() {
           dir="ltr"
         />
       </FormField>
+      </div>
 
+      <div className="grid sm:grid-cols-2 gap-5">
       {/* Company Field */}
       <FormField
         id="company"
@@ -418,6 +415,7 @@ export function ContactForm() {
           </svg>
         </div>
       </FormField>
+      </div>
 
       {/* Message Field */}
       <FormField
@@ -429,7 +427,7 @@ export function ContactForm() {
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={4}
           onBlur={handleBlur}
           onChange={handleChange}
           disabled={busy}
