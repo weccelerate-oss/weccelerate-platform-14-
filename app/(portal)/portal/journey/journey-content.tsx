@@ -810,7 +810,7 @@ export function JourneyContent({
                   key={c.id}
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.5 + i * 0.12, type: 'spring', stiffness: 200, damping: 16 }}
+                  transition={{ delay: 0.5 + i * 0.12, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="cursor-pointer"
                   onClick={() => openChapter(i)}
                   role="button"
@@ -1382,7 +1382,7 @@ export function JourneyContent({
             initial={{ opacity: 0, y: 30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16 }}
-            transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="fixed bottom-8 right-1/2 translate-x-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-md sm:w-auto items-center gap-3 rounded-2xl border border-[#c8a951]/50 bg-[#0a1030]/95 backdrop-blur-xl px-5 sm:px-6 py-4 shadow-[0_20px_60px_-20px_rgba(200,169,81,.5)]"
           >
             <div className="shrink-0 w-11 h-11 rounded-full bg-gradient-to-br from-[#c8a951] to-[#f5e9c0] grid place-items-center">

@@ -1962,7 +1962,7 @@ function VideoModal({
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="bg-[#0d1321] rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden max-h-[90vh] overflow-y-auto border border-white/[0.08]"
       >
         {/* Video Player */}
