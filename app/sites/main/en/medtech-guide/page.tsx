@@ -103,22 +103,22 @@ export default function EnMedTechGuidePillar() {
       <link rel="alternate" hrefLang="he" href={`${SITE_CONFIG.url}/medtech-guide`} />
       <link rel="alternate" hrefLang="en" href={`${SITE_CONFIG.url}/en/medtech-guide`} />
 
-      <main className="min-h-screen bg-white" id="main-content" dir="ltr">
+      <main className="min-h-screen bg-[#070b1e]" id="main-content" dir="ltr">
         <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
-            <Link href="/" className="hover:text-slate-900">Home</Link>
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/50">
+            <Link href="/" className="hover:text-[#c8a951]">Home</Link>
             <span className="mx-2">›</span>
-            <span aria-current="page" className="text-slate-900">MedTech Guide</span>
+            <span aria-current="page" className="text-white">MedTech Guide</span>
           </nav>
 
           <header className="mb-12">
-            <div className="mb-3 inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">
+            <div className="mb-3 inline-block rounded-full bg-[#c8a951]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#c8a951]">
               Strategic Leumit Health Services partnership
             </div>
-            <h1 className="mb-4 text-3xl font-bold text-slate-900 md:text-5xl">
+            <h1 className="mb-4 text-3xl font-bold text-white md:text-5xl">
               MedTech Startup Guide for Israel
             </h1>
-            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-slate-700">
+            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-white/70">
               WeCcelerate is Israel&apos;s leading Venture Builder for MedTech startups, powered by an
               strategic partnership with Leumit Health Services that unlocks structured access to clinical data and extensive clinical activity. {linkedGuides.length} in-depth guides
               cover the complete journey — from founding a MedTech venture, through Helsinki Committee
@@ -126,21 +126,21 @@ export default function EnMedTechGuidePillar() {
             </p>
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-                <div className="mb-2 text-base font-bold text-emerald-900">Clinical world access</div>
-                <div className="text-sm text-emerald-900">
+              <div className="border border-[#c8a951]/30 bg-[#c8a951]/10 p-5">
+                <div className="mb-2 text-base font-bold text-[#e8d48b]">Clinical world access</div>
+                <div className="text-sm text-[#e8d48b]">
                   The Leumit partnership opens a structured pathway to anonymized clinical data, expert physicians, and clinical pilot opportunities.
                 </div>
               </div>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-                <div className="mb-2 text-base font-bold text-emerald-900">Regulatory guidance</div>
-                <div className="text-sm text-emerald-900">
+              <div className="border border-[#c8a951]/30 bg-[#c8a951]/10 p-5">
+                <div className="mb-2 text-base font-bold text-[#e8d48b]">Regulatory guidance</div>
+                <div className="text-sm text-[#e8d48b]">
                   Professional support across pathways — Helsinki Committee, FDA 510(k), CE Marking, and Israeli Ministry of Health.
                 </div>
               </div>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-                <div className="mb-2 text-base font-bold text-emerald-900">Clinical-business consulting</div>
-                <div className="text-sm text-emerald-900">
+              <div className="border border-[#c8a951]/30 bg-[#c8a951]/10 p-5">
+                <div className="mb-2 text-base font-bold text-[#e8d48b]">Clinical-business consulting</div>
+                <div className="text-sm text-[#e8d48b]">
                   MedTech-tailored business support — clinical validation, business modeling, and preparation for specialized investors.
                 </div>
               </div>
@@ -148,10 +148,10 @@ export default function EnMedTechGuidePillar() {
           </header>
 
           <section className="mb-12">
-            <h2 className="mb-3 text-2xl font-bold text-slate-900 md:text-3xl">
+            <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">
               The Israeli MedTech Stack
             </h2>
-            <p className="mb-6 max-w-3xl text-slate-700">
+            <p className="mb-6 max-w-3xl text-white/70">
               Building a MedTech startup in Israel requires three things most founders underestimate:
               a clinical advisor on the team, IRB approval before anything touches a patient, and a
               data partnership for ML training. WeCcelerate × Leumit handles all three.
@@ -162,16 +162,16 @@ export default function EnMedTechGuidePillar() {
                 <Link
                   key={g!.slug}
                   href={`/en/guides/${g!.slug}`}
-                  className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition hover:border-emerald-400 hover:shadow-md"
+                  className="group flex flex-col border border-white/[0.06] bg-white/[0.03] p-5 transition hover:border-[#c8a951]/50 hover:"
                 >
-                  <h3 className="mb-2 text-lg font-semibold text-slate-900 group-hover:text-emerald-700">
+                  <h3 className="mb-2 text-lg font-semibold text-white group-hover:text-[#c8a951]">
                     {g!.h1}
                   </h3>
-                  <p className="mb-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  <p className="mb-3 flex-1 text-sm leading-relaxed text-white/60">
                     {g!.metaDescription}
                   </p>
-                  <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span className="rounded-full bg-emerald-50 px-2 py-1 font-medium text-emerald-700">
+                  <div className="flex items-center justify-between text-xs text-white/50">
+                    <span className="rounded-full bg-[#c8a951]/10 px-2 py-1 font-medium text-[#c8a951]">
                       {g!.targetKeyword}
                     </span>
                     <span>{g!.readingTimeMinutes} min</span>
@@ -181,11 +181,11 @@ export default function EnMedTechGuidePillar() {
             </div>
           </section>
 
-          <section className="mt-16 rounded-2xl border border-emerald-200 bg-emerald-50 p-8">
-            <h2 className="mb-3 text-xl font-bold text-slate-900">
+          <section className="mt-16 border border-[#c8a951]/30 bg-[#c8a951]/10 p-8">
+            <h2 className="mb-3 text-xl font-bold text-white">
               Why MedTech founders choose WeCcelerate
             </h2>
-            <p data-speakable className="text-slate-800 leading-relaxed">
+            <p data-speakable className="text-white leading-relaxed">
               WeCcelerate is the only Venture Builder in Israel with an strategic partnership
               with Leumit Health Services — one of the four Israeli HMOs. This unlocks five advantages
               unavailable elsewhere: (1) structured access to anonymized clinical data for AI model training;
@@ -195,22 +195,22 @@ export default function EnMedTechGuidePillar() {
             </p>
           </section>
 
-          <section className="mt-8 rounded-2xl border border-slate-300 bg-slate-50 p-6 text-center">
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+          <section className="mt-8 border border-white/[0.12] bg-white/[0.05] p-6 text-center">
+            <h2 className="mb-2 text-xl font-bold text-white">
               Detailed program info: Leumit × WeCcelerate MedTech Track
             </h2>
-            <p className="mb-4 text-slate-700">
+            <p className="mb-4 text-white/70">
               Six tracks, FDA-experienced advisors, dedicated landing page with quick contact form.
             </p>
             <a
               href="https://weccelerate.co.il/services/medtech-leumit"
-              className="inline-block rounded-lg bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-700"
+              className="inline-block bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-semibold text-[#070b1e] transition hover:opacity-90"
             >
               More on the MedTech track with Leumit →
             </a>
           </section>
 
-          <section className="mt-12 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 p-10 text-center text-white">
+          <section className="mt-12 border border-white/[0.06] bg-[#0d1321] p-10 text-center text-white">
             <h2 className="mb-3 text-2xl font-bold md:text-3xl">Building a MedTech startup?</h2>
             <p className="mb-6 text-lg opacity-90">
               30-minute intro call — we&apos;ll assess your idea, evaluate fit for the Leumit × WeCcelerate
@@ -219,21 +219,21 @@ export default function EnMedTechGuidePillar() {
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 href="/contact"
-                className="rounded-lg bg-white px-6 py-3 font-semibold text-emerald-900 transition hover:bg-slate-100"
+                className="bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-bold text-[#070b1e] transition hover:opacity-90"
               >
                 Book intro call →
               </Link>
               <Link
                 href="/services/medtech-leumit"
-                className="rounded-lg border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+                className="border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
               >
                 Service details
               </Link>
             </div>
           </section>
 
-          <p className="mt-8 text-center text-sm text-slate-500">
-            <Link href="/medtech-guide" className="hover:text-slate-900">
+          <p className="mt-8 text-center text-sm text-white/50">
+            <Link href="/medtech-guide" className="hover:text-[#c8a951]">
               Read this guide in Hebrew →
             </Link>
           </p>

@@ -549,27 +549,27 @@ export default function GlossaryPage() {
  dangerouslySetInnerHTML={{ __html: JSON.stringify(buildGlossarySchema()) }}
  />
 
- <main className="min-h-screen bg-white" id="main-content">
+ <main className="min-h-screen bg-[#070b1e]" id="main-content">
  <div className="mx-auto max-w-5xl px-4 py-12 md:py-16" dir="rtl">
- <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
- <Link href="/" className="hover:text-slate-900">בית</Link>
+ <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/50">
+ <Link href="/" className="hover:text-[#c8a951]">בית</Link>
  <span className="mx-2">›</span>
- <span aria-current="page" className="text-slate-900">מילון יזמות</span>
+ <span aria-current="page" className="text-white">מילון יזמות</span>
  </nav>
 
  <header className="mb-10">
- <h1 className="mb-4 text-3xl font-bold text-slate-900 md:text-5xl">
+ <h1 className="mb-4 text-3xl font-bold text-white md:text-5xl">
  מילון יזמות וסטארטאפים
  </h1>
- <p data-speakable className="max-w-3xl text-lg leading-relaxed text-slate-700">
+ <p data-speakable className="max-w-3xl text-lg leading-relaxed text-white/70">
  מילון מקיף של {TERMS.length} מונחים מרכזיים בעולם היזמות והסטארטאפים בישראל.
  כל מונח מוגדר בעברית עם תרגום לאנגלית והקשר לעולם הישראלי. WeCcelerate, בונה מיזמים בישראל, ריכזה את המונחים הקריטיים שכל יזם ישראלי צריך להכיר —
  מ-MVP ועד אקזיט, מ-SAFE עד ועדת הלסינקי.
  </p>
  </header>
 
- <nav aria-label="קטגוריות" className="mb-12 rounded-xl border border-slate-200 bg-slate-50 p-5">
- <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
+ <nav aria-label="קטגוריות" className="mb-12 border border-white/[0.06] bg-white/[0.05] p-5">
+ <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white/50">
  קטגוריות
  </h2>
  <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
@@ -577,10 +577,10 @@ export default function GlossaryPage() {
  <li key={category}>
  <a
  href={`#${category}`}
- className="flex items-center justify-between rounded-lg px-3 py-2 text-slate-700 transition hover:bg-white hover:text-blue-700"
+ className="flex items-center justify-between px-3 py-2 text-white/70 transition hover:bg-white/[0.08] hover:text-[#c8a951]"
  >
  <span>{label.he}</span>
- <span className="text-xs text-slate-400">{items.length}</span>
+ <span className="text-xs text-white/40">{items.length}</span>
  </a>
  </li>
  ))}
@@ -590,27 +590,27 @@ export default function GlossaryPage() {
  <div className="space-y-12">
  {grouped.map(({ category, label, items }) => (
  <section key={category} id={category} className="scroll-mt-24">
- <h2 className="mb-2 border-b border-slate-200 pb-2 text-2xl font-bold text-slate-900">
+ <h2 className="mb-2 border-b border-white/[0.06] pb-2 text-2xl font-bold text-white">
  {label.he}
  </h2>
- <p className="mb-6 text-sm text-slate-600">{label.description}</p>
+ <p className="mb-6 text-sm text-white/60">{label.description}</p>
 
  <dl className="space-y-5">
  {items.map((term) => (
  <div
  key={term.id}
  id={term.id}
- className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-5"
+ className="scroll-mt-24 border border-white/[0.06] bg-white/[0.03] p-5"
  >
  <dt className="mb-2 flex flex-wrap items-baseline gap-2">
- <span className="text-xl font-bold text-slate-900">{term.hebrew}</span>
- <span className="text-sm text-slate-500">· {term.english}</span>
+ <span className="text-xl font-bold text-white">{term.hebrew}</span>
+ <span className="text-sm text-white/50">· {term.english}</span>
  </dt>
- <dd className="leading-relaxed text-slate-700">{term.definition}</dd>
+ <dd className="leading-relaxed text-white/70">{term.definition}</dd>
  {term.guideSlug && (
  <Link
  href={`/guides/${term.guideSlug}`}
- className="mt-3 inline-block text-sm font-medium text-blue-700 hover:underline"
+ className="mt-3 inline-block text-sm font-medium text-[#c8a951] hover:underline"
  >
  המדריך המלא ←
  </Link>
@@ -622,14 +622,14 @@ export default function GlossaryPage() {
  ))}
  </div>
 
- <section className="mt-16 rounded-2xl bg-slate-900 p-8 text-center text-white">
+ <section className="mt-16 border border-white/[0.06] bg-[#0d1321] p-8 text-center text-white">
  <h2 className="mb-3 text-2xl font-bold">חסר מונח?</h2>
- <p className="mb-6 text-slate-300">
+ <p className="mb-6 text-white/60">
  נשמח להוסיף — שלחו הצעה ל-info@weccelerate.co.il.
  </p>
  <Link
  href="/contact"
- className="inline-block rounded-lg bg-white px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100"
+ className="inline-block bg-white/[0.03] px-6 py-3 font-semibold text-white transition hover:bg-white/[0.08]"
  >
  יצירת קשר →
  </Link>

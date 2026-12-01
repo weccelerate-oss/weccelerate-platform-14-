@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { Linkedin } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import type { TeamPerson } from '@/lib/seo/founders';
 
@@ -102,9 +103,11 @@ export default function TeamMemberContent({
                 href={person.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 border border-white/[0.06] bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]"
+                aria-label={`${name} — LinkedIn`}
+                title="LinkedIn"
+                className="mt-6 inline-flex h-11 w-11 items-center justify-center bg-[#0a66c2] text-white transition-opacity hover:opacity-85"
               >
-                LinkedIn →
+                <Linkedin className="h-5 w-5" aria-hidden="true" />
               </a>
             )}
           </div>

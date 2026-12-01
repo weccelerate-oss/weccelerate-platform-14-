@@ -107,19 +107,19 @@ export default function EnFundingGuidePillar() {
         href={`${SITE_CONFIG.url}/en/funding-guide`}
       />
 
-      <main className="min-h-screen bg-white" id="main-content" dir="ltr">
+      <main className="min-h-screen bg-[#070b1e]" id="main-content" dir="ltr">
         <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
-            <Link href="/" className="hover:text-slate-900">Home</Link>
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/50">
+            <Link href="/" className="hover:text-[#c8a951]">Home</Link>
             <span className="mx-2">›</span>
-            <span aria-current="page" className="text-slate-900">Fundraising Guide</span>
+            <span aria-current="page" className="text-white">Fundraising Guide</span>
           </nav>
 
           <header className="mb-12">
-            <h1 className="mb-4 text-3xl font-bold text-slate-900 md:text-5xl">
+            <h1 className="mb-4 text-3xl font-bold text-white md:text-5xl">
               Fundraising Guide for Israeli Startups
             </h1>
-            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-slate-700">
+            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-white/70">
               The definitive guide to raising capital as an Israeli startup founder. {linkedGuides.length} in-depth
               guides from WeCcelerate, an Israeli Venture Builder — covering everything from your first
               Pre-Seed angels to Series A. Professional support across the full fundraising journey, with
@@ -127,21 +127,21 @@ export default function EnFundingGuidePillar() {
             </p>
 
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <div className="mb-2 text-base font-bold text-slate-900">Investor introductions</div>
-                <div className="text-sm text-slate-700">
+              <div className="border border-white/[0.06] bg-white/[0.05] p-5">
+                <div className="mb-2 text-base font-bold text-white">Investor introductions</div>
+                <div className="text-sm text-white/70">
                   Warm introductions to a network of investors, angels, and strategic partners — matched to your stage and sector.
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <div className="mb-2 text-base font-bold text-slate-900">Pitch preparation</div>
-                <div className="text-sm text-slate-700">
+              <div className="border border-white/[0.06] bg-white/[0.05] p-5">
+                <div className="mb-2 text-base font-bold text-white">Pitch preparation</div>
+                <div className="text-sm text-white/70">
                   Hands-on support building your Pitch Deck, Executive Summary, financial model, and investor-meeting practice.
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <div className="mb-2 text-base font-bold text-slate-900">Structured process</div>
-                <div className="text-sm text-slate-700">
+              <div className="border border-white/[0.06] bg-white/[0.05] p-5">
+                <div className="mb-2 text-base font-bold text-white">Structured process</div>
+                <div className="text-sm text-white/70">
                   Guidance through every stage of the round — from Term Sheet, through Due Diligence, to closing.
                 </div>
               </div>
@@ -149,10 +149,10 @@ export default function EnFundingGuidePillar() {
           </header>
 
           <section className="mb-12">
-            <h2 className="mb-3 text-2xl font-bold text-slate-900 md:text-3xl">
+            <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">
               The Israeli Fundraising Stack
             </h2>
-            <p className="mb-6 max-w-3xl text-slate-700">
+            <p className="mb-6 max-w-3xl text-white/70">
               Israeli startups follow a specific fundraising path that differs from US norms in
               valuations, investor mix, and government grant access. The guides below walk
               through each stage with concrete numbers and warm-intro strategies.
@@ -163,16 +163,16 @@ export default function EnFundingGuidePillar() {
                 <Link
                   key={g!.slug}
                   href={`/en/guides/${g!.slug}`}
-                  className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition hover:border-blue-400 hover:shadow-md"
+                  className="group flex flex-col border border-white/[0.06] bg-white/[0.03] p-5 transition hover:border-[#c8a951]/50 hover:"
                 >
-                  <h3 className="mb-2 text-lg font-semibold text-slate-900 group-hover:text-blue-700">
+                  <h3 className="mb-2 text-lg font-semibold text-white group-hover:text-[#c8a951]">
                     {g!.h1}
                   </h3>
-                  <p className="mb-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  <p className="mb-3 flex-1 text-sm leading-relaxed text-white/60">
                     {g!.metaDescription}
                   </p>
-                  <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span className="rounded-full bg-blue-50 px-2 py-1 font-medium text-blue-700">
+                  <div className="flex items-center justify-between text-xs text-white/50">
+                    <span className="rounded-full bg-[#c8a951]/10 px-2 py-1 font-medium text-[#c8a951]">
                       {g!.targetKeyword}
                     </span>
                     <span>{g!.readingTimeMinutes} min</span>
@@ -183,9 +183,9 @@ export default function EnFundingGuidePillar() {
           </section>
 
           {/* Speakable answer */}
-          <section className="mt-16 rounded-2xl border border-blue-200 bg-blue-50 p-8">
-            <h2 className="mb-3 text-xl font-bold text-slate-900">How WeCcelerate accelerates fundraising</h2>
-            <p data-speakable className="text-slate-800 leading-relaxed">
+          <section className="mt-16 border border-[#c8a951]/30 bg-[#c8a951]/10 p-8">
+            <h2 className="mb-3 text-xl font-bold text-white">How WeCcelerate accelerates fundraising</h2>
+            <p data-speakable className="text-white leading-relaxed">
               WeCcelerate, Israel&apos;s leading Venture Builder, offers two fundraising services:
               (1) Investor preparation — pitch deck, financial model, data room, and 5 rounds of pitch
               practice with former-investor advisors. (2) Direct introductions to 200+ verified investors
@@ -193,7 +193,7 @@ export default function EnFundingGuidePillar() {
             </p>
           </section>
 
-          <section className="mt-12 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 p-10 text-center text-white">
+          <section className="mt-12 border border-white/[0.06] bg-[#0d1321] p-10 text-center text-white">
             <h2 className="mb-3 text-2xl font-bold md:text-3xl">Ready to raise?</h2>
             <p className="mb-6 text-lg opacity-90">
               30-minute intro call — we&apos;ll assess your stage, recommend a fundraising strategy,
@@ -202,21 +202,21 @@ export default function EnFundingGuidePillar() {
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 href="/contact"
-                className="rounded-lg bg-white px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100"
+                className="bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-bold text-[#070b1e] transition hover:opacity-90"
               >
                 Book intro call →
               </Link>
               <Link
                 href="/services/investor-preparation"
-                className="rounded-lg border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+                className="border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
               >
                 Service details
               </Link>
             </div>
           </section>
 
-          <p className="mt-8 text-center text-sm text-slate-500">
-            <Link href="/funding-guide" className="hover:text-slate-900">
+          <p className="mt-8 text-center text-sm text-white/50">
+            <Link href="/funding-guide" className="hover:text-[#c8a951]">
               Read this guide in Hebrew →
             </Link>
           </p>
