@@ -108,7 +108,7 @@ function buildOrganizationSchema() {
         jobTitle: 'Founder & CEO',
         worksFor: { '@id': `${SITE_CONFIG.url}/#organization` },
         url: `${SITE_CONFIG.url}/team#alon-pinhas`,
-        image: `${SITE_CONFIG.url}/images/team/alon.jpg`,
+        image: `${SITE_CONFIG.url}/images/team/alon-pinhas.jpg`,
         sameAs: ['https://www.linkedin.com/in/alon-pinhas-589a97172/'],
       },
       {

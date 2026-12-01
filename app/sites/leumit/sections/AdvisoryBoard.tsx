@@ -17,7 +17,7 @@ const ADVISORS: Advisor[] = [
     name: 'אלון פנחס',
     role: 'CEO & Founder · WeCcelerate',
     bio: 'רו״ח, יזם סדרתי. הוביל מהלכים פיננסיים באינטל ובונה מיזמים טכנולוגיים יותר מעשור.',
-    image: '/images/team/alon.jpg',
+    image: '/images/team/alon-pinhas.jpg',
   },
   {
     name: 'עידו סבג',

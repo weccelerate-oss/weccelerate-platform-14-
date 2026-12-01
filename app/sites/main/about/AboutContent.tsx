@@ -27,7 +27,7 @@ interface TeamMember {
 
 const founderIds: TeamMember[] = [
   // TODO: Replace images for Alon, Ido with updated professional photos (to be provided)
-  { id: 'alon', nameKey: 'about.member.alon.name', roleKey: 'about.member.alon.role', image: '/images/team/alon.jpg', bioKey: 'about.member.alon.bio', objectPosition: 'center 15%' },
+  { id: 'alon', nameKey: 'about.member.alon.name', roleKey: 'about.member.alon.role', image: '/images/team/alon-pinhas.jpg', bioKey: 'about.member.alon.bio', objectPosition: 'center 15%' },
   { id: 'ido', nameKey: 'about.member.ido.name', roleKey: 'about.member.ido.role', image: '/images/ido2.png', bioKey: 'about.member.ido.bio', objectPosition: 'center 10%' },
   { id: 'avraham', nameKey: 'about.member.avraham.name', roleKey: 'about.member.avraham.role', image: '/images/team/avraham.jpg', bioKey: 'about.member.avraham.bio', objectPosition: 'center 10%' },
 ];
