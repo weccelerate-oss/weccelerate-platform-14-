@@ -140,6 +140,30 @@ export default function MarketingContent() {
     />
 
  {/* ================================================================= */}
+ {/* FOMO — the group's marketing subsidiary (Maor, 2026-12-01) */}
+ {/* ================================================================= */}
+ <section className="py-16 md:py-20 bg-[#0d1321]" aria-labelledby="fomo-heading">
+  <div className="container-corporate max-w-3xl">
+   <p className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider mb-3">
+    {t('service.marketing.fomo.tag')}
+   </p>
+   <h2 id="fomo-heading" className="text-2xl md:text-3xl font-bold text-white mb-4">
+    {t('service.marketing.fomo.title')}
+   </h2>
+   <p className="text-white/70 leading-relaxed mb-6">{t('service.marketing.fomo.text')}</p>
+   <a
+    href="https://fomo7.co.il/"
+    target="_blank"
+    rel="noopener"
+    className="inline-flex items-center gap-2 text-[#e8d48b] hover:text-[#c8a951] font-semibold"
+   >
+    {t('service.marketing.fomo.link')}
+    <DirArrow className="w-4 h-4" aria-hidden="true" />
+   </a>
+  </div>
+ </section>
+
+ {/* ================================================================= */}
  {/* CASE STUDIES — real ventures from this service */}
  {/* ================================================================= */}
  <ServiceCaseStudies serviceId="marketing" />

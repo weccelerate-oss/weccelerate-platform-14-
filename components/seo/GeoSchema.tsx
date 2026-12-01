@@ -193,6 +193,19 @@ function buildOrganizationSchema() {
     ],
     
     // Social Profiles
+    // Marketing subsidiary (Maor, 2026-12-01). Same company as "Pomo", which
+    // runs the paid campaigns on lp.weccelerate.co.il.
+    subOrganization: [
+      {
+        '@type': 'Organization',
+        name: 'FOMO',
+        alternateName: ['פומו', 'FOMO פומו'],
+        url: 'https://fomo7.co.il/',
+        description: 'חברת הבת של WeCcelerate לשיווק ודיגיטל: קמפיינים ממומנים, קריאייטיב, הפקות וידאו ודפי נחיתה.',
+        parentOrganization: { '@id': `${SITE_CONFIG.url}/#organization` },
+      },
+    ],
+
     // sameAs: only the verified, owned WeCcelerate social profiles.
     // Twitter/X and GitHub are intentionally omitted — Twitter is not owned
     // by the company; GitHub is not user-facing. Adding unowned profiles

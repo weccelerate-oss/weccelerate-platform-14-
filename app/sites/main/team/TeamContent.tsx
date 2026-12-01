@@ -93,7 +93,16 @@ function Monogram({ name }: { name: string }) {
   );
 }
 
-const ecosystemPartners = [
+// FOMO (פומו) is the group's marketing subsidiary — Maor, 2026-12-01.
+// Role/description come from i18n (roleKey/textKey) so they translate.
+const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string }[] = [
+  {
+    name: 'FOMO (פומו)',
+    nameEn: 'FOMO',
+    roleKey: 'team.partner.fomo.role',
+    textKey: 'team.partner.fomo.text',
+    url: 'https://fomo7.co.il/',
+  },
   {
     name: '\u05DC\u05D0\u05D5\u05DE\u05D9\u05EA \u05E9\u05D9\u05E8\u05D5\u05EA\u05D9 \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA',
     nameEn: 'Leumit Health Care',
@@ -314,19 +323,25 @@ export default function TeamContent() {
             {t('team.partners.text')}
           </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ecosystemPartners.map((partner) => (
               <article
                 key={partner.nameEn}
                 className="border border-white/[0.06] bg-white/[0.03] p-8 hover:border-[#c8a951]/40 transition-colors"
               >
                 <h3 className="text-lg font-semibold text-white mb-1">
-                  {partner.name}
+                  {partner.url ? (
+                    <a href={partner.url} target="_blank" rel="noopener" className="hover:text-[#e8d48b] transition-colors">
+                      {partner.name}
+                    </a>
+                  ) : (
+                    partner.name
+                  )}
                 </h3>
                 <p className="text-xs font-medium text-[#c8a951] uppercase tracking-wider mb-3">
-                  {partner.role}
+                  {partner.roleKey ? t(partner.roleKey) : partner.role}
                 </p>
-                <p className="text-sm text-white/60">{partner.description}</p>
+                <p className="text-sm text-white/60">{partner.textKey ? t(partner.textKey) : partner.description}</p>
               </article>
             ))}
           </div>
