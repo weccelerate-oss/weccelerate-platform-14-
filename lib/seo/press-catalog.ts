@@ -30,6 +30,8 @@ export interface PressMention {
   outlet: string; // Must match a key in OUTLET_METADATA
   category: PressCategory;
   url?: string; // Public URL if available
+  /** Clipping of the article around the sentence that names us, under /images/press/. */
+  image?: string;
   excerpt?: string; // 1-2 sentence quote or summary
   language: 'he' | 'en';
   /** If true, the mention is a strong authority signal (major outlet / long feature). */
@@ -221,6 +223,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'ctech',
     category: 'announcement',
     url: 'https://www.calcalistech.com/ctechnews/article/hkfdmbuic',
+    image: '/images/press/ctech-2022-leumit-start-accelerator.jpg',
     excerpt:
       'Leumit Health Services and WeCcelerate agree to set up the Leumit WeCcelerate digital-health accelerator; quotes from WeCcelerate CEO Alon Pinhas and Leumit Start CEO Yizhar Laufer.',
     language: 'en',
@@ -233,6 +236,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'globes',
     category: 'mention',
     url: 'https://www.globes.co.il/news/article.aspx?did=1001420229',
+    image: '/images/press/globes-2022-alpert-fda.jpg',
     excerpt:
       'כתבה על ד"ר סוזן אלפרט, בכירה לשעבר ב-FDA, ועל השפעת שינויי המדיניות על חברות ביומד ישראליות. מציינת את הצטרפותה כיועצת רגולטורית לאקסלרטור Leumit WeCcelerate.',
     language: 'he',
@@ -245,6 +249,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'walla',
     category: 'announcement',
     url: 'https://finance.walla.co.il/item/3489051',
+    image: '/images/press/walla-2022-alpert-appointment.jpg',
     excerpt:
       'ד"ר סוזן אלפרט מונתה ליועצת מיוחדת לטכנולוגיות רפואיות ורגולציה באקסלרטור Leumit WeCcelerate, שמלווה יזמים מהרעיון הראשוני ועד מוצר עובד.',
     language: 'he',
@@ -256,6 +261,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'globes',
     category: 'interview',
     url: 'https://www.globes.co.il/news/article.aspx?did=1001426009',
+    image: '/images/press/globes-2022-leumit-partnership.jpg',
     excerpt:
       'ראיון המציין את שותפות Leumit-WeCcelerate כחברה משותפת עם לאומית שירותי בריאות למסלול יוזמות בריאות דיגיטלית.',
     language: 'he',
@@ -268,6 +274,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'calcalist',
     category: 'opinion',
     url: 'https://www.calcalist.co.il/calcalistech/article/r1f769xuel',
+    image: '/images/press/calcalist-2025-hinoch-data-budget.jpg',
     excerpt:
       'טור דעה מאת אברהם הינוך, סמנכ"ל השיווק בחברת WeCcelerate, על תקציב הדאטה הלאומי ואתגרי תשתיות המידע.',
     language: 'he',
@@ -279,6 +286,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'geektime',
     category: 'opinion',
     url: 'https://www.geektime.co.il/new-innovation-authority-program/',
+    image: '/images/press/geektime-2025-cto-innovation-authority.jpg',
     excerpt:
       'טור דעה מאת מנהל הטכנולוגיות (CTO) בחברת WeCcelerate על תוכנית החממות החדשה של רשות החדשנות.',
     language: 'he',
@@ -290,6 +298,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'geektime',
     category: 'profile',
     url: 'https://www.geektime.co.il/flash/financial-benefits-for-reserves/',
+    image: '/images/press/geektime-2024-reservist-calculator.jpg',
     excerpt:
       'כתבה על השקת מחשבון המענקים לאנשי מילואים על ידי שלושה הייטקיסטים, תוך אזכור של WeCcelerate כאחת החברות המעורבות.',
     language: 'he',
@@ -309,6 +318,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'themarker',
     category: 'opinion',
     url: 'https://www.themarker.com/blogs/2026-11-30/ty-article/000001a2-2d0e-d4e3-a3a6-ff2fb86c0000',
+    image: '/images/press/themarker-2026-pinhas-founders-certainty.jpg',
     excerpt:
       'טור דעה מאת רו"ח אלון פנחס, מנכ"ל ומייסד-שותף של וויסלרייט, על אי-הוודאות המיסויית של יזמים בישראל והצורך בוודאות כבר ביום הקמת החברה.',
     language: 'he',
@@ -321,6 +331,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'maariv',
     category: 'interview',
     url: 'https://www.maariv.co.il/economy/israel/article-1391747',
+    image: '/images/press/maariv-2026-pinhas-decart-amazon.jpg',
     excerpt:
       'אלון פנחס, מנכ"ל וויסלרייט, מסביר למעריב כיצד מבנה העסקה, רכישת נכסים מול רכישת מניות, משפיע על תשלום המס.',
     language: 'he',
@@ -332,6 +343,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'maariv',
     category: 'interview',
     url: 'https://www.maariv.co.il/economy/israel/article-1378340',
+    image: '/images/press/maariv-2026-pinhas-founders-tax.jpg',
     excerpt:
       'אלון פנחס, מנכ"ל וויסלרייט, מתייחס להצעת משרד האוצר לפטור ממס רווחי הון ליזמים ולתחרות מול ארה"ב על הקמת סטארטאפים.',
     language: 'he',
@@ -344,6 +356,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'arutz7',
     category: 'interview',
     url: 'https://www.inn.co.il/news/705539',
+    image: '/images/press/arutz7-2026-pinhas-robots.jpg',
     excerpt:
       'ראיון עם אלון פנחס, מנכ"ל וויסלרייט, על שילוב רובוטיקה ובינה מלאכותית בחיי היומיום ועל גבולות הרגולציה.',
     language: 'he',
@@ -355,6 +368,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'walla',
     category: 'mention',
     url: 'https://www.walla.co.il/tech/tech-news/3825742',
+    image: '/images/press/walla-2026-hinoch-ai-workload.jpg',
     excerpt:
       'כתבה בוואלה טק על מחקר שלפיו כלי AI מגדילים את עומס העבודה, עם התייחסות של אברהם הינוך, סמנכ"ל השיווק בוויסלרייט.',
     language: 'he',
@@ -366,6 +380,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'israeldefense',
     category: 'opinion',
     url: 'https://www.israeldefense.co.il/node/67967',
+    image: '/images/press/israeldefense-2026-pinhas-influence-apps.jpg',
     excerpt:
       'טור פרשנות מאת אלון פנחס, מנכ"ל וויסלרייט, על שימוש באפליקציות סלולריות ללוחמת תודעה.',
     language: 'he',
@@ -377,6 +392,7 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     outlet: 'calcalist',
     category: 'opinion',
     url: 'https://www.calcalist.co.il/calcalistech/article/s1xfff6aex',
+    image: '/images/press/calcalist-2025-sabag-deepfake-scams.jpg',
     excerpt:
       'טור דעה מאת עידו סבג, סמנכ"ל הטכנולוגיות בוויסלרייט, על הונאות דיפ-פייק והצורך בחובת גילוי וברגולציה.',
     language: 'he',

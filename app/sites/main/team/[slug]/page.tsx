@@ -144,6 +144,7 @@ export default async function FounderAuthorPage({ params }: { params: Promise<Pa
         title: mention.title,
         excerpt: mention.excerpt,
         url: mention.url,
+        image: mention.image,
       };
     });
 

@@ -95,18 +95,21 @@ function Monogram({ name }: { name: string }) {
 
 // FOMO (פומו) is the group's marketing subsidiary — Maor, 2026-12-01.
 // Role/description come from i18n (roleKey/textKey) so they translate.
-const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string }[] = [
+const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string; logo?: string; logoFit?: 'contain' | 'cover' }[] = [
   {
     name: 'FOMO (פומו)',
     nameEn: 'FOMO',
     roleKey: 'team.partner.fomo.role',
     textKey: 'team.partner.fomo.text',
     url: 'https://fomo7.co.il/',
+    logo: '/images/partners/fomo.webp',
   },
   {
     name: '\u05DC\u05D0\u05D5\u05DE\u05D9\u05EA \u05E9\u05D9\u05E8\u05D5\u05EA\u05D9 \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA',
     nameEn: 'Leumit Health Care',
     url: 'https://www.leumit.co.il/',
+    logo: '/images/logos/leumit-logo.webp',
+    logoFit: 'cover',
     role: '\u05E9\u05D5\u05EA\u05E3 \u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9',
     description: '\u05D2\u05D9\u05E9\u05D4 \u05DC\u05D3\u05D0\u05D8\u05D4 \u05E8\u05E4\u05D5\u05D0\u05D9, \u05E4\u05D9\u05D9\u05DC\u05D5\u05D8\u05D9\u05DD \u05E7\u05DC\u05D9\u05E0\u05D9\u05D9\u05DD \u05D5\u05D4\u05DB\u05D5\u05D5\u05E0\u05D4 \u05E8\u05D2\u05D5\u05DC\u05D8\u05D5\u05E8\u05D9\u05EA.',
   },
@@ -114,6 +117,7 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     name: '\u05D4\u05E8\u05E6\u05D5\u05D2 \u05E4\u05D5\u05E7\u05E1 \u05E0\u05D0\u05DE\u05DF',
     nameEn: 'Herzog Fox & Neeman',
     url: 'https://herzoglaw.co.il/he/',
+    logo: '/images/logos/herzog-fox-neeman.webp',
     role: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9',
     description: '\u05DC\u05D9\u05D5\u05D5\u05D9 \u05DE\u05E9\u05E4\u05D8\u05D9 \u2014 \u05D4\u05E1\u05DB\u05DE\u05D9 \u05D4\u05E9\u05E7\u05E2\u05D4, IP \u05D5\u05E8\u05D2\u05D5\u05DC\u05E6\u05D9\u05D4.',
   },
@@ -121,6 +125,7 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     name: '\u05D2\u05D5\u05E8\u05E0\u05D9\u05E6\u05E7\u05D9',
     nameEn: 'Gornitzky & Co.',
     url: 'https://www.gornitzky.co.il/',
+    logo: '/images/partners/gornitzky.png',
     role: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9',
     description: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9 \u05D1\u05EA\u05D7\u05D5\u05DE\u05D9 \u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05D4 \u05D5\u05D4\u05E1\u05DB\u05DE\u05D9\u05DD \u05DE\u05E1\u05D7\u05E8\u05D9\u05D9\u05DD.',
   },
@@ -128,6 +133,7 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     name: '\u05D0\u05E4\u05E8\u05D9\u05E7\u05D4 \u05D9\u05E9\u05E8\u05D0\u05DC',
     nameEn: 'Africa Israel',
     url: 'https://res.afi-g.com/',
+    logo: '/images/partners/africa-israel.png',
     role: '\u05E9\u05D5\u05EA\u05E3 \u05E2\u05E1\u05E7\u05D9',
     description: '\u05EA\u05E9\u05EA\u05D9\u05D5\u05EA, \u05E0\u05D3\u05DC"\u05DF \u05D5\u05E4\u05D9\u05EA\u05D5\u05D7 \u05E2\u05E1\u05E7\u05D9 \u05DC\u05E1\u05D8\u05D0\u05E8\u05D8\u05D0\u05E4\u05D9\u05DD.',
   },
@@ -340,6 +346,17 @@ export default function TeamContent() {
                 key={partner.nameEn}
                 className="border border-white/[0.06] bg-white/[0.03] p-8 hover:border-[#c8a951]/40 transition-colors"
               >
+                {partner.logo && (
+                  <div className="relative mb-5 h-16 w-40 overflow-hidden bg-white">
+                    <Image
+                      src={partner.logo}
+                      alt={`${partner.nameEn} logo`}
+                      fill
+                      sizes="160px"
+                      className={partner.logoFit === 'cover' ? 'object-cover' : 'object-contain p-2.5'}
+                    />
+                  </div>
+                )}
                 <h3 className="text-lg font-semibold text-white mb-1">
                   {partner.url ? (
                     <a href={partner.url} target="_blank" rel="noopener" className="hover:text-[#e8d48b] transition-colors">

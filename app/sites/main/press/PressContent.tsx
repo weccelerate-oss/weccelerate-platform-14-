@@ -9,6 +9,7 @@
  */
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import {
@@ -110,7 +111,19 @@ export default function PressContent() {
                     year: 'numeric',
                   });
                   const content = (
-                    <article className="rounded-2xl border border-white/8 bg-white/[0.02] p-5 transition-all hover:border-[#c8a951]/30 hover:bg-[#c8a951]/[0.04]">
+                    <article className="rounded-2xl border border-white/8 bg-white/[0.02] p-5 transition-all hover:border-[#c8a951]/30 hover:bg-[#c8a951]/[0.04] md:flex md:items-start md:gap-5">
+                      {mention.image && (
+                        <div className="relative mb-4 aspect-[900/520] w-full flex-shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white md:mb-0 md:w-64">
+                          <Image
+                            src={mention.image}
+                            alt={`${outletName}: ${tr(`press.item.${mention.id}.title`, mention.title)}`}
+                            fill
+                            sizes="(min-width: 768px) 256px, 100vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
                       <div className="mb-2 flex items-center gap-3 text-xs text-white/40">
                         <span className="font-semibold text-[#e8d48b] uppercase tracking-wider">
                           {outletName}
@@ -126,6 +139,7 @@ export default function PressContent() {
                           {tr(`press.item.${mention.id}.excerpt`, mention.excerpt ?? '')}
                         </p>
                       )}
+                      </div>
                     </article>
                   );
 
