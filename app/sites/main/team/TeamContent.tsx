@@ -104,6 +104,13 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     url: 'https://fomo7.co.il/',
   },
   {
+    name: 'Firefly',
+    nameEn: 'Firefly',
+    roleKey: 'team.partner.firefly.role',
+    textKey: 'team.partner.firefly.text',
+    url: 'https://firefly-tec.com/',
+  },
+  {
     name: '\u05DC\u05D0\u05D5\u05DE\u05D9\u05EA \u05E9\u05D9\u05E8\u05D5\u05EA\u05D9 \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA',
     nameEn: 'Leumit Health Care',
     url: 'https://www.leumit.co.il/',

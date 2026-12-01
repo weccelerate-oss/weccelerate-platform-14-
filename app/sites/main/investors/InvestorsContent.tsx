@@ -184,6 +184,28 @@ export function InvestorsContent() {
         </div>
       </section>
 
+      {/* Firefly — the group's investment fund (Maor, 2026-12-01) */}
+      <section className="section-padding bg-[#0d1321]" aria-labelledby="firefly-heading">
+        <div className="container-corporate max-w-3xl">
+          <p className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider mb-3">
+            {t('investors.firefly.tag')}
+          </p>
+          <h2 id="firefly-heading" className="heading-2 text-white mb-4">
+            {t('investors.firefly.title')}
+          </h2>
+          <p className="text-lg text-white/70 leading-relaxed mb-6">{t('investors.firefly.text')}</p>
+          <a
+            href="https://firefly-tec.com/"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 font-semibold text-[#e8d48b] hover:text-[#c8a951]"
+          >
+            {t('investors.firefly.link')}
+            <DirArrow className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="relative section-padding overflow-hidden text-center">
         <Image

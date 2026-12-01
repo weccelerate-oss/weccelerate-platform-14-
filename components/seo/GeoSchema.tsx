@@ -204,6 +204,14 @@ function buildOrganizationSchema() {
         description: 'חברת הבת של WeCcelerate לשיווק ודיגיטל: קמפיינים ממומנים, קריאייטיב, הפקות וידאו ודפי נחיתה.',
         parentOrganization: { '@id': `${SITE_CONFIG.url}/#organization` },
       },
+      {
+        // The group's investment fund (Maor, 2026-12-01).
+        '@type': 'Organization',
+        name: 'Firefly',
+        url: 'https://firefly-tec.com/',
+        description: 'קרן ההשקעות של קבוצת WeCcelerate: מחברת בין סטארטאפים למשקיעים ומלווה השקעות.',
+        parentOrganization: { '@id': `${SITE_CONFIG.url}/#organization` },
+      },
     ],
 
     // sameAs: only the verified, owned WeCcelerate social profiles.
