@@ -384,7 +384,7 @@ const heCore: Record<string, string> = {
   'team.hero.title2': 'מומחיות שמובילה חדשנות',
   'team.hero.text': 'ועדה מייעצת מנוסה, צוות מוביל ושותפים אסטרטגיים — כל הכלים להצלחת המיזם שלכם.',
   'team.founder.tag': 'Founder & CEO',
-  'team.founder.name': 'אלון פינחס',
+  'team.founder.name': 'אלון פנחס',
   'team.founder.bio': 'רו"ח מוסמך בהכשרתו, בוגר תואר ראשון לכלכלה וחשבונאות בהצטיינות מאוניברסיטת בן גוריון. עבד באינטל במחלקת הכספים וביצע הערכות שווי לחברות אינטל בישראל. מייסד ומנכ"ל WeCcelerate — Venture Builder שמחבר יזמים לאקוסיסטם של שותפים אסטרטגיים, מומחים ומשקיעים, ומוביל את החזון של בניית מיזמים מהרעיון ועד לשוק.',
   'team.founder.watchContent': 'צפו בפודקאסט ובראיונות',
   'team.advisory.tag': 'Advisory Board',
