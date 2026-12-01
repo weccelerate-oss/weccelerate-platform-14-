@@ -64,6 +64,11 @@ export const FOUNDER: TeamPerson = {
   isFounder: true,
   founderRank: 1,
   pressMentions: [
+    'themarker-2026-pinhas-founders-certainty',
+    'maariv-2026-pinhas-decart-amazon',
+    'maariv-2026-pinhas-founders-tax',
+    'arutz7-2026-pinhas-robots',
+    'israeldefense-2026-pinhas-influence-apps',
     'globes-2022-leumit-partnership',
     'calcalist-tag-page',
   ],
@@ -91,7 +96,7 @@ export const CO_FOUNDERS: TeamPerson[] = [
     credentials: ['שותף מייסד', 'סמנכ"ל שיווק'],
     isFounder: true,
     founderRank: 2,
-    pressMentions: ['calcalist-2025-hinoch-data-budget'],
+    pressMentions: ['walla-2026-hinoch-ai-workload', 'calcalist-2025-hinoch-data-budget'],
     expertGuides: ['pitch-deck-startup', 'tochnit-iskit-startup'],
   },
   {
@@ -108,6 +113,7 @@ export const CO_FOUNDERS: TeamPerson[] = [
     credentials: ['שותף מייסד', 'מהנדס מכונות'],
     isFounder: true,
     founderRank: 3,
+    pressMentions: ['calcalist-2025-sabag-deepfake-scams'],
     expertGuides: ['eich-lehakim-mizam', 'chipus-shutaf-meyased'],
   },
 ];

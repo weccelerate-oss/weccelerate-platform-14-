@@ -131,6 +131,26 @@ export const OUTLET_METADATA: Record<string, OutletMeta> = {
     url: 'https://www.iati.co.il',
     authority: 7,
   },
+  maariv: {
+    name: 'Maariv',
+    nameHe: 'מעריב',
+    url: 'https://www.maariv.co.il',
+    authority: 8,
+    sameAs: 'https://en.wikipedia.org/wiki/Maariv_(newspaper)',
+  },
+  arutz7: {
+    name: 'Arutz Sheva',
+    nameHe: 'ערוץ 7',
+    url: 'https://www.inn.co.il',
+    authority: 7,
+    sameAs: 'https://en.wikipedia.org/wiki/Arutz_Sheva',
+  },
+  israeldefense: {
+    name: 'Israel Defense',
+    nameHe: 'ישראל דיפנס',
+    url: 'https://www.israeldefense.co.il',
+    authority: 7,
+  },
 };
 
 /**
@@ -286,6 +306,92 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
       'כתבה על השקת מחשבון המענקים לאנשי מילואים על ידי שלושה הייטקיסטים, תוך אזכור של WeCcelerate כאחת החברות המעורבות.',
     language: 'he',
     featured: true,
+  },
+
+  // ============================================================
+  // Coverage from October 2025 to November 2026, added 2026-12-01.
+  // Every entry was opened and checked: headline, date and the
+  // sentence naming the WeCcelerate person are taken from the page.
+  // ============================================================
+
+  {
+    id: 'themarker-2026-pinhas-founders-certainty',
+    date: '2026-11-30',
+    title: 'כבלים לא יותירו את היזמים בישראל. ודאות ביום ההקמה דווקא כן',
+    outlet: 'themarker',
+    category: 'opinion',
+    url: 'https://www.themarker.com/blogs/2026-11-30/ty-article/000001a2-2d0e-d4e3-a3a6-ff2fb86c0000',
+    excerpt:
+      'טור דעה מאת רו"ח אלון פנחס, מנכ"ל ומייסד-שותף של וויסלרייט, על אי-הוודאות המיסויית של יזמים בישראל והצורך בוודאות כבר ביום הקמת החברה.',
+    language: 'he',
+    featured: true,
+  },
+  {
+    id: 'maariv-2026-pinhas-decart-amazon',
+    date: '2026-11-24',
+    title: `עסקת המיליארדים של דקארט היא התשובה של אמזון למשבר השבבים: "גיים צ'יינג'ר"`,
+    outlet: 'maariv',
+    category: 'interview',
+    url: 'https://www.maariv.co.il/economy/israel/article-1391747',
+    excerpt:
+      'אלון פנחס, מנכ"ל וויסלרייט, מסביר למעריב כיצד מבנה העסקה, רכישת נכסים מול רכישת מניות, משפיע על תשלום המס.',
+    language: 'he',
+  },
+  {
+    id: 'maariv-2026-pinhas-founders-tax',
+    date: '2026-10-18',
+    title: 'ישראל מול ארה"ב: הקרב על היזמים מתחיל הרבה לפני האקזיט',
+    outlet: 'maariv',
+    category: 'interview',
+    url: 'https://www.maariv.co.il/economy/israel/article-1378340',
+    excerpt:
+      'אלון פנחס, מנכ"ל וויסלרייט, מתייחס להצעת משרד האוצר לפטור ממס רווחי הון ליזמים ולתחרות מול ארה"ב על הקמת סטארטאפים.',
+    language: 'he',
+    featured: true,
+  },
+  {
+    id: 'arutz7-2026-pinhas-robots',
+    date: '2026-09-04',
+    title: 'מהפכת הבינה המלאכותית | כניסת הרובוטים לחיינו: איום או הבטחה?',
+    outlet: 'arutz7',
+    category: 'interview',
+    url: 'https://www.inn.co.il/news/705539',
+    excerpt:
+      'ראיון עם אלון פנחס, מנכ"ל וויסלרייט, על שילוב רובוטיקה ובינה מלאכותית בחיי היומיום ועל גבולות הרגולציה.',
+    language: 'he',
+  },
+  {
+    id: 'walla-2026-hinoch-ai-workload',
+    date: '2026-03-24',
+    title: 'חשבתם ש-AI יחסוך לכם זמן? מחקר עולמי חדש מספר סיפור אחר',
+    outlet: 'walla',
+    category: 'mention',
+    url: 'https://www.walla.co.il/tech/tech-news/3825742',
+    excerpt:
+      'כתבה בוואלה טק על מחקר שלפיו כלי AI מגדילים את עומס העבודה, עם התייחסות של אברהם הינוך, סמנכ"ל השיווק בוויסלרייט.',
+    language: 'he',
+  },
+  {
+    id: 'israeldefense-2026-pinhas-influence-apps',
+    date: '2026-03-02',
+    title: 'פרשנות | כשהטלפון מתגייס: לוחמת התודעה בכיס של כל איראני',
+    outlet: 'israeldefense',
+    category: 'opinion',
+    url: 'https://www.israeldefense.co.il/node/67967',
+    excerpt:
+      'טור פרשנות מאת אלון פנחס, מנכ"ל וויסלרייט, על שימוש באפליקציות סלולריות ללוחמת תודעה.',
+    language: 'he',
+  },
+  {
+    id: 'calcalist-2025-sabag-deepfake-scams',
+    date: '2025-10-27',
+    title: 'כשסלבריטאים והקולגה בעבודה הופכים כלי להונאה - מי יגן על הציבור?',
+    outlet: 'calcalist',
+    category: 'opinion',
+    url: 'https://www.calcalist.co.il/calcalistech/article/s1xfff6aex',
+    excerpt:
+      'טור דעה מאת עידו סבג, סמנכ"ל הטכנולוגיות בוויסלרייט, על הונאות דיפ-פייק והצורך בחובת גילוי וברגולציה.',
+    language: 'he',
   },
 ];
 
