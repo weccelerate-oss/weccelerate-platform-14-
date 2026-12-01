@@ -58,7 +58,7 @@ export const FOUNDER: TeamPerson = {
   bio: 'מייסד ומנכ"ל WeCcelerate — Venture Builder ישראלי. כלכלן במקצועו, בעל רקע ברואת חשבון באינטל. הוביל את הקמת המאיץ וליווי של סטארטאפים ישראלים משלב הרעיון ועד גיוסי Pre-Seed, Seed ו-Series A. שותף-מייסד של Firefly. מופיע באופן קבוע בתקשורת הישראלית (ערוץ הכלכלה, גלובס, רשת 13) כמומחה לאקוסיסטם הסטארטאפים.',
   bioEn:
     'Founder & CEO of WeCcelerate — an Israeli Venture Builder. Economist by training, former accountant at Intel. Led the founding of the accelerator and the mentorship of Israeli startups from idea stage through Pre-Seed, Seed, and Series A fundraising. Co-founder of Firefly. Regular media commentator on the Israeli startup ecosystem (Channel 14 Economy, Globes, Reshet 13).',
-  image: '/images/team/alon-pinchas.jpg',
+  image: '/images/team/alon.jpg',
   linkedin: 'https://www.linkedin.com/in/alon-pinhas-589a97172/',
   credentials: ['מייסד', 'מנכ"ל', 'כלכלן'],
   isFounder: true,
@@ -86,7 +86,7 @@ export const CO_FOUNDERS: TeamPerson[] = [
     bio: 'שותף מייסד וסמנכ"ל שיווק ב-WeCcelerate. פעיל בליווי יזמים ובפיתוח שותפויות אסטרטגיות. מצוטט בכתבות בכלכליסט וב-CTech על דאטה לאומית, אסטרטגיית שיווק לסטארטאפים ועתיד הענף.',
     bioEn:
       'Co-Founder and VP Marketing at WeCcelerate. Active in mentoring entrepreneurs and developing strategic partnerships. Cited in Calcalist and CTech on national data infrastructure, startup marketing strategy, and the future of the industry.',
-    image: '/images/team/avraham-hinoch.jpg',
+    image: '/images/team/avraham.jpg',
     linkedin: 'https://www.linkedin.com/in/avraham-heinoch-20168a231/',
     credentials: ['שותף מייסד', 'סמנכ"ל שיווק'],
     isFounder: true,
@@ -103,7 +103,7 @@ export const CO_FOUNDERS: TeamPerson[] = [
     bio: 'שותף מייסד של WeCcelerate. מהנדס מכונות במקצועו, חבר ילדות של אלון פנחס משכונה ד׳ בבאר שבע. מתמקד בפיתוח עסקי ובמסלולי ליווי לחברות פורטפוליו.',
     bioEn:
       'Co-Founder of WeCcelerate. Mechanical engineer by training, childhood friend of Alon Pinhas from Be\'er Sheva. Focuses on business development and portfolio company support tracks.',
-    image: '/images/team/ido-sabag.jpg',
+    image: '/images/ido2.png',
     linkedin: 'https://www.linkedin.com/in/ido-sabag-382b641b3/',
     credentials: ['שותף מייסד', 'מהנדס מכונות'],
     isFounder: true,
