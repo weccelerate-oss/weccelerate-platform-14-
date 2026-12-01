@@ -278,15 +278,14 @@ export default function MedTechGuidePillar() {
  <section className="mt-12 border border-white/[0.06] bg-[#0d1321] p-10 text-center text-white">
  <h2 className="mb-3 text-2xl font-bold md:text-3xl">בונים סטארטאפ רפואי?</h2>
  <p className="mb-6 text-lg opacity-90">
- שיחת הכרות 30 דקות — נבחן את הרעיון, נבדוק התאמה לתוכנית Leumit × WeCcelerate, ונקצר לך 6 חודשי
- ביורוקרטיה רגולטורית. ללא עלות.
+ בשיחת הכרות נבחן את הרעיון ונבדוק התאמה לתוכנית Leumit × WeCcelerate.
  </p>
  <div className="flex flex-wrap justify-center gap-3">
  <Link
  href="/contact"
  className="bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-bold text-[#070b1e] transition hover:opacity-90"
  >
- שיחת הכרות חינם →
+ שיחת הכרות →
  </Link>
  <Link
  href="/services/medtech-leumit"

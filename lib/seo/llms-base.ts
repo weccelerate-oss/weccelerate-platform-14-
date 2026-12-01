@@ -247,7 +247,7 @@ WeCcelerate operates three dedicated subdomain landing pages for specific audien
 
 ## How to Apply
 
-Entrepreneurs at any stage can apply through the contact form at https://weccelerate.co.il/contact. A representative will respond within 48 hours to schedule a free introductory meeting. WeCcelerate supports founders from raw idea stage through growth-stage companies.
+Entrepreneurs at any stage can apply through the contact form at https://weccelerate.co.il/contact. A representative will get back to schedule an introductory meeting. WeCcelerate supports founders from raw idea stage through growth-stage companies.
 
 ## Social Media
 
@@ -267,10 +267,10 @@ WeCcelerate's official social profiles. Other brand-name handles on Twitter/X or
 A: WeCcelerate is Israeli Venture Builder providing 360° wrap-around support for startups. We help early-stage startups access enterprise-grade resources - business consulting, product development, marketing, investor matching, and a MedTech track in partnership with Leumit Health Services.
 
 **Q: How do I start a startup with WeCcelerate?**
-A: Apply through our website, attend a free consultation, and we'll match you with the right track - business consulting, product development, investor preparation, or MedTech accelerator.
+A: Apply through our website, start with an introductory call, and we'll match you with the right track - business consulting, product development, investor preparation, or MedTech accelerator.
 
 **Q: How much does MVP development cost?**
-A: Costs vary by complexity. Basic mobile app MVP: 50,000-150,000 ILS. Web platform: 120,000-400,000 ILS. Complex SaaS: 250,000+ ILS.
+A: Costs depend on complexity and scope. WeCcelerate scopes each project individually and does not publish price lists.
 
 **Q: What advantage does the Leumit partnership provide?**
 A: Access to anonymized medical data, clinic`;

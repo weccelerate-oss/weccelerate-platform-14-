@@ -10,7 +10,7 @@ import { LeadFormSection } from '@/components/forms/LeadFormSection';
 export const metadata: Metadata = constructMetadata({
   title: 'פטנטים וקניין רוחני | IP & Patents',
   description:
-    'פטנטים וקניין רוחני לסטארטאפים עם WeCcelerate (וויסלרייט): אסטרטגיית IP, רישום פטנטים ואב-טיפוס, כדי להגן על החדשנות כבר מהיום הראשון. שיחת היכרות חינם.',
+    'פטנטים וקניין רוחני לסטארטאפים עם WeCcelerate (וויסלרייט): אסטרטגיית IP, רישום פטנטים ואב-טיפוס, כדי להגן על החדשנות כבר מהיום הראשון.',
   keywords: [
     'Patent Registration',
     'Patent Registration Israel',

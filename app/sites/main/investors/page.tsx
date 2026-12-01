@@ -10,7 +10,7 @@ import { LeadFormSection } from '@/components/forms/LeadFormSection';
 export const metadata: Metadata = constructMetadata({
   title: 'משקיעים וגיוס הון | Investors & Fundraising',
   description:
-    'גיוס הון לסטארטאפ עם WeCcelerate (וויסלרייט): הכנת מצגת משקיעים, אסטרטגיית גיוס וחיבור למשקיעי אנג׳ל, קרנות ושותפים אסטרטגיים בישראל. שיחת היכרות חינם.',
+    'גיוס הון לסטארטאפ עם WeCcelerate (וויסלרייט): הכנת מצגת משקיעים, אסטרטגיית גיוס וחיבור למשקיעי אנג׳ל, קרנות ושותפים אסטרטגיים בישראל.',
   keywords: [
     'Fundraising',
     'Fundraising Israel',

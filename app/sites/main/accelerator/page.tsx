@@ -123,7 +123,7 @@ const FAQS: ServiceFaqItem[] = [
   {
     question: 'איך מתחילים תהליך עם WeCcelerate?',
     answer:
-      'משאירים פרטים בטופס יצירת הקשר באתר. שיחת ההיכרות הראשונה היא ללא עלות, ובה מגדירים יחד מה המיזם צריך ואיזה מסלול מתאים לו.',
+      'משאירים פרטים בטופס יצירת הקשר באתר. בשיחת ההיכרות הראשונה מגדירים יחד מה המיזם צריך ואיזה מסלול מתאים לו.',
   },
   {
     question: 'האם אקסלרטור מבטיח גיוס השקעה?',
@@ -208,7 +208,7 @@ export default function AcceleratorPage() {
             href="/contact?source=accelerator-page"
             className="inline-flex items-center bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-8 py-4 text-lg font-bold rounded-sm transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
           >
-            לשיחת היכרות ללא עלות
+            לשיחת היכרות
           </Link>
         </div>
       </section>

@@ -119,13 +119,13 @@ export const comparisonsHe: Record<string, string> = {
   'comparisons.decision.medical.a': 'WeCcelerate × Leumit (אין אלטרנטיבה)',
   'comparisons.decision.undecided.q': 'מנסה להחליט?',
   'comparisons.decision.undecided.a':
-    'קביעת שיחת הכרות חינם איתנו, נמליץ בכנות (גם אם זה לא אנחנו)',
+    'קביעת שיחת הכרות איתנו, נמליץ בכנות (גם אם זה לא אנחנו)',
 
   // Final CTA
   'comparisons.cta.title': 'לא בטוח אם WeCcelerate מתאים לך?',
   'comparisons.cta.text':
     'שיחת הכרות. נבדוק במשותף — ואם המסלול הנכון הוא לא אנחנו, נכוון אותך לאן שכן.',
-  'comparisons.cta.button': 'שיחת הכרות חינם →',
+  'comparisons.cta.button': 'שיחת הכרות →',
 };
 
 export const comparisonsEn: Record<string, string> = {
@@ -250,7 +250,7 @@ export const comparisonsEn: Record<string, string> = {
   'comparisons.decision.medical.a': 'WeCcelerate × Leumit (no alternative)',
   'comparisons.decision.undecided.q': 'Trying to decide?',
   'comparisons.decision.undecided.a':
-    "Book a free intro call with us, we'll advise you honestly (even if it's not us)",
+    "Book an intro call with us, we'll advise you honestly (even if it's not us)",
 
   // Final CTA
   'comparisons.cta.title': 'Not sure if WeCcelerate is right for you?',

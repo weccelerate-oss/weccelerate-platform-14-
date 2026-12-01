@@ -10,7 +10,7 @@ import { LeadFormSection } from '@/components/forms/LeadFormSection';
 export const metadata: Metadata = constructMetadata({
   title: 'פיתוח טכנולוגי לסטארטאפים | Tech Partner, Not a Dev Shop',
   description:
-    'פיתוח טכנולוגי לסטארטאפים עם WeCcelerate (וויסלרייט): שותף טכנולוגי ולא בית תוכנה. אפיון, פיתוח MVP, CTO as a Service וליווי עד מוצר מוכן לשוק. שיחת היכרות חינם.',
+    'פיתוח טכנולוגי לסטארטאפים עם WeCcelerate (וויסלרייט): שותף טכנולוגי ולא בית תוכנה. אפיון, פיתוח MVP, CTO as a Service וליווי עד מוצר מוכן לשוק.',
   keywords: [
     'Tech Partner for Startups',
     'MVP Development',
