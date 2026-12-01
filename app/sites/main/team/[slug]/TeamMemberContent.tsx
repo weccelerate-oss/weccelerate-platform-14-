@@ -31,6 +31,8 @@ export interface RelatedPress {
   title: string;
   excerpt?: string;
   url?: string;
+  /** Clipping of the article, under /images/press/. */
+  image?: string;
 }
 
 interface TeamMemberContentProps {
@@ -156,7 +158,19 @@ export default function TeamMemberContent({
                   { day: 'numeric', month: 'long', year: 'numeric' },
                 );
                 const content = (
-                  <article className="border border-white/[0.06] bg-white/[0.03] p-5 transition-colors hover:border-[#c8a951]/50 hover:bg-white/[0.05]">
+                  <article className="border border-white/[0.06] bg-white/[0.03] p-5 transition-colors hover:border-[#c8a951]/50 hover:bg-white/[0.05] md:flex md:items-start md:gap-5">
+                    {mention.image && (
+                      <div className="relative mb-4 aspect-[900/520] w-full flex-shrink-0 overflow-hidden border border-white/[0.06] bg-white md:mb-0 md:w-64">
+                        <Image
+                          src={mention.image}
+                          alt={`${en ? mention.outletNameEn : mention.outletName}: ${mention.title}`}
+                          fill
+                          sizes="(min-width: 768px) 256px, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
                     <div className="mb-2 flex items-center gap-3 text-xs text-white/50">
                       <span className="font-semibold text-[#c8a951]">
                         {en ? mention.outletNameEn : mention.outletName}
@@ -168,6 +182,7 @@ export default function TeamMemberContent({
                     {mention.excerpt && (
                       <p className="mt-1 text-sm text-white/60">{mention.excerpt}</p>
                     )}
+                    </div>
                   </article>
                 );
                 return (
