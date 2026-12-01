@@ -18,7 +18,11 @@ const KEY = 'wecc_slidein_dismissed';
 export function SlideInOffer() {
   const pathname = usePathname() || '';
   const { t, dir } = useLanguage();
-  const enabled = /^\/guides\/.+/.test(pathname) || /^\/(funding-guide|medtech-guide|comparisons)/.test(pathname);
+  // Path is trusted only after mount — same hydration trap as StickyLeadBar:
+  // on prerendered pages the server sees the middleware-rewritten path.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const enabled = mounted && (/^\/guides\/.+/.test(pathname) || /^\/(funding-guide|medtech-guide|comparisons)/.test(pathname));
   const [show, setShow] = useState(false);
 
   useEffect(() => {
