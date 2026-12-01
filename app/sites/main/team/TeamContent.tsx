@@ -230,7 +230,7 @@ export default function TeamContent() {
             </div>
 
             <div className="relative">
-              <div className="aspect-[3/4] max-w-sm mx-auto bg-white/[0.05] overflow-hidden">
+              <div className="relative aspect-[3/4] max-w-sm mx-auto bg-white/[0.05] overflow-hidden">
                 <Image
                   src="/images/team/alon-pinhas.jpg"
                   alt={`${t('team.founder.name')} — ${t('team.founder.tag')}`}
