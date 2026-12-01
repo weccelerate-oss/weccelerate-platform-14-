@@ -6,7 +6,7 @@ export const teamHe: Record<string, string> = {
   // {name} is replaced at render time.
   'team.guides.title': 'תחומי מומחיות — מדריכים מ-{name}',
   'team.press.title': 'בתקשורת',
-  'team.cta.title': 'פניות ישירות ל-{name}',
+  'team.member.cta.title': 'פניות ישירות ל-{name}',
   'team.cta.text': 'עיתונאים, פודקאסטים, יזמים — דרך משרד WeCcelerate.',
   'team.cta.email': 'info@weccelerate.co.il',
   'team.back': '→ חזרה לכל הצוות',
@@ -20,7 +20,7 @@ export const teamEn: Record<string, string> = {
   'team.bio.title': 'Biography',
   'team.guides.title': 'Areas of expertise — guides by {name}',
   'team.press.title': 'In the media',
-  'team.cta.title': 'Direct inquiries to {name}',
+  'team.member.cta.title': 'Direct inquiries to {name}',
   'team.cta.text': 'Journalists, podcasts, entrepreneurs — via the WeCcelerate office.',
   'team.cta.email': 'info@weccelerate.co.il',
   'team.back': '← Back to the full team',

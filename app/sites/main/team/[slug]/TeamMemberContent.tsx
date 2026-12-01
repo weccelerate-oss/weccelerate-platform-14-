@@ -185,7 +185,7 @@ export default function TeamMemberContent({
         {/* CTA */}
         <section className="mt-12 rounded-2xl bg-slate-900 p-8 text-center text-white">
           <h2 className="mb-3 text-xl font-bold">
-            {t('team.cta.title').replace('{name}', name)}
+            {t('team.member.cta.title').replace('{name}', name)}
           </h2>
           <p className="mb-5 text-slate-300">
             {t('team.cta.text')}

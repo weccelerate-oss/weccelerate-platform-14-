@@ -119,6 +119,13 @@ export const OUTLET_METADATA: Record<string, OutletMeta> = {
     authority: 9,
     sameAs: 'https://en.wikipedia.org/wiki/Leumit_Health_Care_Services',
   },
+  walla: {
+    name: 'Walla! Finance',
+    nameHe: 'וואלה! כסף',
+    url: 'https://finance.walla.co.il',
+    authority: 7,
+    sameAs: 'https://en.wikipedia.org/wiki/Walla!',
+  },
   iati: {
     name: 'IATI — Israel Advanced Technology Industries',
     url: 'https://www.iati.co.il',
@@ -185,6 +192,43 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
   // Do NOT add unverified or paraphrased entries.
   // ============================================================
 
+  // Added 2026-12-01 from links Maor sent; headlines, dates and summaries
+  // checked against the live pages the same day.
+  {
+    id: 'ctech-2022-leumit-start-accelerator',
+    date: '2022-05-09',
+    title: 'Leumit Start teams up with WeCcelerate to create a digital health accelerator',
+    outlet: 'ctech',
+    category: 'announcement',
+    url: 'https://www.calcalistech.com/ctechnews/article/hkfdmbuic',
+    excerpt:
+      'Leumit Health Services and WeCcelerate agree to set up the Leumit WeCcelerate digital-health accelerator; quotes from WeCcelerate CEO Alon Pinhas and Leumit Start CEO Yizhar Laufer.',
+    language: 'en',
+    featured: true,
+  },
+  {
+    id: 'globes-2022-alpert-fda',
+    date: '2022-08-04',
+    title: 'שינויי המדיניות ב־FDA מבלבלים את חברות הביומד הישראליות. מה הן עושות לא נכון?',
+    outlet: 'globes',
+    category: 'mention',
+    url: 'https://www.globes.co.il/news/article.aspx?did=1001420229',
+    excerpt:
+      'כתבה על ד"ר סוזן אלפרט, בכירה לשעבר ב-FDA, ועל השפעת שינויי המדיניות על חברות ביומד ישראליות. מציינת את הצטרפותה כיועצת רגולטורית לאקסלרטור Leumit WeCcelerate.',
+    language: 'he',
+    featured: true,
+  },
+  {
+    id: 'walla-2022-alpert-appointment',
+    date: '2022-02-15',
+    title: 'בכירה לשעבר ב-FDA מונתה ליועצת ב-Leumit Weccelerate',
+    outlet: 'walla',
+    category: 'announcement',
+    url: 'https://finance.walla.co.il/item/3489051',
+    excerpt:
+      'ד"ר סוזן אלפרט מונתה ליועצת מיוחדת לטכנולוגיות רפואיות ורגולציה באקסלרטור Leumit WeCcelerate, שמלווה יזמים מהרעיון הראשוני ועד מוצר עובד.',
+    language: 'he',
+  },
   {
     id: 'globes-2022-leumit-partnership',
     date: '2022-10-03',
