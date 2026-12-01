@@ -22,6 +22,12 @@ import {
 export default function PressContent() {
   const { t, lang } = useLanguage();
 
+  // Catalog entries added without a translation key show their own text, not the key.
+  const tr = (key: string, fallback: string) => {
+    const value = t(key);
+    return value === key ? fallback : value;
+  };
+
   const mentions = sortPressDescending(PRESS_MENTIONS);
 
   const grouped = (Object.keys(PRESS_CATEGORIES) as PressCategory[])
@@ -113,11 +119,11 @@ export default function PressContent() {
                         <time dateTime={mention.date}>{dateFormatted}</time>
                       </div>
                       <h3 className="mb-2 text-lg font-semibold text-white">
-                        {t(`press.item.${mention.id}.title`)}
+                        {tr(`press.item.${mention.id}.title`, mention.title)}
                       </h3>
                       {mention.excerpt && (
                         <p className="text-sm leading-relaxed text-white/60">
-                          {t(`press.item.${mention.id}.excerpt`)}
+                          {tr(`press.item.${mention.id}.excerpt`, mention.excerpt ?? '')}
                         </p>
                       )}
                     </article>
