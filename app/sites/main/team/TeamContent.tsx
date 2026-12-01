@@ -149,6 +149,32 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
   },
 ];
 
+// Group companies (Maor, 2026-12-01). Photos and titles from fomo7.co.il/team
+// and firefly-tec.com, cropped to squares around the face.
+const groupCompanies = [
+  {
+    key: 'fomo',
+    url: 'https://fomo7.co.il/',
+    people: [
+      { name: 'יקיר עמר', nameEn: 'Yakir Amar', roleKey: 'team.group.fomo.yakir', image: '/images/group/fomo-yakir-amar.webp' },
+      { name: 'זוהר כהן', nameEn: 'Zohar Cohen', roleKey: 'team.group.fomo.zohar', image: '/images/group/fomo-zohar-cohen.webp' },
+      { name: 'מתי סיבר', nameEn: 'Mati Siber', roleKey: 'team.group.fomo.mati', image: '/images/group/fomo-mati-siber.webp' },
+      { name: 'נועה שלו', nameEn: 'Noa Shalev', roleKey: 'team.group.fomo.noa', image: '/images/group/fomo-noa-shalev.webp' },
+      { name: 'דיויד מיכאלי', nameEn: 'David Michaeli', roleKey: 'team.group.fomo.david', image: '/images/group/fomo-david-michaeli.webp' },
+      { name: 'שחר רינה יעקובי שמיס', nameEn: 'Shahar Rina Yakobi Shamis', roleKey: 'team.group.fomo.shahar', image: '/images/group/fomo-shahar-yakobi.webp' },
+    ],
+  },
+  {
+    key: 'firefly',
+    url: 'https://firefly-tec.com/',
+    people: [
+      { name: 'ששי אליה', nameEn: 'Sasi Elya', roleKey: 'team.group.ff.sasi', image: '/images/group/ff-sasi-elya.webp' },
+      { name: 'אלי יזרלביץ', nameEn: 'Eli Izralevitch', roleKey: 'team.group.ff.eli', image: '/images/group/ff-eli-izralevitch.webp' },
+      { name: 'אמיר שאול', nameEn: 'Amir Shaul', roleKey: 'team.group.ff.amir', image: '/images/group/ff-amir-shaul.webp' },
+    ],
+  },
+] as const;
+
 // =============================================================================
 // PAGE CONTENT
 // =============================================================================
@@ -328,6 +354,55 @@ export default function TeamContent() {
                   </ul>
                 )}
                 <meta itemProp="alternateName" content={member.nameEn} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Group Companies — FOMO and Firefly (Maor, 2026-12-01) */}
+      <section className="section-padding bg-[#070b1e]" aria-labelledby="group-heading">
+        <div className="container-corporate">
+          <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider">
+            {t('team.group.tag')}
+          </span>
+          <h2 id="group-heading" className="heading-1 text-white mt-2 mb-4">
+            {t('team.group.title')}
+          </h2>
+          <p className="body-large text-white/60 max-w-2xl mb-12">{t('team.group.text')}</p>
+
+          <div className="space-y-10">
+            {groupCompanies.map((co) => (
+              <article
+                key={co.key}
+                className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 md:p-10"
+              >
+                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+                  <div className="max-w-2xl">
+                    <h3 className="text-2xl font-bold text-white mb-3">{t(`team.group.${co.key}.title`)}</h3>
+                    <p className="text-white/65 leading-relaxed">{t(`team.group.${co.key}.text`)}</p>
+                  </div>
+                  <a
+                    href={co.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 shrink-0 font-semibold text-[#e8d48b] hover:text-[#c8a951]"
+                  >
+                    {t(`team.group.${co.key}.link`)}
+                    <DirArrow className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
+                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                  {co.people.map((p) => (
+                    <li key={p.nameEn} className="text-center">
+                      <div className="relative aspect-square w-full max-w-[150px] mx-auto mb-3 overflow-hidden rounded-full border border-white/10">
+                        <Image src={p.image} alt={p.name} fill sizes="150px" className="object-cover" />
+                      </div>
+                      <p className="text-sm font-semibold text-white">{p.name}</p>
+                      <p className="text-xs text-white/50 mt-1 leading-snug">{t(p.roleKey)}</p>
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
