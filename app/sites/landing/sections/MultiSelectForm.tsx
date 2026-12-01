@@ -165,7 +165,7 @@ export default function MultiSelectForm() {
                         onClick={() => toggleOption(opt.id)}
                         whileHover={{ y: -4, scale: 1.02 }}
                         whileTap={{ scale: 0.97 }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                         className={`group relative w-full p-5 rounded-2xl border-2 transition-colors duration-300 text-center ${
                           isSelected
                             ? 'border-[#c8a951] bg-[#c8a951]/10 shadow-lg shadow-[#c8a951]/20'
@@ -176,7 +176,7 @@ export default function MultiSelectForm() {
                           <motion.div
                             initial={{ scale: 0, rotate: -180 }}
                             animate={{ scale: 1, rotate: 0 }}
-                            transition={{ type: 'spring', stiffness: 500, damping: 15 }}
+                            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                             className="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-[#c8a951] flex items-center justify-center"
                           >
                             <CheckCircle2 className="w-4 h-4 text-[#070b1e]" />

@@ -71,7 +71,7 @@ export default function CaseStudies() {
             <ScrollReveal key={idx} variant="up" delay={idx * 120}>
               <motion.div
                 whileHover={{ y: -8 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative rounded-2xl overflow-hidden border border-white/8 bg-white/[0.02] hover:border-emerald-500/30 transition-all duration-500 h-full flex flex-col"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">

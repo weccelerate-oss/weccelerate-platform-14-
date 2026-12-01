@@ -128,6 +128,12 @@ export const OUTLET_METADATA: Record<string, OutletMeta> = {
     authority: 7,
     sameAs: 'https://en.wikipedia.org/wiki/Walla!',
   },
+  ice: {
+    name: 'ice',
+    nameHe: 'אייס',
+    url: 'https://www.ice.co.il',
+    authority: 6,
+  },
   iati: {
     name: 'IATI — Israel Advanced Technology Industries',
     url: 'https://www.iati.co.il',
@@ -396,6 +402,75 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
     excerpt:
       'טור דעה מאת עידו סבג, סמנכ"ל הטכנולוגיות בוויסלרייט, על הונאות דיפ-פייק והצורך בחובת גילוי וברגולציה.',
     language: 'he',
+  },
+  // Added 2026-12-01 (Maor asked for newer coverage). Headline, date and the
+  // sentence naming us were checked on each live page that day.
+  {
+    id: 'walla-2026-pinhas-pay-transparency',
+    date: '2026-07-02',
+    title: 'בקרוב אצלנו? באירופה יחייבו מעסיקים לחשוף שכר כבר בתחילת הגיוס',
+    outlet: 'walla',
+    category: 'mention',
+    url: 'https://finance.walla.co.il/item/3850344',
+    excerpt:
+      'כתבה בוואלה כסף על חובת שקיפות השכר באירופה, עם התייחסות של אלון פנחס, מנכ"ל וויסלרייט, לציפייה לשקיפות גם בישראל.',
+    language: 'he',
+  },
+  {
+    id: 'ctech-2025-pinhas-book-review',
+    date: '2025-12-18',
+    title: "CTech's Book Review: Practical tools for scenario creation",
+    outlet: 'ctech',
+    category: 'opinion',
+    url: 'https://www.calcalistech.com/ctechnews/article/pp4go7ft1',
+    excerpt:
+      'Book review by Alon Pinhas, CEO of WeCcelerate, of Tony Grundy\'s "Business Foresight" on scenario planning.',
+    language: 'en',
+  },
+  {
+    id: 'walla-2024-reservists-benefits',
+    date: '2024-11-27',
+    title: 'מילואימניקים יוזמים למילואימניקים: המיזם הטכנולוגי החדש למשרתי המילואים',
+    outlet: 'walla',
+    category: 'mention',
+    url: 'https://www.walla.co.il/tech/tech-news/3707619',
+    excerpt:
+      'כתבה בוואלה טכנולוגיה על מחשבון ההטבות ומועדון ההטבות למשרתי המילואים, שאלון פנחס, מנכ"ל WeCcelerate, הקים עם שני יזמים נוספים.',
+    language: 'he',
+  },
+  {
+    id: 'ice-2023-firefly-launch',
+    date: '2023-03-14',
+    title: 'בכירי השב"כ פותחים בקריירה חדשה: זו החברה החדשה שהקימו',
+    outlet: 'ice',
+    category: 'announcement',
+    url: 'https://www.ice.co.il/finance/news/article/947577',
+    excerpt:
+      'בכירים לשעבר בשב"כ חוברים לשותפי וויסלרייט, אלון פנחס, אברהם הינוך ועידו סבג, ומקימים את Firefly, שתקדם חיבורים והשקעות לסטארטאפים.',
+    language: 'he',
+  },
+  {
+    id: 'walla-2023-firefly-launch',
+    date: '2023-03-14',
+    title: 'שניים מבכירי השב"כ לשעבר מצטרפים לעולם הסטארטאפים',
+    outlet: 'walla',
+    category: 'announcement',
+    url: 'https://finance.walla.co.il/item/3565341',
+    excerpt:
+      'וואלה כסף על הקמת Firefly בידי בכירים לשעבר בשב"כ ושותפי WeCcelerate, אלון פנחס, אברהם הינוך ועידו סבג.',
+    language: 'he',
+  },
+  {
+    id: 'globes-2023-firefly-launch',
+    date: '2023-03-13',
+    title: 'יוצאי השב"כ מקימים חברה לקידום סטארט-אפים',
+    outlet: 'globes',
+    category: 'announcement',
+    url: 'https://www.globes.co.il/news/article.aspx?did=1001441081',
+    excerpt:
+      'ידיעה בגלובס על Firefly, החברה שהקימו יוצאי השב"כ יחד עם שותפי חברת הייעוץ וויסלרייט לקידום חיבורים והשקעות לסטארטאפים.',
+    language: 'he',
+    featured: true,
   },
 ];
 

@@ -83,7 +83,7 @@ export default function CTAForm() {
                 <motion.div
                   className="relative inline-block"
                   whileHover={{ scale: 1.05 }}
-                  transition={{ type: 'spring', stiffness: 300 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div
                     className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[100px] rounded-full pointer-events-none"

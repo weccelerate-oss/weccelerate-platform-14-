@@ -70,7 +70,7 @@ export default function Testimonials() {
             <ScrollReveal key={idx} variant="up" delay={idx * 120}>
               <motion.div
                 whileHover={{ y: -6 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="group h-full p-8 rounded-2xl border border-white/8 bg-white/[0.02] hover:border-[#c8a951]/25 transition-all duration-500 relative overflow-hidden"
               >
                 {/* Decorative gradient blob on hover */}

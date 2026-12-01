@@ -223,7 +223,7 @@ const enCore: Record<string, string> = {
   // Team members — Management
   'about.member.noam.name': 'Noam Ohayon',
   'about.member.noam.role': 'Head of Strategy',
-  'about.member.noam.bio': 'Expert in creating strategic partnerships, identifying business opportunities, and connecting with investors and venture capital funds.',
+  'about.member.noam.bio': 'Leads the strategy department: builds each venture\'s business strategy with its founders, identifies opportunities and partnerships, and connects founders with investors and companies.',
   'about.member.yaakov.name': 'Yaakov Koller',
   'about.member.yaakov.role': 'Head of Business Development',
   'about.member.yaakov.bio': 'Leads business development at WeCcelerate: partnerships, business opportunities and connecting founders with companies and investors.',

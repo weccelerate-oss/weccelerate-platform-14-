@@ -71,7 +71,7 @@ export default function JourneyShowcase() {
                 <motion.div
                   initial={{ rotate: item.rotate }}
                   whileHover={{ rotate: 0, scale: 1.05, y: -10 }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="relative bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 rounded-2xl p-3 sm:p-4 shadow-2xl shadow-[#c8a951]/10 group"
                   style={{ transformOrigin: 'center center' }}
                 >
@@ -94,7 +94,7 @@ export default function JourneyShowcase() {
                     {/* Floating icon */}
                     <motion.div
                       whileHover={{ rotate: 12, scale: 1.1 }}
-                      transition={{ type: 'spring', stiffness: 400 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="absolute bottom-3 left-3 w-11 h-11 rounded-xl bg-gradient-to-br from-[#c8a951]/30 to-[#e8d48b]/20 border border-[#c8a951]/40 backdrop-blur-md flex items-center justify-center"
                     >
                       <Icon className="w-5 h-5 text-[#e8d48b]" />

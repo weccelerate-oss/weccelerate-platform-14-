@@ -56,7 +56,7 @@ export default function ValueProps() {
  <ScrollReveal key={idx} variant="up" delay={idx * 120}>
  <motion.div
  whileHover={{ y: -8 }}
- transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+ transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
  className="group h-full rounded-2xl border border-white/8 bg-gradient-to-b from-white/[0.02] to-transparent hover:border-[#c8a951]/30 hover:from-[#c8a951]/[0.04] transition-all duration-500 text-center flex flex-col"
  >
  {/* Image wrapper */}
@@ -75,7 +75,7 @@ export default function ValueProps() {
  <div className="relative flex justify-center -mt-8 mb-4 z-10">
  <motion.div
  whileHover={{ rotate: 12, scale: 1.15 }}
- transition={{ type: 'spring', stiffness: 400 }}
+ transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
  className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#c8a951] to-[#e8d48b] border-4 border-[#050914] shadow-xl shadow-[#c8a951]/40"
  >
  <Icon className="w-8 h-8 text-[#070b1e]" />

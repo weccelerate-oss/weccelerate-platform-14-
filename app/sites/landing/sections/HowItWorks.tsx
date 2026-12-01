@@ -64,7 +64,7 @@ export default function HowItWorks() {
               <ScrollReveal key={idx} variant="up" delay={idx * 100}>
                 <motion.div
                   whileHover={{ y: -6 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="group relative h-full rounded-2xl border border-white/8 bg-white/[0.02] hover:border-[#c8a951]/30 hover:bg-[#c8a951]/[0.02] transition-all duration-500 overflow-hidden"
                 >
                   {/* Step image */}
@@ -83,7 +83,7 @@ export default function HowItWorks() {
                     <div className="absolute bottom-3 right-4 flex items-center gap-2">
                       <motion.div
                         whileHover={{ rotate: 12, scale: 1.1 }}
-                        transition={{ type: 'spring', stiffness: 400 }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                         className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#c8a951]/30 to-[#e8d48b]/20 border border-[#c8a951]/40 backdrop-blur-md flex items-center justify-center"
                       >
                         <Icon className="w-6 h-6 text-[#e8d48b]" />

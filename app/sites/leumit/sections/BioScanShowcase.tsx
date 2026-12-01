@@ -42,7 +42,7 @@ export default function BioScanShowcase() {
             <motion.div
               className="relative aspect-square sm:aspect-[5/4] lg:aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/20 group"
               whileHover={{ scale: 1.02 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
               <SafeImage
                 src="/images/landing-assets/leumit/section-divider-1.png"
@@ -129,7 +129,7 @@ export default function BioScanShowcase() {
                   <ScrollReveal key={idx} variant="right" delay={300 + idx * 100}>
                     <motion.div
                       whileHover={{ x: -6 }}
-                      transition={{ type: 'spring', stiffness: 300 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="flex items-start gap-4 p-4 rounded-xl border border-white/8 bg-white/[0.02] hover:border-cyan-500/25 hover:bg-cyan-500/[0.03] transition-all group cursor-default"
                     >
                       <div className="flex-shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-cyan-500/20 to-[#D4AF37]/10 border border-cyan-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">

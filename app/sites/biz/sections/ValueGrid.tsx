@@ -75,7 +75,7 @@ export default function ValueGrid() {
               <ScrollReveal key={idx} variant="up" delay={idx * 80}>
                 <motion.div
                   whileHover={{ y: -6 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="group relative h-full rounded-2xl border border-white/8 bg-white/[0.02] hover:border-emerald-500/30 hover:bg-emerald-500/[0.03] transition-all duration-500 overflow-hidden"
                 >
                   {/* Image strip */}
@@ -92,7 +92,7 @@ export default function ValueGrid() {
 
                     <motion.div
                       whileHover={{ rotate: 8, scale: 1.1 }}
-                      transition={{ type: 'spring', stiffness: 400 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="absolute bottom-3 right-4 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/40 backdrop-blur-md"
                     >
                       <Icon className="w-6 h-6 text-emerald-300" />

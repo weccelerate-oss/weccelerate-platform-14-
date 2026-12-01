@@ -109,7 +109,7 @@ export default function TracksGrid() {
               <ScrollReveal key={idx} variant="up" delay={idx * 80}>
                 <motion.div
                   whileHover={{ y: -6 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="group relative h-full rounded-2xl border border-white/8 bg-gradient-to-b from-white/[0.03] to-transparent hover:border-cyan-500/40 hover:from-cyan-500/[0.04] transition-all duration-500 overflow-hidden"
                   style={{ backdropFilter: 'blur(8px)' }}
                 >
@@ -129,7 +129,7 @@ export default function TracksGrid() {
                     <div className="absolute bottom-4 right-5">
                       <motion.div
                         whileHover={{ rotate: 12, scale: 1.1 }}
-                        transition={{ type: 'spring', stiffness: 400 }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                         className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/30 to-[#D4AF37]/20 border border-cyan-400/40 backdrop-blur-md shadow-lg shadow-cyan-500/20"
                       >
                         <Icon className="w-7 h-7 text-cyan-300" />
