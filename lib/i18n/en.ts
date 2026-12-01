@@ -222,11 +222,11 @@ const enCore: Record<string, string> = {
   'about.member.avraham.bio': 'Holds a B.Sc. in Engineering with honors. Marketing expert with extensive experience in advertising, public relations and digital marketing. Responsible for Go-to-Market strategy, company branding, and building a strong marketing presence.',
   // Team members — Management
   'about.member.noam.name': 'Noam Ohayon',
-  'about.member.noam.role': 'Head of Business Development',
+  'about.member.noam.role': 'Head of Strategy',
   'about.member.noam.bio': 'Expert in creating strategic partnerships, identifying business opportunities, and connecting with investors and venture capital funds.',
-  'about.member.lioz.name': 'Lioz Zohar',
-  'about.member.lioz.role': 'Head of Strategy',
-  'about.member.lioz.bio': 'After years of managing businesses in Europe, he sold his company, worked several years in fintech and then joined WeCcelerate. He and his department build the right strategy for success together with the entrepreneurs — from market research and competitor analysis, through building business models, to investor preparation and investment process support.',
+  'about.member.yaakov.name': 'Yaakov Koller',
+  'about.member.yaakov.role': 'Head of Business Development',
+  'about.member.yaakov.bio': 'Leads business development at WeCcelerate: partnerships, business opportunities and connecting founders with companies and investors.',
   // CTA
   'about.cta.title': 'Want to Join the Revolution?',
   'about.cta.text': 'If you have an idea that can change the world, we\'d love to hear from you.',

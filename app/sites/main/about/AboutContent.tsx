@@ -35,7 +35,7 @@ const founderIds: TeamMember[] = [
 const managementIds: TeamMember[] = [
   // TODO: Replace image for Noam with updated professional photo (to be provided)
   { id: 'noam', nameKey: 'about.member.noam.name', roleKey: 'about.member.noam.role', image: '/images/noam2.png', bioKey: 'about.member.noam.bio', objectPosition: 'center 20%' },
-  { id: 'lioz', nameKey: 'about.member.lioz.name', roleKey: 'about.member.lioz.role', image: '/images/team/lioz.jpg', bioKey: 'about.member.lioz.bio', objectPosition: 'center 10%' },
+  { id: 'yaakov', nameKey: 'about.member.yaakov.name', roleKey: 'about.member.yaakov.role', image: '/images/team/yaakov-koller.webp', bioKey: 'about.member.yaakov.bio', objectPosition: 'center 15%' },
 ];
 
 // =============================================================================
