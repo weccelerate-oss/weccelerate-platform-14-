@@ -30,7 +30,7 @@ interface TeamMember {
   role: string;
   roleEn: string;
   bio: string;
-  image: string;
+  image?: string;
   linkedin?: string;
   credentials?: string[];
 }
@@ -43,7 +43,6 @@ const advisoryBoard: TeamMember[] = [
     role: '\u05D7\u05D1\u05E8 \u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA',
     roleEn: 'Advisory Board Member',
     bio: '\u05DE\u05D5\u05DE\u05D7\u05D4 \u05D1\u05DB\u05D9\u05E8 \u05D1\u05EA\u05E2\u05E9\u05D9\u05D9\u05EA \u05D4\u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05D4 \u05D5\u05D4\u05D7\u05D3\u05E9\u05E0\u05D5\u05EA \u05D1\u05D9\u05E9\u05E8\u05D0\u05DC.',
-    image: '/images/team/sharon.jpg',
     credentials: ['\u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA'],
   },
   {
@@ -53,7 +52,6 @@ const advisoryBoard: TeamMember[] = [
     role: '\u05D7\u05D1\u05E8 \u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA',
     roleEn: 'Advisory Board Member',
     bio: '\u05E0\u05D9\u05E1\u05D9\u05D5\u05DF \u05E2\u05E9\u05D9\u05E8 \u05D1\u05DC\u05D9\u05D5\u05D5\u05D9 \u05E1\u05D8\u05D0\u05E8\u05D8\u05D0\u05E4\u05D9\u05DD \u05DE\u05D4\u05E8\u05E2\u05D9\u05D5\u05DF \u05DC\u05E9\u05D5\u05E7.',
-    image: '/images/team/on.jpg',
     credentials: ['\u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA'],
   },
   {
@@ -63,7 +61,6 @@ const advisoryBoard: TeamMember[] = [
     role: '\u05D7\u05D1\u05E8 \u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA',
     roleEn: 'Advisory Board Member',
     bio: '\u05E8\u05E7\u05E2 \u05E2\u05DE\u05D5\u05E7 \u05D1\u05E4\u05D9\u05EA\u05D5\u05D7 \u05E2\u05E1\u05E7\u05D9 \u05D5\u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9\u05D4 \u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05EA.',
-    image: '/images/team/elia.jpg',
     credentials: ['\u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA'],
   },
   {
@@ -73,7 +70,6 @@ const advisoryBoard: TeamMember[] = [
     role: '\u05D7\u05D1\u05E8 \u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA',
     roleEn: 'Advisory Board Member',
     bio: '\u05DE\u05D5\u05DE\u05D7\u05D4 \u05D1\u05D4\u05E9\u05E7\u05E2\u05D5\u05EA \u05D5\u05E4\u05D9\u05EA\u05D5\u05D7 \u05D0\u05E7\u05D5\u05E1\u05D9\u05E1\u05D8\u05DD \u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9.',
-    image: '/images/team/shahar.jpg',
     credentials: ['\u05D5\u05E2\u05D3\u05D4 \u05DE\u05D9\u05D9\u05E2\u05E6\u05EA'],
   },
 ];
@@ -86,7 +82,6 @@ const coreTeam: TeamMember[] = [
     role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
     roleEn: 'Core Team',
     bio: '\u05DC\u05D9\u05D5\u05D5\u05D9 \u05E1\u05D8\u05D0\u05E8\u05D8\u05D0\u05E4\u05D9\u05DD \u05DE\u05D4\u05D0\u05E4\u05D9\u05D5\u05DF \u05D4\u05E8\u05D0\u05E9\u05D5\u05E0\u05D9 \u05D5\u05E2\u05D3 \u05D4\u05E9\u05E7\u05D4 \u05D1\u05E9\u05D5\u05E7.',
-    image: '/images/team/tomer.jpg',
   },
   {
     id: 'meital',
@@ -95,7 +90,6 @@ const coreTeam: TeamMember[] = [
     role: '\u05E4\u05D9\u05E0\u05E0\u05E1\u05D9\u05DD',
     roleEn: 'Finance',
     bio: '\u05E0\u05D9\u05D4\u05D5\u05DC \u05E4\u05D9\u05E0\u05E0\u05E1\u05D9, \u05EA\u05E7\u05E6\u05D9\u05D1 \u05D5\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05DC\u05DB\u05DC\u05D9 \u05DC\u05DE\u05D9\u05D6\u05DE\u05D9\u05DD.',
-    image: '/images/team/meital.jpg',
     credentials: ['\u05E4\u05D9\u05E0\u05E0\u05E1\u05D9\u05DD'],
   },
   {
@@ -105,7 +99,6 @@ const coreTeam: TeamMember[] = [
     role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
     roleEn: 'Core Team',
     bio: '\u05DE\u05D5\u05DE\u05D7\u05D9\u05EA \u05D1\u05E4\u05D9\u05EA\u05D5\u05D7 \u05E2\u05E1\u05E7\u05D9 \u05D1\u05D9\u05E0\u05DC\u05D0\u05D5\u05DE\u05D9 \u05D5\u05D9\u05E6\u05D9\u05E8\u05EA \u05E9\u05D5\u05EA\u05E4\u05D5\u05D9\u05D5\u05EA \u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9\u05D5\u05EA.',
-    image: '/images/team/susan.jpg',
   },
   {
     id: 'amir-shaul',
@@ -114,7 +107,6 @@ const coreTeam: TeamMember[] = [
     role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
     roleEn: 'Core Team',
     bio: '\u05E0\u05D9\u05E1\u05D9\u05D5\u05DF \u05D1\u05E0\u05D9\u05D4\u05D5\u05DC \u05DE\u05D5\u05E6\u05E8 \u05D5\u05DC\u05D9\u05D5\u05D5\u05D9 \u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9 \u05DC\u05E1\u05D8\u05D0\u05E8\u05D8\u05D0\u05E4\u05D9\u05DD.',
-    image: '/images/team/amir-shaul.jpg',
   },
   {
     id: 'dani-topaz',
@@ -123,7 +115,6 @@ const coreTeam: TeamMember[] = [
     role: '\u05E6\u05D5\u05D5\u05EA \u05DE\u05D5\u05D1\u05D9\u05DC',
     roleEn: 'Core Team',
     bio: '\u05DE\u05D5\u05DE\u05D7\u05D4 \u05D1\u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9\u05D4 \u05E2\u05E1\u05E7\u05D9\u05EA \u05D5\u05D7\u05D9\u05D1\u05D5\u05E8 \u05DC\u05E9\u05D5\u05E7.',
-    image: '/images/team/dani-topaz.jpg',
   },
 ];
 
@@ -238,12 +229,13 @@ export default function TeamContent() {
             </div>
 
             <div className="relative">
-              <div className="aspect-[3/4] max-w-sm mx-auto bg-white/[0.05] overflow-hidden">
+              <div className="relative aspect-[3/4] max-w-sm mx-auto bg-white/[0.05] overflow-hidden">
                 <Image
-                  src="/images/team/alon-pinchas.jpg"
+                  src="/images/team/alon.jpg"
                   alt={`${t('team.founder.name')} — ${t('team.founder.tag')}`}
                   fill
-                  className="object-cover"
+                  sizes="(min-width: 1024px) 384px, 90vw"
+                  className="object-cover object-[center_15%]"
                   priority
                 />
               </div>
@@ -280,13 +272,22 @@ export default function TeamContent() {
                 itemType="https://schema.org/Person"
               >
                 <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-white/[0.05]">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                    itemProp="image"
-                  />
+                  {member.image ? (
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      itemProp="image"
+                    />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center text-5xl font-semibold text-[#c8a951]/60"
+                    >
+                      {member.name.charAt(0)}
+                    </div>
+                  )}
                   {member.linkedin && (
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070b1e]/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="absolute bottom-4 start-4 end-4">
@@ -353,13 +354,22 @@ export default function TeamContent() {
                 itemType="https://schema.org/Person"
               >
                 <div className="relative aspect-square mb-4 overflow-hidden bg-white/[0.05] mx-auto max-w-[200px]">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                    itemProp="image"
-                  />
+                  {member.image ? (
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      itemProp="image"
+                    />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center text-5xl font-semibold text-[#c8a951]/60"
+                    >
+                      {member.name.charAt(0)}
+                    </div>
+                  )}
                 </div>
                 <h3 className="text-base font-semibold text-white" itemProp="name">
                   {member.name}
