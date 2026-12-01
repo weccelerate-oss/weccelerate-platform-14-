@@ -73,6 +73,13 @@ function getThumbnailUrl(video: VideoItem): string | null {
   return null;
 }
 
+/** Small cards never need YouTube's 1280px "maxresdefault": the list loaded
+ *  ~1MB of them on the home page, and that size does not exist for every video
+ *  (one card 404'd, 2026-12-01). "hqdefault" exists for every video. */
+function toSmallThumb(url: string | null): string | null {
+  return url ? url.replace(/(i\.ytimg\.com\/vi\/[^/]+\/)maxresdefault\.jpg/, '$1hqdefault.jpg') : url;
+}
+
 // =============================================================================
 // MAIN COMPONENT
 // =============================================================================
@@ -144,6 +151,12 @@ export function VideoShowcase({ videos }: { videos: VideoItem[] }) {
                   <img
                     src={activeThumbnail}
                     alt={activeVideo.title}
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      const small = toSmallThumb(e.currentTarget.src);
+                      if (small && small !== e.currentTarget.src) e.currentTarget.src = small;
+                    }}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                   />
                 ) : (
@@ -317,11 +330,13 @@ export function VideoShowcase({ videos }: { videos: VideoItem[] }) {
             >
               <div className="relative aspect-video">
                 {(() => {
-                  const thumb = getThumbnailUrl(video);
+                  const thumb = toSmallThumb(getThumbnailUrl(video));
                   return thumb ? (
                     <img
                       src={thumb}
                       alt={video.title}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover"
                     />
                   ) : (
