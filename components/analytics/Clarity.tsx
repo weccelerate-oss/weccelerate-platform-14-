@@ -50,10 +50,15 @@ export function Clarity() {
 
   return (
     <Script id="ms-clarity" strategy="afterInteractive">
+      {/* The queue stub exists immediately (calls are kept); clarity.js itself
+          loads 4s after the page's load event so it stays out of the
+          loading-time main thread — see app/layout.tsx (GA, same pattern). */}
       {`(function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}
+        function later(){setTimeout(go,4000);}
+        if(l.readyState==="complete")later();else c.addEventListener("load",later);
       })(window, document, "clarity", "script", "${PROJECT_ID}");`}
     </Script>
   );
