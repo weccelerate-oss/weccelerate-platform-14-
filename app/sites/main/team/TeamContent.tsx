@@ -95,7 +95,7 @@ function Monogram({ name }: { name: string }) {
 
 // FOMO (פומו) is the group's marketing subsidiary — Maor, 2026-12-01.
 // Role/description come from i18n (roleKey/textKey) so they translate.
-const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string; logo?: string; logoFit?: 'contain' | 'cover' }[] = [
+const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string; logo?: string }[] = [
   {
     name: 'FOMO (פומו)',
     nameEn: 'FOMO',
@@ -110,13 +110,13 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     roleKey: 'team.partner.firefly.role',
     textKey: 'team.partner.firefly.text',
     url: 'https://firefly-tec.com/',
+    logo: '/images/partners/firefly.png',
   },
   {
     name: '\u05DC\u05D0\u05D5\u05DE\u05D9\u05EA \u05E9\u05D9\u05E8\u05D5\u05EA\u05D9 \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA',
     nameEn: 'Leumit Health Care',
     url: 'https://www.leumit.co.il/',
-    logo: '/images/logos/leumit-logo.webp',
-    logoFit: 'cover',
+    logo: '/images/partners/leumit.png',
     role: '\u05E9\u05D5\u05EA\u05E3 \u05D0\u05E1\u05D8\u05E8\u05D8\u05D2\u05D9',
     description: '\u05D2\u05D9\u05E9\u05D4 \u05DC\u05D3\u05D0\u05D8\u05D4 \u05E8\u05E4\u05D5\u05D0\u05D9, \u05E4\u05D9\u05D9\u05DC\u05D5\u05D8\u05D9\u05DD \u05E7\u05DC\u05D9\u05E0\u05D9\u05D9\u05DD \u05D5\u05D4\u05DB\u05D5\u05D5\u05E0\u05D4 \u05E8\u05D2\u05D5\u05DC\u05D8\u05D5\u05E8\u05D9\u05EA.',
   },
@@ -354,13 +354,13 @@ export default function TeamContent() {
                 className="border border-white/[0.06] bg-white/[0.03] p-8 hover:border-[#c8a951]/40 transition-colors"
               >
                 {partner.logo && (
-                  <div className="relative mb-5 h-16 w-40 overflow-hidden bg-white">
+                  <div className="relative mb-6 h-24 w-full overflow-hidden bg-white">
                     <Image
                       src={partner.logo}
                       alt={`${partner.nameEn} logo`}
                       fill
-                      sizes="160px"
-                      className={partner.logoFit === 'cover' ? 'object-cover' : 'object-contain p-2.5'}
+                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
+                      className="object-contain px-8 py-4"
                     />
                   </div>
                 )}
