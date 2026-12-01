@@ -94,6 +94,8 @@ const nextConfig: NextConfig = {
         ['/guides/hashvaat-acceleratorim', '/comparisons'],
         // Linked from the daily content brief (2026-10-18); the real page is medtech-leumit.
         ['/services/medtech', '/services/medtech-leumit'],
+        // Founder page slug corrected to the spelling he uses (Pinhas); keep the old URL working.
+        ['/team/alon-pinchas', '/team/alon-pinhas'],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
       // Guides merged into a stronger guide on the same intent (see lib/seo/guide-redirects.ts).
       ...Object.entries(MERGED_GUIDES).map(([source, destination]) => ({ source, destination, permanent: true })),

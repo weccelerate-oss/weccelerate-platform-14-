@@ -99,7 +99,7 @@ function buildOrganizationSchema() {
     founder: [
       {
         '@type': 'Person',
-        '@id': `${SITE_CONFIG.url}/team#alon-pinchas`,
+        '@id': `${SITE_CONFIG.url}/team#alon-pinhas`,
         name: 'Alon Pinhas',
         // Both English spellings are in active public use — his own LinkedIn
         // says "Pinhas". Listing both keeps the two forms resolving to one
@@ -107,7 +107,7 @@ function buildOrganizationSchema() {
         alternateName: ['אלון פנחס', 'Alon Pinchas'],
         jobTitle: 'Founder & CEO',
         worksFor: { '@id': `${SITE_CONFIG.url}/#organization` },
-        url: `${SITE_CONFIG.url}/team#alon-pinchas`,
+        url: `${SITE_CONFIG.url}/team#alon-pinhas`,
         image: `${SITE_CONFIG.url}/images/team/alon.jpg`,
         sameAs: ['https://www.linkedin.com/in/alon-pinhas-589a97172/'],
       },

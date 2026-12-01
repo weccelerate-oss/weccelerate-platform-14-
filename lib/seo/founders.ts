@@ -50,7 +50,7 @@ export interface TeamPerson {
 }
 
 export const FOUNDER: TeamPerson = {
-  id: 'alon-pinchas',
+  id: 'alon-pinhas',
   name: 'אלון פנחס',
   nameEn: 'Alon Pinhas',
   role: 'מייסד ומנכ"ל',

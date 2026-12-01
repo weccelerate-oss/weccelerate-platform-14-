@@ -22,7 +22,7 @@ type Params = { slug: string };
 // =============================================================================
 // Each founder gets a dedicated, indexable URL with full Person schema —
 // critical for E-E-A-T (Google YMYL) and for press citations that link to a
-// specific founder. Without these pages, /team#alon-pinchas is just an
+// specific founder. Without these pages, /team#alon-pinhas is just an
 // anchor; with these pages, the founder is a first-class entity.
 // =============================================================================
 
