@@ -285,7 +285,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('name') ? 'true' : undefined}
           aria-describedby={getFieldError('name') ? 'name-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('name') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -315,7 +315,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('email') ? 'true' : undefined}
           aria-describedby={getFieldError('email') ? 'email-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('email') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -345,7 +345,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('phone') ? 'true' : undefined}
           aria-describedby={getFieldError('phone') ? 'phone-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('phone') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -373,7 +373,7 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('company') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -396,7 +396,7 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white appearance-none
+            w-full px-10 py-3 bg-white/[0.05] border text-white appearance-none
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('stage') ? 'border-red-500' : 'border-white/[0.08]'}
@@ -432,7 +432,7 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30 resize-none
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30 resize-none
             focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
             disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('message') ? 'border-red-500' : 'border-white/[0.08]'}
