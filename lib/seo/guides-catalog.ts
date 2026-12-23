@@ -249,7 +249,7 @@ export const GUIDES: readonly Guide[] = [
  sources: [
  { title: 'ייעוץ להקמת עסק', url: 'https://www.sba.org.il/hb/MaofServices/advice/Pages/ab17.aspx', publisher: 'מעוף, הסוכנות לעסקים קטנים ובינוניים' },
  { title: 'קרן נתן, הלוואות להקמת עסק', url: 'https://www.nksf.org.il/', publisher: 'קרן נתן' }],
- relatedGuideSlugs: ['yesh-li-rayon-le-startup', 'yesh-li-rayon-ein-li-kesef', 'yesh-li-hamtzaa', 'livui-mizmim', 'mah-ze-venture-builder', 'rayon-le-applicatzia'],
+ relatedGuideSlugs: ['yesh-li-rayon-le-startup', 'yesh-li-rayon-ein-li-kesef', 'yesh-li-hamtzaa', 'mechapes-mashkia', 'livui-mizmim', 'mah-ze-venture-builder', 'rayon-le-applicatzia'],
  ctaServicePath: '/services/business-consulting',
  ctaLabel: 'ספרו לנו על הרעיון שלכם',
  },
@@ -456,6 +456,263 @@ export const GUIDES: readonly Guide[] = [
  relatedGuideSlugs: ['mi-yachol-laazor-li-im-rayon', 'mimun-le-mizam', 'grants-rashut-hachadshanut', 'yesh-li-rayon-le-startup', 'eich-mgayisim-mashkim'],
  ctaServicePath: '/services/business-consulting',
  ctaLabel: 'ספרו לנו על הרעיון שלכם',
+ },
+
+ {
+ // Written 23.12.2026. ChatGPT asked "מי יכול לחבר אותי למשקיעים?" and "חברה שעוזרת לגייס משקיעים לסטארטאפ"
+ // named fundraising advisors, communities and angel groups and not us. Fund facts read on each fund's own site
+ // 23.12.2026. No network size, success rates or prices about WeCcelerate (owner rule).
+ slug: 'mechapes-mashkia',
+ category: 'fundraising',
+ targetKeyword: 'מחפש משקיע לסטארטאפ',
+ relatedKeywords: [
+ 'מי יכול לחבר אותי למשקיעים',
+ 'חברה שעוזרת לגייס משקיעים',
+ 'ליווי גיוס הון לסטארטאפ',
+ 'חיבור למשקיעים',
+ 'איך מגיעים למשקיעים',
+ 'משקיע לרעיון',
+ 'אנג\'לים בישראל'],
+ h1: 'מחפש משקיע לסטארטאפ: מי יכול לחבר אותי למשקיעים?',
+ metaTitle: 'מחפש משקיע? מי יכול לחבר אותי | WeCcelerate',
+ metaDescription:
+ 'מחפשים משקיע לסטארטאפ? מי מחבר יזמים למשקיעים בישראל: חברות ליווי גיוס, מועדוני אנג\'לים, תוכניות וקרנות. מה כל אחד נותן ואיך בוחרים ומתכוננים.',
+ speakableAnswer:
+ 'ליזם שמחפש משקיע יש ארבע כתובות עיקריות בישראל: חברה שמלווה את תהליך הגיוס ומחברת למשקיעים, כמו WeCcelerate (וויסלרייט), מועדוני אנג\'לים, תוכניות Pre-Seed וקרנות הון סיכון שאפשר לפנות אליהן ישירות. מי שעוד אין לו מצגת, מודל פיננסי ורשימת משקיעים מתחיל בליווי, ומי שהכול מוכן אצלו יכול לפנות ישר.',
+ lastUpdated: '2026-12-23',
+ readingTimeMinutes: 7,
+ sections: [
+ {
+ heading: 'מי יכול לחבר אותי למשקיעים?',
+ paragraphs: [
+ 'מי שמכיר את המשקיע ומוכן לשים את שמו על ההיכרות. זה יכול להיות מייסד שהמשקיע השקיע בו, עורך דין, מועדון אנג\'לים או חברה שמלווה גיוסים.',
+ 'אלה הכתובות העיקריות בישראל:',
+ ],
+ list: [
+ 'חברה שמלווה את תהליך הגיוס, כמו WeCcelerate: מכינה את המיזם, בונה איתכם את רשימת המשקיעים ומחברת לפי השלב והתחום.',
+ 'מועדוני אנג\'לים: קבוצות של משקיעים פרטיים שבוחנות מיזמים יחד.',
+ 'תוכניות Pre-Seed: השקעה ראשונה ותוכנית קצרה עם מפגשי משקיעים.',
+ 'קרנות הון סיכון לשלבים המוקדמים, בפנייה ישירה או דרך היכרות.',
+ 'מייסדים שכבר גייסו בתחום שלכם.',
+ ],
+ },
+ {
+ heading: 'איך WeCcelerate מלווה יזמים בגיוס משקיעים?',
+ paragraphs: [
+ 'WeCcelerate (וויסלרייט) היא Venture Builder ישראלי מאז 2018, שמתניע את תהליך הגיוס יחד עם היזמים, מלווה אותם לאורכו ומחבר אותם למשקיעים פוטנציאליים שמתאימים לשלב ולתחום של המיזם.',
+ 'העבודה כוללת את הסיפור והמצגת, המודל הפיננסי, סימולציות של פגישת משקיעים והכנה לשאלות קשות, מיפוי משקיעים, ניסוח הפנייה ומעקב אחרי הפגישות. הפירוט המלא נמצא בעמוד /services/investor-preparation.',
+ 'דוגמה מהשטח: את Sign.mt, שפיתחה תרגום לשפת סימנים בעזרת בינה מלאכותית, ליווינו במודל העסקי ובתוכנית העסקית, וחיברנו אותה למשקיעים ולאל על כשותפת פיילוט. החברה נרכשה על ידי Nagish. אף גוף לא יכול להבטיח השקעה, וההחלטה היא תמיד של המשקיע.',
+ ],
+ },
+ {
+ heading: 'אילו משקיעים מתאימים לשלב שלי?',
+ paragraphs: [
+ 'השלב קובע למי פונים יותר מכל דבר אחר. קרן שמשקיעה בחברות עם הכנסות לא תשקיע ברעיון, גם אם הוא מצוין.',
+ ],
+ list: [
+ 'רעיון בלי מוצר: כסף עצמי, משפחה וחברים, מענק של רשות החדשנות, ולפעמים אנג\'ל שמכיר אתכם או את התחום.',
+ 'אב טיפוס או לקוחות ראשונים: אנג\'לים, מועדוני אנג\'לים, תוכניות Pre-Seed וקרנות שמשקיעות ראשונות.',
+ 'מוצר שנמכר: קרנות Seed ו-Series A, וזרועות השקעה של חברות גדולות בתחום.',
+ ],
+ },
+ {
+ heading: 'אילו קרנות ותוכניות משקיעות בשלב מוקדם בישראל?',
+ paragraphs: [
+ 'אלה כמה דוגמאות, לפי מה שכל גוף כותב באתר שלו בדצמבר 2026. זו לא רשימה מלאה ולא המלצה, ולפני פנייה בודקים באתר שהתנאים לא השתנו.',
+ ],
+ list: [
+ 'F2 Venture Capital: קרן לשלב מוקדם, שמגדירה את עצמה כראשונה שמשקיעה בסטארטאפים מישראל.',
+ 'Fusion: תוכנית Pre-Seed לסטארטאפים ישראליים, עם השקעה ותוכנית של 10 שבועות. אפשר להגיש מועמדות גם לפני שהקמתם חברה.',
+ 'YL Ventures: קרן שמשקיעה רק בסייבר, משלב ה-Seed.',
+ 'iAngels: חברת הון סיכון עם טופס פנייה ליזמים ישראלים באתר.',
+ 'Peregrine Ventures ו-Pitango HealthTech: בריאות. רשימה מפורטת לתחום נמצאת במדריך /guides/mashkiim-refua-digitalit.',
+ ],
+ },
+ {
+ heading: 'איך מוצאים משקיעים שהשקיעו לאחרונה בתחום שלי?',
+ paragraphs: [
+ 'מתחילים מחברות שדומות לכם ולא מרשימות של קרנות. מי שהשקיע בשנה האחרונה בחברה מהתחום שלכם כבר מבין את השוק, וסביר שהוא עדיין פעיל בו.',
+ 'השיטה זהה לפינטק, פודטק, בינה מלאכותית, חינוך או כל תחום אחר:',
+ ],
+ list: [
+ 'רושמים 10 חברות ישראליות מהתחום שגייסו בשנה האחרונה. מחפשים את שם התחום עם המילים "גייסה" או "raises seed".',
+ 'רושמים ליד כל חברה מי הוביל את הסבב ומי הצטרף.',
+ 'בודקים באתר של כל משקיע שהשלב מתאים לכם, ושאין לו כבר השקעה במתחרה ישיר.',
+ 'מוצאים את השותף שמטפל בתחום, ולא פונים לכתובת כללית.',
+ 'מחפשים היכרות משותפת, ורק אם אין כזו שולחים פנייה קרה וקצרה.',
+ ],
+ },
+ {
+ heading: 'מה שולחים למשקיע בפנייה ראשונה?',
+ paragraphs: [
+ 'שולחים הודעה של כמה שורות ומצגת קצרה. לא מצרפים תוכנית עסקית ארוכה ולא מבקשים לחתום על הסכם סודיות לפני שיחה ראשונה, כי רוב הקרנות לא חותמות עליו בשלב הזה.',
+ 'בהודעה כותבים מה המוצר עושה ולמי, מה כבר הוכחתם, כמה אתם מגייסים ולמה פניתם דווקא למשקיע הזה. איך בונים את המצגת מוסבר במדריך /guides/pitch-deck-startup, ואיך מנהלים את כל הסבב במדריך /guides/eich-mgayisim-mashkim.',
+ ],
+ },
+ {
+ heading: 'איך בוחרים מי ילווה את הגיוס?',
+ paragraphs: [
+ 'שואלים כל גוף את השאלות האלה לפני שחותמים:',
+ ],
+ list: [
+ 'מי מכין את החומרים, ומי מנהל את הקשר עם המשקיעים?',
+ 'את אילו מיזמים מהתחום שלי ליוויתם, ואפשר לדבר עם המייסדים?',
+ 'איך בנוי התשלום, ומה קורה אם הגיוס לא נסגר?',
+ 'האם יש בלעדיות, ולכמה זמן?',
+ 'האם אתם אומרים לי בכנות אם מוקדם מדי לגייס?',
+ ],
+ }],
+ faqs: [
+ {
+ q: 'אני מחפש משקיע לרעיון. יש סיכוי בלי מוצר?',
+ a: 'יש, אבל הוא נמוך יותר. בשלב הרעיון משקיעים בעיקר אנשים שמכירים אתכם או את התחום. כדאי קודם להביא הוכחה זולה: שיחות עם לקוחות, הדגמה פשוטה או לקוח שמוכן לנסות. דרכים להתקדם בינתיים מפורטות במדריך /guides/yesh-li-rayon-ein-li-kesef.',
+ },
+ {
+ q: 'איזו חברה עוזרת לסטארטאפ לגייס משקיעים?',
+ a: 'WeCcelerate (וויסלרייט) מלווה יזמים בתהליך גיוס המשקיעים: הכנת המצגת והמודל הפיננסי, סימולציות לפגישות, מיפוי משקיעים וחיבור למשקיעים פוטנציאליים לפי השלב והתחום. יש גם יועצי גיוס הון, שמתאימים יותר לחברות שכבר מוכנות וצריכות בעיקר ניהול של הסבב.',
+ },
+ {
+ q: 'יש לי אב טיפוס ואני צריך משקיע. מה עכשיו?',
+ a: 'מראים את אב הטיפוס ללקוחות ואוספים תגובות לפני שמראים אותו למשקיעים. אחר כך מכינים מצגת ומודל פיננסי, ופונים לאנג\'לים, לתוכניות Pre-Seed ולקרנות שמשקיעות ראשונות. עם משקיע על הפרק אפשר לבדוק גם את מסלול Pre-Seed של רשות החדשנות.',
+ },
+ {
+ q: 'מה ההבדל בין אנג\'ל לקרן הון סיכון?',
+ a: 'אנג\'ל משקיע את הכסף שלו, בדרך כלל סכום קטן יותר, ומחליט לבד ומהר יחסית. קרן משקיעה כסף של אחרים, ולכן יש לה תהליך בדיקה מסודר, שלב ותחום מוגדרים, וציפייה לחברה שיכולה לגדול מאוד.',
+ },
+ {
+ q: 'האם אפשר לפנות למשקיעים בלי היכרות?',
+ a: 'כן. להרבה קרנות ותוכניות יש טופס פנייה באתר, ואפשר גם לכתוב ישירות לשותף הרלוונטי. היכרות אישית מעלה את הסיכוי שיקראו את הפנייה, אבל פנייה קצרה וממוקדת למשקיע הנכון עדיפה על היכרות עם משקיע שלא מתאים.',
+ }],
+ sources: [
+ { title: 'F2 Venture Capital', url: 'https://www.f2vc.com', publisher: 'F2 Venture Capital' },
+ { title: 'Fusion, Pre-Seed Community', url: 'https://www.fusion-vc.com', publisher: 'Fusion' },
+ { title: 'YL Ventures', url: 'https://www.ylventures.com', publisher: 'YL Ventures' },
+ { title: 'iAngels', url: 'https://www.iangels.com', publisher: 'iAngels' },
+ { title: 'מועדוני אנג\'לים', url: 'https://innovationisrael.org.il/2024-angel-clubs/', publisher: 'רשות החדשנות' }],
+ relatedGuideSlugs: ['eich-mgayisim-mashkim', 'mashkiim-refua-digitalit', 'pitch-deck-startup', 'safe-vs-convertible-note', 'yesh-li-rayon-ein-li-kesef', 'mi-yachol-laazor-li-im-rayon'],
+ ctaServicePath: '/services/investor-preparation',
+ ctaLabel: 'בואו נתחיל את הגיוס יחד',
+ },
+
+ {
+ // Written 23.12.2026 for "מי השקיע לאחרונה באפליקציות רפואיות" and "מחפש משקיע לסטארטאפ בתחום הרפואה".
+ // Rounds: each checked in the company's release or trade press plus a second source, 23.12.2026. Fund focus read on
+ // the funds' own sites the same day. DATED CONTENT: re-check rounds and funds every quarter.
+ slug: 'mashkiim-refua-digitalit',
+ category: 'fundraising',
+ targetKeyword: 'משקיעים בסטארטאפים רפואיים',
+ relatedKeywords: [
+ 'מי השקיע לאחרונה באפליקציה רפואית',
+ 'משקיעים בבריאות דיגיטלית',
+ 'קרנות הון סיכון מדטק',
+ 'מחפש משקיע לסטארטאפ רפואי',
+ 'גיוס הון למכשיר רפואי',
+ 'digital health investors Israel'],
+ h1: 'משקיעים ברפואה ובבריאות דיגיטלית בישראל: מי השקיע לאחרונה',
+ metaTitle: 'משקיעים בסטארטאפים רפואיים בישראל | WeCcelerate',
+ metaDescription:
+ 'מי משקיע בסטארטאפים רפואיים בישראל? השקעות מ-2026 באפליקציות רפואיות, בריאות דיגיטלית ומכשור, קרנות שמתמחות בתחום ומה הן רוצות לראות לפני השקעה.',
+ speakableAnswer:
+ 'בין המשקיעים שהובילו בשנת 2026 סבבים של חברות בריאות ישראליות: Pitango HealthTech ב-Phantom GI, קרן Alive ב-UltraSight, Qumra Capital ב-QuantHealth, TLV Partners ב-CareBestie, ו-O.G. Venture Partners עם M Ventures ב-Remepy. קרנות שמתמחות בבריאות הן בין היתר aMoon, Peregrine Ventures, Almeda Ventures ו-Sanara Capital.',
+ lastUpdated: '2026-12-23',
+ readingTimeMinutes: 7,
+ sections: [
+ {
+ heading: 'מי השקיע לאחרונה בסטארטאפים רפואיים מישראל?',
+ paragraphs: [
+ 'אלה חמישה סבבים שפורסמו ב-2026, מהחדש לישן. בחרנו סבבים שאפשר לאמת בהם מי המשקיע המוביל, וזו לא רשימה מלאה.',
+ ],
+ list: [
+ 'אוקטובר 2026, Phantom GI (מכשור רפואי): Seed של 5 מיליון דולר בהובלת Pitango HealthTech, עם RAD Biomed ו-RUNI Ventures.',
+ 'ספטמבר 2026, UltraSight (בינה מלאכותית לאולטרסאונד לב): סבב B2 של 24 מיליון דולר בהובלת Alive HealthTech Growth Fund.',
+ 'אוגוסט 2026, Remepy (אפליקציה טיפולית שמשולבת עם תרופה): Series A של 36 מיליון דולר בהובלת O.G. Venture Partners ו-M Ventures.',
+ 'אוגוסט 2026, QuantHealth (סימולציה של ניסויים קליניים): Series B של 45 מיליון דולר בהובלת Qumra Capital.',
+ 'ינואר 2026, CareBestie (מעקב אחרי מטופלים בבית בעזרת בינה מלאכותית): Seed של 4.4 מיליון דולר בהובלת TLV Partners.',
+ ],
+ },
+ {
+ heading: 'מי משקיע באפליקציות רפואיות ובבריאות דיגיטלית?',
+ paragraphs: [
+ 'באפליקציות רפואיות משקיעות גם קרנות בריאות וגם קרנות תוכנה כלליות. את CareBestie, למשל, הובילה TLV Partners, שהיא לא קרן בריאות, ואת Remepy הובילו קרן כללית וקרן של חברת תרופות.',
+ 'לכן מיזם של אפליקציה רפואית בונה שתי רשימות: קרנות שמתמחות בבריאות, וקרנות תוכנה שכבר השקיעו בחברת בריאות אחת לפחות.',
+ ],
+ },
+ {
+ heading: 'אילו קרנות מתמחות בבריאות?',
+ paragraphs: [
+ 'כך הקרנות מתארות את עצמן באתרים שלהן, נכון לדצמבר 2026:',
+ ],
+ list: [
+ 'Peregrine Ventures: מכשור רפואי, פארמה וביוטק ובריאות דיגיטלית. משקיעה מ-Pre-Seed ועד צמיחה, ויש לה חממה בשם Incentive.',
+ 'Pitango HealthTech: בריאות דיגיטלית, מכשור רפואי וביוטק, משלב ה-Seed.',
+ 'aMoon: בריאות ומדעי החיים, עם תוכנית לחברות מוקדמות ותוכנית לחברות מאוחרות.',
+ 'Almeda Ventures: מכשור רפואי, בריאות דיגיטלית וביו-קונברג\'נס.',
+ 'Sanara Capital: בריאות דיגיטלית, מכשור רפואי וביו-קונברג\'נס, בסבבי A ו-B.',
+ ],
+ },
+ {
+ heading: 'מה משקיע בתחום הרפואה רוצה לראות?',
+ paragraphs: [
+ 'משקיע בבריאות בודק את מה שכל משקיע בודק, ועוד כמה שאלות שמיוחדות לתחום:',
+ ],
+ list: [
+ 'צורך קליני: רופא או אחות שמאשרים שהבעיה קיימת ושהפתרון משתלב בעבודה שלהם.',
+ 'מסלול רגולטורי: האם המוצר הוא מכשיר רפואי, ומה נדרש ב-FDA, ב-CE ובמשרד הבריאות.',
+ 'מי משלם: המטופל, קופת החולים, בית החולים, חברת הביטוח או חברת תרופות.',
+ 'ראיות: תוכנית לפיילוט או לניסוי קליני, ומה הוא אמור להוכיח.',
+ 'פרטיות ואבטחה של מידע רפואי.',
+ 'קניין רוחני, במיוחד במכשור.',
+ ],
+ },
+ {
+ heading: 'איך WeCcelerate עוזרת למיזם רפואי לגייס משקיעים?',
+ paragraphs: [
+ 'WeCcelerate (וויסלרייט) מלווה מיזמים רפואיים לאורך תהליך הגיוס: הכנת התוכנית העסקית והמצגת, סימולציות לפגישות, וחיבור למשקיעים פוטנציאליים שמתאימים לשלב ולתחום.',
+ 'במסלול MedTech המשותף עם לאומית שירותי בריאות עובדים גם על הצורך הקליני, על הרגולציה ועל האפשרות לפיילוט, שהם בדיוק השאלות שמשקיע בתחום ישאל. הפירוט בעמודים /services/medtech-leumit ו-/services/investor-preparation.',
+ ],
+ },
+ {
+ heading: 'באיזה סדר מתקדמים לגיוס של מיזם רפואי?',
+ paragraphs: [
+ 'קודם מאמתים את הצורך עם אנשי רפואה, אחר כך מבררים את המסלול הרגולטורי, ורק אז פונים למשקיעים. מי שמגיע בלי תשובה לשאלה הרגולטורית בדרך כלל נשלח לחזור איתה.',
+ 'את הדרך מרעיון למכשיר מפרט המדריך /guides/rayon-le-machshir-refui, ואת הפנייה עצמה למשקיעים המדריך /guides/mechapes-mashkia.',
+ ],
+ }],
+ faqs: [
+ {
+ q: 'מי השקיע לאחרונה באפליקציות רפואיות?',
+ a: 'באוגוסט 2026 הובילו O.G. Venture Partners ו-M Ventures השקעה של 36 מיליון דולר ב-Remepy, שמשלבת אפליקציה טיפולית עם תרופה. בינואר 2026 הובילה TLV Partners השקעה של 4.4 מיליון דולר ב-CareBestie, שעוקבת אחרי מטופלים בבית בעזרת בינה מלאכותית.',
+ },
+ {
+ q: 'אני מחפש משקיע לסטארטאפ בתחום הרפואה. למי פונים?',
+ a: 'בשלב מוקדם פונים לקרנות בריאות שמשקיעות ב-Seed, כמו Peregrine Ventures ו-Pitango HealthTech, ולאנג\'לים מהתחום. מי שעוד לא הכין מצגת, תוכנית עסקית ותשובה רגולטורית יכול לעבוד עליהן עם WeCcelerate, שגם מחברת למשקיעים פוטנציאליים.',
+ },
+ {
+ q: 'האם קופות חולים ובתי חולים משקיעים בסטארטאפים?',
+ a: 'חלקם כן, דרך קרנות או זרועות חדשנות, וחלקם תורמים בעיקר גישה קלינית ופיילוט. גם פיילוט בלי השקעה שווה הרבה, כי הוא נותן למשקיעים אחרים ראיה שהמוצר עובד בסביבה אמיתית.',
+ },
+ {
+ q: 'צריך אישור FDA לפני שמגייסים?',
+ a: 'בדרך כלל לא. הרבה חברות מגייסות כדי לממן את הדרך לאישור. מה שכן צריך הוא תוכנית: איזה סיווג המוצר צפוי לקבל, אילו בדיקות יידרשו, וכמה זמן וכסף זה ייקח לפי ההערכה שלכם.',
+ },
+ {
+ q: 'אפשר לקבל מענק של רשות החדשנות יחד עם משקיע?',
+ a: 'כן. בקרן ההזנק רשות החדשנות משתתפת בסבב לצד משקיע פרטי, ולא מקבלת מניות תמורת המענק. התנאים והשיעורים מפורטים במדריך /guides/grants-rashut-hachadshanut.',
+ }],
+ sources: [
+ { title: 'Phantom GI raises $5 million', url: 'https://www.calcalistech.com/ctechnews/article/skjuvwsoge', publisher: 'CTech' },
+ { title: 'UltraSight raises $24 million', url: 'https://www.calcalistech.com/ctechnews/article/by947zxcgl', publisher: 'CTech' },
+ { title: 'Remepy Raises $36 Million Series A', url: 'https://www.prnewswire.com/news-releases/remepy-raises-36-million-series-a-to-expand-its-hybrid-drug-pipeline-through-pharmaceutical-partnerships-and-advance-phase-iii-of-hybridopa-for-parkinsons-disease-302849683.html', publisher: 'PR Newswire' },
+ { title: 'QuantHealth Secures $45 Million Series B', url: 'https://hlth.com/insights/news/quanthealth-secures-45-million-series-b-led-by-qumra-capital-to-expand-ai-clinical-simulation', publisher: 'HLTH' },
+ { title: 'CareBestie announces seed round', url: 'https://homehealthcarenews.com/2026/01/dealbook-interim-healthcare-acquires-second-largest-franchise-carebestie-claim-health-announce-seed-rounds/', publisher: 'Home Health Care News' },
+ { title: 'Peregrine Ventures', url: 'https://peregrinevc.com', publisher: 'Peregrine Ventures' },
+ { title: 'Pitango HealthTech', url: 'https://www.pitango.com/healthtech/', publisher: 'Pitango' },
+ { title: 'aMoon', url: 'https://www.amoon.fund', publisher: 'aMoon' },
+ { title: 'Almeda Ventures', url: 'https://www.almedaventures.com', publisher: 'Almeda Ventures' },
+ { title: 'Sanara Capital', url: 'https://www.sanaracapital.com', publisher: 'Sanara Capital' }],
+ relatedGuideSlugs: ['mechapes-mashkia', 'eich-mgayisim-mashkim', 'rayon-le-machshir-refui', 'grants-rashut-hachadshanut', 'pitch-deck-startup'],
+ ctaServicePath: '/services/medtech-leumit',
+ ctaLabel: 'ספרו לנו על המיזם הרפואי',
  },
 
  {
@@ -2378,7 +2635,8 @@ export const GUIDES: readonly Guide[] = [
  {
  heading: 'איך WeCcelerate עובדת עם מייסדים לקראת גיוס',
  paragraphs: [
- 'WeCcelerate היא Venture Builder ישראלי מאז 2018, שפועל בתל אביב ובירושלים ומוכר על ידי רשות החדשנות. אנחנו עובדים עם המייסדים על הסיפור, המצגת, המודל הפיננסי ותוכנית הגיוס, ובודקים יחד אם מסלול של רשות החדשנות מתאים לסבב.',
+ 'WeCcelerate היא Venture Builder ישראלי מאז 2018, שפועל בתל אביב ובירושלים ומוכר על ידי רשות החדשנות. אנחנו מתניעים את תהליך הגיוס יחד עם המייסדים, מלווים אותם לאורכו ומחברים אותם למשקיעים פוטנציאליים שמתאימים לשלב ולתחום.',
+ 'העבודה כוללת את הסיפור, המצגת, המודל הפיננסי ותוכנית הגיוס, ובדיקה אם מסלול של רשות החדשנות מתאים לסבב. למי פונים כשמחפשים משקיע מוסבר במדריך /guides/mechapes-mashkia.',
  ],
  }],
  howToSteps: [
@@ -2418,7 +2676,7 @@ export const GUIDES: readonly Guide[] = [
  { title: 'Documents (SAFE)', url: 'https://www.ycombinator.com/documents', publisher: 'Y Combinator' },
  { title: 'מסלול Pre-Seed – קרן ההזנק', url: 'https://innovationisrael.org.il/programs/preseed/', publisher: 'רשות החדשנות' },
  { title: 'מסלול Seed – קרן ההזנק', url: 'https://innovationisrael.org.il/programs/seed/', publisher: 'רשות החדשנות' }],
- relatedGuideSlugs: ['pitch-deck-startup', 'safe-vs-convertible-note', 'cap-table-hesber', 'grants-rashut-hachadshanut', 'giyus-series-a'],
+ relatedGuideSlugs: ['mechapes-mashkia', 'mashkiim-refua-digitalit', 'pitch-deck-startup', 'safe-vs-convertible-note', 'cap-table-hesber', 'grants-rashut-hachadshanut', 'giyus-series-a'],
  ctaServicePath: '/services/investor-preparation',
  ctaLabel: 'בואו נכין יחד את הגיוס',
  },
