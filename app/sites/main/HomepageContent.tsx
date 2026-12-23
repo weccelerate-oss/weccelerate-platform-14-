@@ -23,6 +23,7 @@ import { VideoShowcase } from './VideoShowcase';
 import { EventsShowcase } from './EventsShowcase';
 import { AutoScrollCarousel } from './AutoScrollCarousel';
 import { HeroBackground } from './HeroVideo';
+import { SketchHome } from './SketchHome';
 import { NavigationButtons, LocationMap } from '@/components/ui/NavigationButtons';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { useLanguage } from '@/lib/i18n';
@@ -193,7 +194,31 @@ const alumniCompanies = [
 // MAIN COMPONENT
 // =============================================================================
 
+/** Short quotes that talk about the people, not about results. Shown verbatim. */
+function sketchQuotes(stories: StoryItem[]) {
+  return stories
+    .filter((s) => s.quote.length < 260 && !/\d|השקעה|גיוס|לקוחות משלמים/.test(s.quote))
+    .slice(0, 4)
+    .map((s) => ({ id: s.id, quote: s.quote.trim(), by: [s.personName, s.personRole].filter(Boolean).join(', ') }));
+}
+
 export function HomepageContent({ news, events, videos, stories }: HomepageContentProps) {
+  const { lang } = useLanguage();
+  if (lang === 'he') {
+    return (
+      <main id="main-content">
+        <SketchHome quotes={sketchQuotes(stories)} picker={<StagePicker />}>
+          <ServiceEcosystem />
+          <PartnersSection />
+          <VideosSection videos={videos} />
+          <AlumniSection />
+          <PressSection articles={news} />
+          <NewsSection events={events} />
+        </SketchHome>
+      </main>
+    );
+  }
+
   return (
     <div className="bg-[#070b1e] min-h-screen">
       <LiveTicker updates={news.map((n) => ({ ...n, urgencyLevel: (n.urgencyLevel?.toLowerCase?.() ?? 'normal') as 'normal' | 'important' | 'urgent' | 'breaking' }))} speed={4} pauseOnHover={true} />
