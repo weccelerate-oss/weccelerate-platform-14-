@@ -130,7 +130,7 @@ const enCore: Record<string, string> = {
   // =========================================================================
   // FOOTER
   // =========================================================================
-  'footer.description': "Israel's leading Venture Builder — building and accelerating startups in technology, health, and innovation.",
+  'footer.description': 'WeCcelerate is an Israeli venture builder and startup accelerator. We work with founders from idea to fundraising, in Tel Aviv and Jerusalem.',
   'footer.company': 'Company',
   'footer.services': 'Services',
   'footer.content': 'Content',
