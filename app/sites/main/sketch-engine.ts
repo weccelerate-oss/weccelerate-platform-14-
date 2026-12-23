@@ -106,7 +106,7 @@ function story(u){const{W,H}=R,max=Math.max(W,H),min=Math.min(W,H);
 let T5=0;function centre(){wall.style.transform='none';tiles[4].style.transform='none';const a=tiles[4].getBoundingClientRect(),b=tiles[4].firstElementChild.getBoundingClientRect();T5=(b.top+b.height/2)-(a.top+a.height/2)}
 let now=null,last=-1;
 const ph=$('ph'),pic=ph.firstElementChild,v=$('v'),clip=root.querySelector<HTMLElement>('.clip')!,hand=root.querySelector<HTMLElement>('.us .hand')!;
-tick=(force?:boolean)=>{const y=scrollY,H=innerHeight;if(now===null)now=y;now=Math.abs(y-now)<.4||Math.abs(y-now)>H*2?y:now+(y-now)*.16;if(now===last&&!force)return;last=now;const d=y-now,top=e=>e.getBoundingClientRect().top+d;
+tick=(force?:boolean)=>{if(!root.isConnected)return;const y=scrollY,H=innerHeight;if(now===null)now=y;now=Math.abs(y-now)<.4||Math.abs(y-now)>H*2?y:now+(y-now)*.16;if(now===last&&!force)return;last=now;const d=y-now,top=e=>e.getBoundingClientRect().top+d;
  const pt=$('pile').getBoundingClientRect().top+d;story(Math.max(-1.2,Math.min(7.2,(NAV-pt)/R.H)));
  const k=seg(now,0,H*.9);v.style.transform=`perspective(1200px) translateY(${k*12}%) scale(${1-k*.42}) rotate(${-k*7}deg)`;
  const q=io(seg(H-top(ph),H*.15,H*.95));ph.style.clipPath=`inset(${(1-q)*16}% ${(1-q)*30}% ${(1-q)*10}%)`;pic.style.transform=`scale(${1.35-.35*q})`;
@@ -114,7 +114,7 @@ tick=(force?:boolean)=>{const y=scrollY,H=innerHeight;if(now===null)now=y;now=Ma
  if(shown){const sp=shown.children,z=seg(H-top(shown),H*.2,H*.75);[...sp].forEach((e,i)=>e.style.opacity=.16+.84*c01(z*(sp.length+4)-i))}
  const n=over(seg(H-top($('form')),H*.25,H*.6));clip.style.transform=`translate(${(1-n)*50}vw,${(1-n)*-60}vh) rotate(${-6-(1-n)*200}deg)`;clip.style.opacity=n>0?1:0;
 };
-const refit=()=>{measure();centre();tick(true)};
+const refit=()=>{if(!root.isConnected)return;measure();centre();tick(true)};
 on(window,'resize',refit);document.fonts.ready.then(()=>dead||refit());refit();(function loop(){tick();raf=requestAnimationFrame(loop)})();
 }
 load('cup');
