@@ -43,33 +43,39 @@ export function SiteFooter() {
       { name: t('footer.investorPrep'), href: '/services/investor-preparation' },
     ],
     resources: [
+      { name: t('footer.accelerator'), href: '/accelerator' },
       { name: t('footer.events'), href: '/events' },
-      { name: t('footer.blog'), href: '/blog' },
       { name: t('footer.videos'), href: '/videos' },
+      { name: t('footer.blog'), href: '/blog' },
+      { name: t('footer.press'), href: '/press' },
+      { name: t('footer.faq'), href: '/faq' },
+      { name: t('footer.glossary'), href: en ? '/en/glossary' : '/glossary' },
+    ],
+    // Hebrew guides, in the words founders search with. English has its own mirror.
+    guides: [
       { name: t('footer.guides'), href: guidesHub },
-      // Direct links to highest-traffic guides — boosts internal PageRank
-      // by giving Google strong site-wide signals on the most commercial
-      // pages. Order: highest-volume keyword first.
-      { name: t('footer.guideHaveIdea'), href: en ? guidesHub : '/guides/yesh-li-rayon-le-startup' },
-      { name: t('footer.guideStartupSupport'), href: en ? guidesHub : '/guides/livui-startupim' },
-      { name: t('footer.guideStartVenture'), href: en ? guidesHub : '/guides/eich-lehakim-mizam' },
-      { name: t('footer.guideRaiseInvestors'), href: en ? '/en/guides/raise-funding-israel' : '/guides/eich-mgayisim-mashkim' },
-      { name: t('footer.guideMedtechTrack'), href: en ? '/en/guides/medtech-startup-israel' : '/guides/eich-lehakim-startup-refui' },
-      { name: t('footer.guideFindInvestor'), href: en ? '/en/guides/raise-funding-israel' : '/guides/mechapes-mashkia' },
+      ...(en
+        ? [
+            { name: t('footer.guideRaiseInvestors'), href: '/en/guides/raise-funding-israel' },
+            { name: t('footer.guideMedtechTrack'), href: '/en/guides/medtech-startup-israel' },
+          ]
+        : [
+            { name: t('footer.guideHaveIdea'), href: '/guides/yesh-li-rayon-le-startup' },
+            { name: t('footer.guideStartupSupport'), href: '/guides/livui-startupim' },
+            { name: t('footer.guideStartVenture'), href: '/guides/eich-lehakim-mizam' },
+            { name: t('footer.guideFindInvestor'), href: '/guides/mechapes-mashkia' },
+            { name: t('footer.guideRaiseInvestors'), href: '/guides/eich-mgayisim-mashkim' },
+            { name: t('footer.guideMedtechTrack'), href: '/guides/eich-lehakim-startup-refui' },
+          ]),
       { name: t('footer.fundingGuide'), href: en ? '/en/funding-guide' : '/funding-guide' },
       { name: t('footer.medtechGuide'), href: en ? '/en/medtech-guide' : '/medtech-guide' },
-      { name: t('footer.glossary'), href: en ? '/en/glossary' : '/glossary' },
-      // /faq and /press translate in place (no /en mirror needed).
-      { name: t('footer.accelerator'), href: '/accelerator' },
-      { name: t('footer.faq'), href: '/faq' },
-      { name: t('footer.press'), href: '/press' },
     ],
   };
 
   return (
     <footer className="relative bg-[#050810] border-t border-white/5" role="contentinfo">
       <div className="container-corporate py-16 sm:py-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="mb-6">
@@ -141,6 +147,17 @@ export function SiteFooter() {
             <h4 className="font-semibold text-white text-sm mb-5">{t('footer.content')}</h4>
             <ul className="space-y-3">
               {footerLinks.resources.map((link) => (
+                <li key={link.href + link.name}>
+                  <Link href={link.href} className="text-white/60 hover:text-gold-400 transition-colors text-sm">{link.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t('footer.guidesLinks')}>
+            <h4 className="font-semibold text-white text-sm mb-5">{t('footer.guidesHeading')}</h4>
+            <ul className="space-y-3">
+              {footerLinks.guides.map((link) => (
                 <li key={link.href + link.name}>
                   <Link href={link.href} className="text-white/60 hover:text-gold-400 transition-colors text-sm">{link.name}</Link>
                 </li>
