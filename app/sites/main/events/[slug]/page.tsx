@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getEventBySlug, getEvents } from '@/lib/db-repository';
+import { clampDescription } from '@/lib/seo/clamp-description';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
 import EventDetailContent from './EventDetailContent';
 import { decodeSlug } from '@/lib/decode-slug';
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
   return constructMetadata({
     title: event.name,
-    description,
+    description: clampDescription(description),
     path: `/events/${slug}`,
     image: event.imageUrl ?? undefined,
     locale: 'he',

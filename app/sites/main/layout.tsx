@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { CorporateNavbar } from '@/components/layout/CorporateNavbar';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 import { StickyLeadBar } from '@/components/forms/StickyLeadBar';
+import { SiteFooter } from '@/components/layout/SiteFooter';
 import { UnlessPath } from '@/components/layout/UnlessPath';
 import { SlideInOffer } from '@/components/forms/SlideInOffer';
 import { AccessibilityWidget } from '@/components/ui/AccessibilityWidget';
@@ -33,6 +34,10 @@ export default function MainSiteLayout({ children }: MainSiteLayoutProps) {
 
       {/* Main content */}
       {children}
+
+      <UnlessPath prefixes={['/lp']}>
+        <SiteFooter />
+      </UnlessPath>
 
       {/* Floating WhatsApp CTA (hidden on phones while the sticky bar shows) */}
       <WhatsAppFloat />

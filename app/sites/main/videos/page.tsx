@@ -5,6 +5,7 @@
 export const revalidate = 600; // ISR: refresh cached HTML every 10 minutes
 
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { getVideos } from '@/lib/db-repository';
 import { mockVideos } from '@/lib/mock-data';
 import { VideosContent } from './VideosContent';
@@ -73,6 +74,9 @@ async function getVideosData() {
 
         return {
           id: v.id,
+          slug: v.slug,
+          hasPage: Boolean(v.description?.trim()),
+          uploadDate: (v.publishAt ?? v.createdAt)?.toISOString?.(),
           title: v.title,
           description: v.description ?? undefined,
           category,
@@ -99,7 +103,7 @@ async function getVideosData() {
 // VIDEO SCHEMA (JSON-LD for Rich Results)
 // =============================================================================
 
-function generateVideoListSchema(videos: { title: string; description?: string; videoUrl: string; thumbnail?: string; duration?: number }[]) {
+function generateVideoListSchema(videos: { title: string; description?: string; videoUrl: string; thumbnail?: string; duration?: number; uploadDate?: string }[]) {
   const videoItems = videos.slice(0, 20).map((v, i) => {
     const isYouTube = v.videoUrl?.includes('youtube') || v.videoUrl?.includes('youtu.be');
     const videoId = isYouTube
@@ -112,7 +116,7 @@ function generateVideoListSchema(videos: { title: string; description?: string; 
       name: v.title,
       description: v.description || v.title,
       thumbnailUrl: v.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg` : undefined),
-      uploadDate: '2024-01-01T00:00:00+02:00',
+      ...(v.uploadDate && { uploadDate: v.uploadDate }),
       contentUrl: v.videoUrl,
       embedUrl: videoId ? `https://www.youtube.com/embed/${videoId}` : v.videoUrl,
       ...(v.duration && { duration: `PT${Math.floor(v.duration / 60)}M${v.duration % 60}S` }),
@@ -153,6 +157,31 @@ export default async function VideosPage() {
         }}
       />
       <VideosContent videos={videos} />
+      <AllVideosList videos={videos} />
     </>
+  );
+}
+
+/** Every video page linked by name: the grid above plays inline and shows only part of the list. */
+function AllVideosList({ videos }: { videos: { title: string; slug?: string; hasPage?: boolean }[] }) {
+  const linked = videos.filter((v) => v.slug && v.hasPage);
+  if (linked.length === 0) return null;
+  return (
+    <section className="bg-[#070b1e] pb-20">
+      <div className="container-corporate">
+        <details className="border-t border-white/10 pt-6 text-white/70">
+          <summary className="cursor-pointer text-lg font-semibold text-white">כל הסרטונים לפי שם</summary>
+          <ul className="mt-6 grid gap-x-10 gap-y-3 text-sm sm:grid-cols-2">
+            {linked.map((v) => (
+              <li key={v.slug}>
+                <Link href={`/videos/${v.slug}`} prefetch={false} className="hover:text-[#e8d48b]">
+                  {v.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </section>
   );
 }

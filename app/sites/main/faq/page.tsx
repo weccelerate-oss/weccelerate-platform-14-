@@ -1,3 +1,4 @@
+import { plainInlinePaths } from '@/lib/seo/inline-paths';
 import { Metadata } from 'next';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
 import { FAQ_CATALOG } from '@/lib/seo/faq-catalog';
@@ -37,7 +38,7 @@ function buildFaqPageSchema(locale: 'he' | 'en' = 'he') {
       name: faq.question[locale],
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer[locale],
+        text: plainInlinePaths(faq.answer[locale]),
         inLanguage: locale === 'he' ? 'he-IL' : 'en-US',
         author: { '@id': `${SITE_CONFIG.url}/#organization` },
       },

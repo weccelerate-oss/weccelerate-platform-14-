@@ -1,21 +1,17 @@
 import Link from 'next/link';
+import { splitInlinePaths } from '@/lib/seo/inline-paths';
 
-// Guide copy references other guides inline as plain paths ("/guides/<slug>", "/en/guides/<slug>").
-const GUIDE_PATH = /(\/(?:en\/)?guides\/[a-z0-9-]+)/g;
-
-/** Renders guide paragraph/list text, turning inline guide paths into internal links. */
+/** Renders guide text; inline site paths become links that read as the page's name. */
 export function GuideText({ text }: { text: string }) {
-  const parts = text.split(GUIDE_PATH);
-  if (parts.length === 1) return <>{text}</>;
   return (
     <>
-      {parts.map((part, i) =>
-        i % 2 === 1 ? (
-          <Link key={i} href={part} dir="ltr" className="text-[#e8d48b] underline hover:text-[#c8a951]">
-            {part}
+      {splitInlinePaths(text).map((part, i) =>
+        part.href ? (
+          <Link key={i} href={part.href} className="text-[#e8d48b] underline hover:text-[#c8a951]">
+            {part.text}
           </Link>
         ) : (
-          part
+          part.text
         ),
       )}
     </>

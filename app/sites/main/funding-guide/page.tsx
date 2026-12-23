@@ -32,7 +32,7 @@ const PILLAR_SLUGS = [
 export const metadata: Metadata = constructMetadata({
  title: 'מדריך גיוס הון לסטארטאפים ומיזמים בישראל 2026',
  description:
- 'מדריך מקיף לגיוס הון בישראל: Pre-Seed, Seed, Series A, גרנטים של רשות החדשנות, Pitch Deck, תוכנית עסקית, SAFE, Cap Table, ESOP, Vesting ואקזיט. 11 מדריכים מקצועיים מבונה מיזמים בישראל.',
+ 'גיוס הון לסטארטאפ בישראל, מהשקל הראשון ועד Series A: משקיעים, מענקי רשות החדשנות, מצגת, SAFE, Cap Table ואופציות. כל המדריכים במקום אחד.',
  keywords: [
  'גיוס הון',
  'גיוס הון לסטארטאפ',

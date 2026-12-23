@@ -102,7 +102,7 @@ export default function FaqContent() {
                         ⌄
                       </span>
                     </summary>
-                    <div className="mt-4 leading-relaxed text-white/70">{faq.answer[lang]}</div>
+                    <div className="mt-4 leading-relaxed text-white/70"><FaqAnswer text={faq.answer[lang]} lang={lang} /></div>
                   </details>
                 ))}
               </div>
@@ -137,5 +137,22 @@ export default function FaqContent() {
         </section>
       </div>
     </main>
+  );
+}
+
+/** Answers point to guides by path; show a readable link instead of the raw path. */
+function FaqAnswer({ text, lang }: { text: string; lang: 'he' | 'en' }) {
+  return (
+    <>
+      {text.split(/(?<![\w.])(\/guides\/[a-z0-9-]+)/g).map((part, i) =>
+        i % 2 ? (
+          <Link key={i} href={part} className="text-[#e8d48b] underline hover:text-[#c8a951]">
+            {lang === 'he' ? 'המלא' : 'the full guide'}
+          </Link>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }

@@ -18,7 +18,7 @@ import { LeadFormSection } from '@/components/forms/LeadFormSection';
 export const metadata: Metadata = constructMetadata({
  title: 'אודות WeCcelerate | וויסלרייט — בונה מיזמים ומאיץ סטארטאפים בישראל',
  description:
- 'WeCcelerate (וויסלרייט) — בונה המיזמים (Venture Builder) ומאיץ סטארטאפים בישראל. מלווים יזמים מרעיון ועד הצלחה גלובלית: ייעוץ עסקי, פיתוח מוצר, גיוס הון, ומסלול MedTech בלעדי עם לאומית. ליווי סטארטאפים בכל שלבי הפיתוח.',
+ 'מי עומד מאחורי WeCcelerate (וויסלרייט): Venture Builder ישראלי מאז 2018 שמלווה יזמים בייעוץ עסקי, פיתוח מוצר וגיוס, עם מסלול MedTech בשיתוף לאומית.',
  keywords: [
  'וויסלרייט',
  'WeCcelerate',

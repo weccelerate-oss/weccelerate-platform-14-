@@ -16,6 +16,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GuideFigure } from '@/components/seo/GuideFigure';
 import { GuideText } from '@/components/seo/GuideText';
+import { plainInlinePaths } from '@/lib/seo/inline-paths';
 import { GuideSources } from '@/components/seo/GuideSources';
 import { guideCitations, guideImageObjects } from '@/lib/seo/guide-schema';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -155,7 +156,7 @@ function buildFaqSchema(guide: GuideEn) {
       name: faq.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.a,
+        text: plainInlinePaths(faq.a),
         inLanguage: 'en',
         author: { '@id': `${SITE_CONFIG.url}/#organization` },
       },
@@ -390,7 +391,7 @@ export default async function GuideDetailPageEn({ params }: { params: Promise<Pa
                       ⌄
                     </span>
                   </summary>
-                  <div className="mt-3 leading-relaxed text-white/70">{faq.a}</div>
+                  <div className="mt-3 leading-relaxed text-white/70"><GuideText text={faq.a} /></div>
                 </details>
               ))}
             </div>

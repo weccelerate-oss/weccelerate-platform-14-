@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Calendar, Clock, MapPin, Tag, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { EventRegisterButton } from '@/components/forms/EventRegisterButton';
@@ -153,7 +154,7 @@ function EventCard({ event }: { event: EventItem }) {
           </span>
         )}
         <h3 className="text-white font-semibold text-base mb-2 line-clamp-2 group-hover:text-[#c8a951] transition-colors">
-          {name}
+          <Link href={`/events/${event.slug}`}>{name}</Link>
         </h3>
         {description && (
           <p className="text-white/40 text-sm line-clamp-2 mb-4">

@@ -26,7 +26,7 @@ const PILLAR_SLUGS = [
 export const metadata: Metadata = constructMetadata({
  title: 'מדריך MedTech / סטארטאפ רפואי בישראל 2026 — Leumit × WeCcelerate',
  description:
- 'מדריך מקיף לסטארטאפים ומיזמים רפואיים בישראל: רגולציה (FDA, CE, ועדת הלסינקי), גישה לדאטה רפואית של מטופלים, פיילוטים קליניים, וגיוס הון. 5 מדריכים מקצועיים מהמסלול הבלעדי של Leumit × WeCcelerate.',
+ 'הקמת סטארטאפ רפואי בישראל: FDA, סימון CE, אמ"ר, ועדת הלסינקי, פיילוט קליני וגיוס הון. מדריכים מהמסלול המשותף של לאומית ו-WeCcelerate.',
  keywords: [
  'MedTech ישראל',
  'מיזם רפואי',

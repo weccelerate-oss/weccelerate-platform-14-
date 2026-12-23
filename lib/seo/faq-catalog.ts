@@ -217,7 +217,7 @@ export const FAQ_CATALOG: readonly FaqEntry[] = [
  },
  answer: {
  he: 'יעד ה-FDA הוא החלטה על 510(k) תוך 90 ימי FDA מקבלת ההגשה. ימי FDA לא כוללים את הזמן שבו ההגשה בהמתנה לתשובה שלכם לבקשת מידע נוסף, ולתשובה כזו יש עד 180 ימים קלנדריים. לכן הזמן בלוח השנה ארוך יותר. ההכנה, כלומר בחירת predicate, בדיקות ביצועים ותיעוד, היא לרוב החלק הארוך בתהליך. הפירוט במדריך /guides/fda-510k-madrich.',
- en: 'FDA\'s goal is a 510(k) decision within 90 FDA days of receipt. FDA days exclude the time the submission waits for your answer to an Additional Information request, and you have up to 180 calendar days to send that answer. So calendar time is longer. Preparation, meaning predicate selection, performance testing and documentation, is usually the longest part. Details are in the guide at /guides/fda-510k-madrich.',
+ en: 'FDA\'s goal is a 510(k) decision within 90 FDA days of receipt. FDA days exclude the time the submission waits for your answer to an Additional Information request, and you have up to 180 calendar days to send that answer. So calendar time is longer. Preparation, meaning predicate selection, performance testing and documentation, is usually the longest part. Details are in /guides/fda-510k-madrich.',
  },
  },
  {

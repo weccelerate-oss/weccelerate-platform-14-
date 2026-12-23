@@ -22,7 +22,7 @@ const PILLAR_SLUGS = [
 export const metadata: Metadata = constructMetadata({
   title: 'MedTech Startup Guide for Israel 2026 — Leumit × WeCcelerate',
   description:
-    'Comprehensive guide to building a MedTech startup in Israel: regulatory pathways (FDA 510(k), CE, Helsinki Committee IRB), access to 720K anonymized patient records via the exclusive Leumit Health Services partnership, clinical pilots, and fundraising. From Israel\'s leading Venture Builder.',
+    'Building a MedTech startup in Israel: FDA 510(k), CE marking, Helsinki Committee approval, clinical pilots and fundraising, with the Leumit track.',
   keywords: [
     'MedTech Israel',
     'medical device startup Israel',

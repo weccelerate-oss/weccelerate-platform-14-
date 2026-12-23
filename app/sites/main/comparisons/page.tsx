@@ -68,7 +68,7 @@ const COMPETITORS: SchemaCompetitor[] = [
 export const metadata: Metadata = constructMetadata({
   title: 'WeCcelerate vs מאיצי סטארטאפים בישראל: השוואה מלאה 2026',
   description:
-    'השוואה מקיפה בין WeCcelerate ל-8200 EISP, The Junction, MassChallenge ישראל, Techstars, Pitango First, Google for Startups. מודל, אקוויטי, משך, יתרונות וחסרונות — כדי שתבחר נכון.',
+    'WeCcelerate מול 8200 EISP, The Junction, MassChallenge, Techstars ו-Google for Startups: מודל, אקוויטי, משך התוכנית ולמי כל אחת מתאימה.',
   keywords: [
     'WeCcelerate vs 8200 EISP',
     'WeCcelerate השוואה',

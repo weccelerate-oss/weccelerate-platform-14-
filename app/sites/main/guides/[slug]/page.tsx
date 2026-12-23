@@ -14,6 +14,7 @@ import { prisma } from '@/lib/db';
 import { renderGeneratedGuide } from './generated-guide-view';
 import { GuideFigure } from '@/components/seo/GuideFigure';
 import { GuideText } from '@/components/seo/GuideText';
+import { plainInlinePaths } from '@/lib/seo/inline-paths';
 import { GuideSources } from '@/components/seo/GuideSources';
 import { guideCitations, guideImageObjects } from '@/lib/seo/guide-schema';
 import { GuideLeadForm } from '@/components/forms/GuideLeadForm';
@@ -149,7 +150,7 @@ function buildFaqSchema(guide: Guide) {
       name: faq.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.a,
+        text: plainInlinePaths(faq.a),
         inLanguage: 'he-IL',
         author: { '@id': `${SITE_CONFIG.url}/#organization` },
       },
@@ -389,7 +390,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
                       ⌄
                     </span>
                   </summary>
-                  <div className="mt-3 leading-relaxed text-white/70">{faq.a}</div>
+                  <div className="mt-3 leading-relaxed text-white/70"><GuideText text={faq.a} /></div>
                 </details>
               ))}
             </div>

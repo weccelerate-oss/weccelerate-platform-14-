@@ -202,7 +202,7 @@ export const metadata: Metadata = constructMetadata({
   // result for "ליווי סטארטאפים" / "ייעוץ לסטארטאפים". Brand, Hebrew name and "Venture Builder"
   // stay in the title: the home page held #2 for "venture builder ישראל" on the same day.
   title: 'ליווי סטארטאפים ויזמים | WeCcelerate (וויסלרייט) – Venture Builder',
-  description: 'WeCcelerate (וויסלרייט) מלווה סטארטאפים, מיזמים ויזמים משלב הרעיון: ייעוץ עסקי, תוכנית עסקית, פיתוח מוצר, שיווק והכנה לגיוס. Venture Builder ומאיץ סטארטאפים בתל אביב, עם מסלול MedTech בשיתוף לאומית.',
+  description: 'יש לכם רעיון או מיזם? WeCcelerate (וויסלרייט) מלווה יזמים מהרעיון ועד הגיוס: תוכנית עסקית, פיתוח מוצר, שיווק וחיבור למשקיעים. תל אביב וירושלים.',
   siteKey: 'main',
   path: '/',
   keywords: [

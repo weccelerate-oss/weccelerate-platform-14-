@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getVideoBySlug, getVideos } from '@/lib/db-repository';
+import { clampDescription } from '@/lib/seo/clamp-description';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
 import { decodeSlug } from '@/lib/decode-slug';
 import VideoDetailContent from './VideoDetailContent';
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
   const meta = constructMetadata({
     title: video.title,
-    description: videoDescription(video),
+    description: clampDescription(videoDescription(video)),
     path: `/videos/${slug}`,
     image: thumb,
     type: 'article',

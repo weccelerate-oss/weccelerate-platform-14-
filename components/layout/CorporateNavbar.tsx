@@ -42,6 +42,8 @@ import {
   Calendar,
   Video,
   FileText,
+  BookOpen,
+  HelpCircle,
   MessageCircle,
 } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
@@ -60,7 +62,7 @@ const topBar = {
 };
 
 function useNavigation() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return {
     main: [
@@ -119,6 +121,12 @@ function useNavigation() {
         href: '#',
         children: [
           {
+            name: t('nav.content.guides'),
+            href: lang === 'en' ? '/en/guides' : '/guides',
+            description: t('nav.content.guides.desc'),
+            icon: BookOpen,
+          },
+          {
             name: t('nav.content.events'),
             href: '/events',
             description: t('nav.content.events.desc'),
@@ -135,6 +143,12 @@ function useNavigation() {
             href: '/blog',
             description: t('nav.content.blog.desc'),
             icon: FileText,
+          },
+          {
+            name: t('nav.content.faq'),
+            href: '/faq',
+            description: t('nav.content.faq.desc'),
+            icon: HelpCircle,
           },
         ],
       },
@@ -365,8 +379,9 @@ export function CorporateNavbar() {
                       </button>
 
                       {/* Dropdown Menu */}
-                      {activeDropdown === item.name && (
+                      {/* Always in the HTML (hidden when closed) so crawlers see the links */}
                         <div
+                          hidden={activeDropdown !== item.name}
                           className="absolute top-full right-0 w-80 bg-[#111b3c]/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40 mt-0 py-2 rounded-lg"
                           role="menu"
                           aria-label={item.name}
@@ -388,7 +403,6 @@ export function CorporateNavbar() {
                             </Link>
                           ))}
                         </div>
-                      )}
                     </>
                   ) : (
                     <Link

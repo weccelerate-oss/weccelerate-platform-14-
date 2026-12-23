@@ -21,7 +21,7 @@ const PILLAR_SLUGS = [
 export const metadata: Metadata = constructMetadata({
   title: 'Fundraising Guide for Israeli Startups & Ventures 2026',
   description:
-    'Comprehensive guide to raising funding in Israel: Pre-Seed through Series A, government grants, pitch decks, business plans, SAFE notes, cap tables, ESOP, vesting, and exits. From Israel\'s leading Venture Builder.',
+    'Raising startup funding in Israel, from Pre-Seed to Series A: investors, government grants, pitch decks, SAFE notes, cap tables, ESOP and vesting.',
   keywords: [
     'fundraising guide Israel',
     'how to raise startup funding',
