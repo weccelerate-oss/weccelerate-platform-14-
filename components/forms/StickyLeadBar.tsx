@@ -16,12 +16,12 @@ import { MessageCircle, Send } from 'lucide-react';
 import { openWhatsAppGate } from '@/lib/leads/whatsapp-gate';
 import { useLanguage } from '@/lib/i18n';
 
-const SHOW_ON = [/^\/lp\/.+/, /^\/guides\/.+/, /^\/services\/.+/, /^\/comparisons/, /^\/blog/, /^\/funding-guide/, /^\/medtech-guide/, /^\/faq/, /^\/about/, /^\/investors/, /^\/medtech$/, /^\/tech-development/];
+const SHOW_ON = [/^\/$/, /^\/lp\/.+/, /^\/guides\/.+/, /^\/services\/.+/, /^\/comparisons/, /^\/blog/, /^\/funding-guide/, /^\/medtech-guide/, /^\/faq/, /^\/about/, /^\/investors/, /^\/medtech$/, /^\/tech-development/];
 const SCROLL_TRIGGER = 480;
 
 export function StickyLeadBar() {
   const pathname = usePathname() || '';
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
   // The path is only trusted after mount. Middleware rewrites every request to
@@ -49,7 +49,8 @@ export function StickyLeadBar() {
     const io = new IntersectionObserver((entries) => setFormVisible(entries.some((e) => e.isIntersecting)), { threshold: 0.15 });
     forms.forEach((f) => io.observe(f));
     return () => io.disconnect();
-  }, [enabled, pathname]);
+    // lang: the homepage rebuilds its form when the language changes
+  }, [enabled, pathname, lang]);
 
   const visible = enabled && scrolled && !formVisible;
 

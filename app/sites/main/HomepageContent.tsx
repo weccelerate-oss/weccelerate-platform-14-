@@ -7,27 +7,16 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Phone,
-  Mail,
-  MapPin,
-
-  Quote,
   ExternalLink,
 } from 'lucide-react';
 
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { LiveTicker } from '@/components/ui';
 import { StagePicker } from '@/components/sections/StagePicker';
 import { ServiceEcosystem } from '@/components/sections/ServiceEcosystem';
 import { VideoShowcase } from './VideoShowcase';
 import { EventsShowcase } from './EventsShowcase';
-import { AutoScrollCarousel } from './AutoScrollCarousel';
-import { HeroBackground } from './HeroVideo';
 import { SketchHome } from './SketchHome';
-import { NavigationButtons, LocationMap } from '@/components/ui/NavigationButtons';
-import { TrackedLink } from '@/components/ui/TrackedLink';
 import { useLanguage } from '@/lib/i18n';
-import { LeadFormSection } from '@/components/forms/LeadFormSection';
 
 // =============================================================================
 // TYPES
@@ -195,133 +184,28 @@ const alumniCompanies = [
 // =============================================================================
 
 /** Short quotes that talk about the people, not about results. Shown verbatim. */
-function sketchQuotes(stories: StoryItem[]) {
+function sketchQuotes(stories: StoryItem[], lang: 'he' | 'en') {
+  const en = lang === 'en';
   return stories
     .filter((s) => s.quote.length < 260 && !/\d|השקעה|גיוס|לקוחות משלמים/.test(s.quote))
+    .filter((s) => !en || s.quoteEn)
     .slice(0, 4)
-    .map((s) => ({ id: s.id, quote: s.quote.trim(), by: [s.personName, s.personRole].filter(Boolean).join(', ') }));
+    .map((s) => ({ id: s.id, quote: ((en && s.quoteEn) || s.quote).trim(), by: (en ? [s.personNameEn ?? s.personName, s.personRoleEn] : [s.personName, s.personRole]).filter(Boolean).join(', ') }));
 }
 
 export function HomepageContent({ news, events, videos, stories }: HomepageContentProps) {
   const { lang } = useLanguage();
-  if (lang === 'he') {
-    return (
-      <main id="main-content">
-        <SketchHome quotes={sketchQuotes(stories)} picker={<StagePicker />}>
-          <ServiceEcosystem />
-          <PartnersSection />
-          <VideosSection videos={videos} />
-          <AlumniSection />
-          <PressSection articles={news} />
-          <NewsSection events={events} />
-        </SketchHome>
-      </main>
-    );
-  }
-
   return (
-    <div className="bg-page min-h-screen">
-      <LiveTicker updates={news.map((n) => ({ ...n, urgencyLevel: (n.urgencyLevel?.toLowerCase?.() ?? 'normal') as 'normal' | 'important' | 'urgent' | 'breaking' }))} speed={4} pauseOnHover={true} />
-
-      <main id="main-content">
-        <HeroSection />
-        <StagePicker />
-        <ServiceEcosystem />
-        <PartnersSection />
-        <VideosSection videos={videos} />
-        <TestimonialsSection stories={stories} />
-        <AlumniSection />
-        <PressSection articles={news} />
-        <NewsSection events={events} />
-        <LeadFormSection formType="home_cta" />
-        <CTASection />
-      </main>
-    </div>
-  );
-}
-
-// =============================================================================
-// HERO SECTION
-// =============================================================================
-
-function HeroSection() {
-  const { t, dir } = useLanguage();
-  const DirArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
-
-  return (
-    <section className="on-dark relative min-h-screen flex flex-col overflow-hidden">
-      <HeroBackground />
-
-      {/* Light overlay only at top for navbar readability */}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-page/80 to-transparent pointer-events-none z-[2]" aria-hidden="true" />
-      {/* Bottom gradient where text sits */}
-      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-page via-page/90 to-transparent pointer-events-none z-[2]" aria-hidden="true" />
-      {/* Extra mobile overlay behind text area for readability */}
-      <div className="absolute inset-0 bg-page/40 md:bg-transparent pointer-events-none z-[2]" aria-hidden="true" />
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent z-[3]" aria-hidden="true" />
-
-      {/* Spacer — none on mobile (text starts near top), flex on desktop for video */}
-      <div className="hidden md:block md:flex-1" />
-
-      {/* Text content — top on mobile, bottom on desktop */}
-      <div className="relative z-10 container-corporate w-full pt-16 pb-8 md:pt-8 md:pb-24">
-        {/* Mobile: centered. Desktop: right in RTL, left in LTR — away from video center */}
-        <div className="max-w-3xl mx-auto text-center md:mx-0 md:me-auto md:text-start md:max-w-lg lg:max-w-xl">
-          <div className="hero-fade-in inline-flex items-center gap-3 bg-fg/[0.05] backdrop-blur-md border border-fg/15 rounded-full px-5 py-2.5 mb-6">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
-            </span>
-            <span className="text-fg/85 text-sm font-medium tracking-wide">
-              {t('hero.badge')}
-            </span>
-          </div>
-
-          <h1
-            data-speakable
-            className="hero-fade-in-delay-1 text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl font-bold tracking-tight mb-4 leading-[1.15]"
-            style={{ textShadow: '0 2px 24px rgba(0,0,0,0.7)' }}
-          >
-            <span className="text-mark" dir="ltr">{t('hero.title1')}</span>
-            <br />
-            <span className="text-fg">{t('hero.title2')}</span>
-            <br />
-            <span className="text-fg">{t('hero.title3')}</span>
-            <br />
-            <span className="text-fg">{t('hero.title4')}</span>
-          </h1>
-
-          <p
-            data-speakable
-            className="hero-fade-in-delay-2 text-base sm:text-lg md:text-base lg:text-lg text-fg/85 mb-8 max-w-xl leading-relaxed"
-            style={{ textShadow: '0 1px 12px rgba(0,0,0,0.5)' }}
-          >
-            {t('hero.subtitle.prefix')}{' '}
-            <span className="text-fg/85">{t('hero.subtitle.tech')}</span>,{' '}
-            <span className="text-fg/85">{t('hero.subtitle.capital')}</span>{' '}
-            {dir === 'rtl' ? 'ו' : '& '}
-            <span className="text-fg/85">{t('hero.subtitle.partnerships')}</span>.
-          </p>
-
-          <div className="hero-fade-in-delay-3 flex flex-col sm:flex-row gap-4 items-center md:items-start justify-center md:justify-start">
-            <Link
-              href="/services"
-              className="group inline-flex items-center gap-3 bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 md:px-9 md:py-4 text-base font-bold gold-glow hover:scale-[1.03] transition-all duration-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-mark focus:ring-offset-2 focus:ring-offset-page"
-            >
-              {t('hero.cta1')}
-              <DirArrow className={`w-5 h-5 transition-transform ${dir === 'rtl' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 hero-fade-in-delay-4 z-10" aria-hidden="true">
-        <span className="text-fg/65 text-[11px]">{t('hero.scroll')}</span>
-        <div className="w-px h-8 bg-fg/[0.06] relative overflow-hidden rounded-full">
-          <div className="absolute inset-0 bg-gradient-to-b from-accent to-transparent animate-scroll-line" />
-        </div>
-      </div>
-    </section>
+    <main id="main-content">
+      <SketchHome key={lang} lang={lang} quotes={sketchQuotes(stories, lang)} picker={<StagePicker />}>
+        {/* the class names set the order on phones; sk-later sections are for larger screens (sketch-home.css) */}
+        <div className="sk-services"><ServiceEcosystem /></div>
+        <div className="sk-partners"><PartnersSection /></div>
+        <div className="sk-later"><VideosSection videos={videos} /></div>
+        <div className="sk-alumni"><AlumniSection /></div>
+        <div className="sk-later"><PressSection articles={news} /><NewsSection events={events} /></div>
+      </SketchHome>
+    </main>
   );
 }
 
@@ -411,85 +295,6 @@ function VideosSection({ videos }: { videos: VideoItem[] }) {
         <ScrollReveal variant="scale">
           <VideoShowcase videos={videos} />
         </ScrollReveal>
-      </div>
-    </section>
-  );
-}
-
-// =============================================================================
-// TESTIMONIALS
-// =============================================================================
-
-function TestimonialsSection({ stories }: { stories: StoryItem[] }) {
-  const { t, lang } = useLanguage();
-  const pick = (he: string | undefined, en: string | undefined) =>
-    lang === 'en' && en && en.trim() ? en : he;
-
-  return (
-    <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-page via-page to-page" />
-      <div className="container-corporate relative z-10">
-        <ScrollReveal variant="left">
-          <div className="text-center mb-16">
-            <p className="text-mark text-sm font-semibold mb-4">
-              {t('sections.testimonials.tag')}
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight">
-              {t('sections.testimonials.title')}
-            </h2>
-          </div>
-        </ScrollReveal>
-
-        <AutoScrollCarousel speed={30}>
-          {stories.map((story) => {
-            const metrics = Array.isArray(story.metrics)
-              ? story.metrics
-              : story.metrics && 'items' in story.metrics
-                ? story.metrics.items
-                : [];
-            const displayName = pick(story.personName, story.personNameEn) ?? '';
-            const displayRole = pick(story.personRole, story.personRoleEn);
-            const displayIndustry = pick(story.industry, story.industryEn);
-            return (
-              <div key={story.id} className="glass-card p-8 w-[300px] sm:w-[400px] flex-shrink-0 snap-center">
-                <Quote className="w-8 h-8 text-mark mb-4" />
-                <p className="text-fg/85 text-sm leading-relaxed mb-6 line-clamp-4">
-                  &ldquo;{pick(story.quote, story.quoteEn)}&rdquo;
-                </p>
-                {metrics.length > 0 && (
-                  <div className="flex gap-4 mb-6 pb-6 border-b border-fg/15">
-                    {metrics.slice(0, 3).map((m) => (
-                      <div key={m.label}>
-                        <p className="text-lg font-bold text-mark" dir="ltr">{pick(m.value, m.valueEn)}</p>
-                        <p className="text-xs text-fg/75">{pick(m.label, m.labelEn)}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent/55 to-accent/22 border border-mark/30 flex items-center justify-center flex-shrink-0">
-                    <span className="text-mark font-bold text-xs">
-                      {displayName.split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-fg font-semibold text-sm">{displayName}</p>
-                    <p className="text-fg/75 text-xs">
-                      {displayRole} · {story.companyName}
-                    </p>
-                  </div>
-                </div>
-                {displayIndustry && (
-                  <div className="mt-4">
-                    <span className="inline-block bg-fg/[0.04] text-fg/75 text-xs px-3 py-1 rounded-full">
-                      {displayIndustry}
-                    </span>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </AutoScrollCarousel>
       </div>
     </section>
   );
@@ -723,91 +528,3 @@ function NewsSection({ events }: { events: EventItem[] }) {
   );
 }
 
-// =============================================================================
-// CTA SECTION
-// =============================================================================
-
-function CTASection() {
-  const { t, dir } = useLanguage();
-  const DirArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
-
-  return (
-    <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-panel to-page" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-accent/12 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="container-corporate relative z-10 text-center">
-        <ScrollReveal variant="blur">
-          <p className="text-mark text-sm font-semibold mb-6">
-            {t('sections.cta.tag')}
-          </p>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-fg mb-6 tracking-tight">
-            {t('sections.cta.title1')}
-            <br />
-            <span className="text-gold-gradient">{t('sections.cta.title2')}</span>
-          </h2>
-
-          <p className="text-lg text-fg/75 max-w-2xl mx-auto mb-12 leading-relaxed">
-            {t('sections.cta.subtitle')}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            <Link
-              href="/contact?source=apply"
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 text-lg font-bold gold-glow hover:scale-[1.03] transition-all duration-300 rounded-sm"
-            >
-              {t('sections.cta.apply')}
-              <DirArrow className="w-5 h-5" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 border border-fg/30 text-fg/85 px-8 py-4 font-medium hover:bg-fg/[0.04] hover:border-fg/30 transition-all rounded-sm"
-            >
-              {t('sections.cta.contact')}
-            </Link>
-          </div>
-
-          <div className="mb-16">
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 text-mark hover:text-mark text-sm font-medium transition-colors"
-            >
-              <ExternalLink className="w-4 h-4" />
-              {t('sections.cta.portalLogin')}
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-8 text-fg/75 text-sm">
-            <TrackedLink
-              trackAction="click.phone"
-              trackMeta={{ location: 'homepage-cta' }}
-              href="tel:+972555647538"
-              className="flex items-center gap-2 hover:text-fg/85 transition-colors"
-              aria-label={`${t('sections.cta.call')}: 055-564-7538`}
-            >
-              <Phone className="w-4 h-4" aria-hidden="true" />
-              <span dir="ltr">055-564-7538</span>
-            </TrackedLink>
-            <TrackedLink
-              trackAction="click.email"
-              trackMeta={{ location: 'homepage-cta' }}
-              href="mailto:info@weccelerate.co.il"
-              className="flex items-center gap-2 hover:text-fg/85 transition-colors"
-              aria-label={`${t('sections.cta.email')}: info@weccelerate.co.il`}
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              <span dir="ltr">info@weccelerate.co.il</span>
-            </TrackedLink>
-            <span className="flex items-center gap-2">
-              <MapPin className="w-4 h-4" aria-hidden="true" />
-              <span>{t('footer.address')}</span>
-            </span>
-            <NavigationButtons variant="dark" size="sm" />
-          </div>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-}

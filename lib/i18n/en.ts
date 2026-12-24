@@ -197,7 +197,7 @@ const enCore: Record<string, string> = {
   // =========================================================================
   'services.ecosystem.tag': 'What We Do',
   'services.ecosystem.title': 'Our Service Ecosystem',
-  'services.ecosystem.subtitle': 'Four professional tracks to build your venture from idea to success',
+  'services.ecosystem.subtitle': 'Everything a founder needs on the way from an idea to a working company',
   'services.ecosystem.leumit': 'Leumit Partnership',
   'services.ecosystem.discover': 'Discover the Service',
 
@@ -1044,7 +1044,7 @@ const enCore: Record<string, string> = {
   'lead.trust.reply': 'We get back to you soon',
   'lead.trust.privacy': 'Your details are never shared',
   'lead.section.tag': 'Next step',
-  'lead.sticky.cta': 'Free intro call',
+  'lead.sticky.cta': 'Intro call',
   'lead.slidein.title': 'Want to talk this through with an advisor?',
   'lead.slidein.text': 'A short intro call. We map the next step together.',
   'lead.section.title': 'Want to talk about your venture?',
