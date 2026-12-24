@@ -134,13 +134,13 @@ export function WhatsAppButton({
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
-              className="absolute bottom-16 left-0 w-[calc(100vw-2rem)] sm:w-80 max-w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
+              className="absolute bottom-16 left-0 w-[calc(100vw-2rem)] sm:w-80 max-w-80 bg-white rounded-sm shadow-2xl border border-slate-200 overflow-hidden"
             >
               {/* Header */}
-              <div className="bg-gradient-to-l from-green-500 to-green-600 p-4 text-white">
+              <div className="bg-gradient-to-l from-green-500 to-green-600 p-4 text-fg">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-fg/20 flex items-center justify-center">
                       <MessageCircle className="w-5 h-5" />
                     </div>
                     <div>
@@ -150,7 +150,7 @@ export function WhatsAppButton({
                   </div>
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="p-1 hover:bg-white/20 rounded-full transition-colors"
+                    className="p-1 hover:bg-fg/20 rounded-full transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -165,7 +165,7 @@ export function WhatsAppButton({
                     <button
                       key={template.id}
                       onClick={() => handleQuickMessage(template)}
-                      className="px-3 py-2 text-sm bg-slate-50 hover:bg-slate-100 rounded-lg text-slate-700 transition-colors text-right"
+                      className="px-3 py-2 text-sm bg-slate-50 hover:bg-slate-100 rounded-sm text-slate-700 transition-colors text-right"
                     >
                       {template.label}
                     </button>
@@ -183,12 +183,12 @@ export function WhatsAppButton({
                     onChange={(e) => setCustomMessage(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleCustomMessage()}
                     placeholder="מה תרצה לשאול?"
-                    className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500"
+                    className="flex-1 px-3 py-2 border border-slate-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500"
                   />
                   <button
                     onClick={handleCustomMessage}
                     disabled={!customMessage.trim()}
-                    className="p-2 bg-green-500 hover:bg-green-600 disabled:bg-slate-200 text-white rounded-lg transition-colors"
+                    className="p-2 bg-green-500 hover:bg-green-600 disabled:bg-slate-200 text-white rounded-sm transition-colors"
                   >
                     <Send className="w-5 h-5" />
                   </button>
@@ -199,7 +199,7 @@ export function WhatsAppButton({
               <div className="px-4 pb-4">
                 <a
                   href={`tel:${contactPhone}`}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors"
+                  className="flex items-center justify-center gap-2 w-full px-4 py-2 border border-slate-200 rounded-sm text-sm text-slate-600 hover:bg-slate-50 transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                   <span>העדפה להתקשר? לחץ כאן</span>
@@ -273,7 +273,7 @@ export function WhatsAppButton({
           <motion.div
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
-            className="absolute bottom-4 right-full mr-3 px-3 py-2 bg-slate-900 text-white text-sm rounded-lg whitespace-nowrap"
+            className="absolute bottom-4 right-full mr-3 px-3 py-2 bg-slate-900 text-white text-sm rounded-sm whitespace-nowrap"
           >
             צריכים עזרה? 💬
             <div className="absolute top-1/2 -translate-y-1/2 left-full border-8 border-transparent border-l-slate-900" />

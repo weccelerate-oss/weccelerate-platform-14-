@@ -36,7 +36,7 @@ export function HeroBackground() {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#050810]">
+    <div className="absolute inset-0 overflow-hidden bg-page">
       <picture>
         <source media="(max-width: 767px)" type="image/webp" srcSet="/hero-bg-poster-mobile.webp" />
         <source media="(max-width: 767px)" srcSet="/hero-bg-poster.jpeg" />

@@ -104,20 +104,20 @@ function FormField({
 }: FormFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-white/70 mb-2">
+      <label htmlFor={id} className="block text-sm font-medium text-fg/85 mb-2">
         {label}
-        {required && <span className="text-red-400 mr-1">*</span>}
+        {required && <span className="text-bad mr-1">*</span>}
       </label>
       <div className="relative">
         {Icon && (
           <div className="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none">
-            <Icon className="w-5 h-5 text-white/30" />
+            <Icon className="w-5 h-5 text-fg/65" />
           </div>
         )}
         {children}
       </div>
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-red-400 flex items-center gap-1" role="alert">
+        <p id={`${id}-error`} className="mt-1 text-sm text-bad flex items-center gap-1" role="alert">
           <AlertCircle className="w-4 h-4" aria-hidden="true" />
           {error}
         </p>
@@ -246,10 +246,10 @@ export function ContactForm() {
       {/* Accepted but not delivered (rate limit / soft hold): honest inline message */}
       {state.success && !redirecting && (
         <div className="bg-emerald-500/10 border border-emerald-500/30 p-4 flex items-start gap-3" role="status">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="w-5 h-5 text-good flex-shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="font-semibold text-emerald-400">{t('contact.form.successTitle')}</h3>
-            <p className="text-emerald-400 text-sm mt-1">{state.message}</p>
+            <h3 className="font-semibold text-good">{t('contact.form.successTitle')}</h3>
+            <p className="text-good text-sm mt-1">{state.message}</p>
           </div>
         </div>
       )}
@@ -257,10 +257,10 @@ export function ContactForm() {
       {/* Error Message */}
       {!state.success && state.message && !state.errors && (
         <div className="bg-red-500/10 border border-red-500/30 p-4 flex items-start gap-3" role="alert">
-          <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
+          <AlertCircle className="w-5 h-5 text-bad flex-shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="font-semibold text-red-400">{t('contact.form.errorTitle')}</h3>
-            <p className="text-red-400 text-sm mt-1">{state.message}</p>
+            <h3 className="font-semibold text-bad">{t('contact.form.errorTitle')}</h3>
+            <p className="text-bad text-sm mt-1">{state.message}</p>
           </div>
         </div>
       )}
@@ -285,10 +285,10 @@ export function ContactForm() {
           aria-invalid={getFieldError('name') ? 'true' : undefined}
           aria-describedby={getFieldError('name') ? 'name-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
-            focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
-            disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
-            ${getFieldError('name') ? 'border-red-500' : 'border-white/[0.08]'}
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
+            disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
+            ${getFieldError('name') ? 'border-red-500' : 'border-fg/15'}
           `}
           placeholder={t('contact.form.placeholder.name')}
         />
@@ -315,10 +315,10 @@ export function ContactForm() {
           aria-invalid={getFieldError('email') ? 'true' : undefined}
           aria-describedby={getFieldError('email') ? 'email-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
-            focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
-            disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
-            ${getFieldError('email') ? 'border-red-500' : 'border-white/[0.08]'}
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
+            disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
+            ${getFieldError('email') ? 'border-red-500' : 'border-fg/15'}
           `}
           placeholder="email@example.com"
           dir="ltr"
@@ -345,10 +345,10 @@ export function ContactForm() {
           aria-invalid={getFieldError('phone') ? 'true' : undefined}
           aria-describedby={getFieldError('phone') ? 'phone-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
-            focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
-            disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
-            ${getFieldError('phone') ? 'border-red-500' : 'border-white/[0.08]'}
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
+            disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
+            ${getFieldError('phone') ? 'border-red-500' : 'border-fg/15'}
           `}
           placeholder="050-000-0000"
           dir="ltr"
@@ -373,10 +373,10 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30
-            focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
-            disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
-            ${getFieldError('company') ? 'border-red-500' : 'border-white/[0.08]'}
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
+            disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
+            ${getFieldError('company') ? 'border-red-500' : 'border-fg/15'}
           `}
           placeholder={t('contact.form.placeholder.company')}
         />
@@ -396,21 +396,21 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full px-10 py-3 bg-white/[0.05] border text-white appearance-none
-            focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
-            disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
-            ${getFieldError('stage') ? 'border-red-500' : 'border-white/[0.08]'}
+            w-full px-10 py-3 bg-fg/[0.04] border text-fg appearance-none
+            focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
+            disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
+            ${getFieldError('stage') ? 'border-red-500' : 'border-fg/15'}
           `}
         >
           {projectStages.map((stage) => (
-            <option key={stage.value} value={stage.value} className="bg-[#0d1321] text-white">
+            <option key={stage.value} value={stage.value} className="bg-panel text-fg">
               {stage.label}
             </option>
           ))}
         </select>
         {/* Custom dropdown arrow */}
         <div className="absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none">
-          <svg className="w-5 h-5 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-fg/65" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </div>
@@ -432,10 +432,10 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-white/[0.05] border text-white placeholder-white/30 resize-none
-            focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50 focus:border-transparent
-            disabled:bg-white/[0.02] disabled:opacity-50 disabled:cursor-not-allowed
-            ${getFieldError('message') ? 'border-red-500' : 'border-white/[0.08]'}
+            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65 resize-none
+            focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
+            disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
+            ${getFieldError('message') ? 'border-red-500' : 'border-fg/15'}
           `}
           placeholder={
             serviceParam
@@ -451,9 +451,9 @@ export function ContactForm() {
       </FormField>
 
       {/* Privacy Notice */}
-      <p className="text-xs text-white/40">
+      <p className="text-xs text-fg/65">
         {t('contact.form.privacy')}
-        <a href="/privacy" className="text-[#c8a951] hover:text-[#e8d48b]">{t('contact.form.privacyLink')}</a>
+        <a href="/privacy" className="text-mark hover:text-fg">{t('contact.form.privacyLink')}</a>
         {t('contact.form.privacySuffix')}
       </p>
 
@@ -463,11 +463,11 @@ export function ContactForm() {
         disabled={busy}
         className={`
           w-full flex items-center justify-center gap-3
-          bg-gradient-to-r from-[#c8a951] to-[#e8d48b] hover:opacity-90
-          text-[#070b1e] font-semibold py-4 px-6
+          bg-gradient-to-r from-accent to-accent hover:opacity-90
+          text-ink font-semibold py-4 px-6
           transition-all duration-200
           disabled:opacity-50 disabled:cursor-not-allowed
-          focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50
+          focus:outline-none focus:ring-2 focus:ring-mark/50
         `}
       >
         {busy ? (

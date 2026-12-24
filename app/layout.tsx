@@ -26,6 +26,7 @@ import {
   SITE_CONFIG,
   BRAND,
 } from "@/lib/seo";
+import { siteFonts } from "./fonts";
 import "./globals.css";
 
 // =============================================================================
@@ -44,8 +45,7 @@ const heebo = Heebo({
   subsets: ["hebrew", "latin"],
   display: "swap",
   variable: "--font-heebo",
-  // Heebo is the primary body font — preload to improve LCP on Hebrew pages.
-  preload: true,
+  preload: false,
 });
 
 // =============================================================================
@@ -123,7 +123,7 @@ export default function RootLayout({
     <html
       lang="he"
       dir="rtl"
-      className={`${inter.variable} ${heebo.variable}`}
+      className={`${inter.variable} ${heebo.variable} ${siteFonts}`}
       suppressHydrationWarning
     >
       <head>
@@ -237,7 +237,7 @@ export default function RootLayout({
           No-op until NEXT_PUBLIC_META_PIXEL_ID is set. */}
       <MetaPixel />
 
-      <body className={`font-heebo antialiased bg-white text-slate-900`}>
+      <body className="site antialiased">
         <LanguageProvider>
           {/* Dynamically sets <html lang/dir> based on selected language */}
           <HtmlAttrs />

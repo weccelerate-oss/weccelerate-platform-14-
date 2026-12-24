@@ -54,12 +54,12 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 
 function fileIcon(name: string, mime: string) {
   if (mime.includes('spreadsheet') || mime.includes('excel') || name.endsWith('.xlsx'))
-    return { icon: <FileSpreadsheet className="w-4 h-4" />, color: 'text-emerald-400', bg: 'bg-emerald-500/10' };
+    return { icon: <FileSpreadsheet className="w-4 h-4" />, color: 'text-good', bg: 'bg-emerald-500/10' };
   if (mime.includes('presentation') || mime.includes('powerpoint') || name.endsWith('.pptx'))
-    return { icon: <Presentation className="w-4 h-4" />, color: 'text-orange-400', bg: 'bg-orange-500/10' };
+    return { icon: <Presentation className="w-4 h-4" />, color: 'text-orange-700', bg: 'bg-orange-500/10' };
   if (mime.includes('pdf') || name.endsWith('.pdf'))
-    return { icon: <FileText className="w-4 h-4" />, color: 'text-red-400', bg: 'bg-red-500/10' };
-  return { icon: <FileText className="w-4 h-4" />, color: 'text-blue-400', bg: 'bg-blue-500/10' };
+    return { icon: <FileText className="w-4 h-4" />, color: 'text-bad', bg: 'bg-red-500/10' };
+  return { icon: <FileText className="w-4 h-4" />, color: 'text-mark', bg: 'bg-blue-500/10' };
 }
 
 function fmtDate(d: string | null) {
@@ -123,24 +123,24 @@ function SpineNode({
       <div className="flex flex-col items-center flex-shrink-0 w-10 sm:w-12">
         {/* Dot */}
         <div className={cn(
-          'relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center z-10 transition-all duration-500',
+          'relative w-10 h-10 sm:w-12 sm:h-12 rounded-sm flex items-center justify-center z-10 transition-all duration-500',
           done
-            ? 'bg-emerald-500/10 ring-1 ring-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.12)]'
-            : 'bg-white/[0.03] ring-1 ring-white/[0.06]'
+            ? 'bg-emerald-500/10 ring-1 ring-emerald-500/30'
+            : 'bg-fg/[0.03] ring-1 ring-fg/15'
         )}>
           {done ? (
-            <div className="w-6 h-6 rounded-lg bg-emerald-500 flex items-center justify-center shadow-[0_0_12px_rgba(16,185,129,0.5)]">
-              <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+            <div className="w-6 h-6 rounded-sm bg-emerald-500 flex items-center justify-center">
+              <Check className="w-3.5 h-3.5 text-fg" strokeWidth={3} />
             </div>
           ) : (
-            <span className={cn('transition-colors', done ? 'text-emerald-400' : 'text-white/25')}>
+            <span className={cn('transition-colors', done ? 'text-good' : 'text-fg/65')}>
               {icon}
             </span>
           )}
           {/* Index */}
           <span className={cn(
             'absolute -top-1.5 -right-1.5 text-[9px] font-mono font-bold w-5 h-5 rounded-md flex items-center justify-center',
-            done ? 'bg-emerald-600 text-white' : 'bg-white/[0.06] text-white/30'
+            done ? 'bg-emerald-600 text-white' : 'bg-fg/[0.05] text-fg/65'
           )}>
             {index + 1}
           </span>
@@ -151,7 +151,7 @@ function SpineNode({
           <div className="flex-1 w-px min-h-[40px] relative">
             <div className={cn(
               'absolute inset-0',
-              done ? 'bg-gradient-to-b from-emerald-500/40 to-emerald-500/10' : 'bg-gradient-to-b from-white/[0.06] to-transparent'
+              done ? 'bg-gradient-to-b from-emerald-500/40 to-emerald-500/10' : 'bg-gradient-to-b from-fg/[0.05] to-transparent'
             )} />
             {done && (
               <motion.div
@@ -171,10 +171,10 @@ function SpineNode({
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: index * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className={cn(
-            'rounded-xl border backdrop-blur-xl overflow-hidden transition-all duration-300',
+            'rounded-sm border backdrop-blur-xl overflow-hidden transition-all duration-300',
             done
-              ? 'bg-white/[0.025] border-emerald-500/[0.12] hover:border-emerald-500/25 shadow-[0_4px_24px_rgba(0,0,0,0.2),0_0_0_1px_rgba(16,185,129,0.06)]'
-              : 'bg-white/[0.015] border-white/[0.05] shadow-[0_4px_24px_rgba(0,0,0,0.15)]'
+              ? 'bg-fg/[0.03] border-emerald-500/[0.12] hover:border-emerald-500/25'
+              : 'bg-fg/[0.03] border-fg/15'
           )}
         >
           {/* Header — clickable */}
@@ -186,24 +186,24 @@ function SpineNode({
               <div className="min-w-0">
                 <h3 className={cn(
                   'text-[15px] sm:text-base font-semibold tracking-tight',
-                  done ? 'text-white' : 'text-white/40'
+                  done ? 'text-fg' : 'text-fg/65'
                 )}>
                   {service.name}
                 </h3>
                 <div className="flex items-center gap-2 mt-1.5">
                   {service.completedDate && (
-                    <span className="text-[11px] text-white/25 font-mono">{fmtDate(service.completedDate)}</span>
+                    <span className="text-[11px] text-fg/65 font-mono">{fmtDate(service.completedDate)}</span>
                   )}
                   <span className={cn(
                     'inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md',
                     done
-                      ? 'bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20'
-                      : 'bg-white/[0.03] text-white/25 ring-1 ring-white/[0.06]'
+                      ? 'bg-emerald-500/10 text-good ring-1 ring-emerald-500/20'
+                      : 'bg-fg/[0.03] text-fg/65 ring-1 ring-fg/15'
                   )}>
                     {done ? <><Check className="w-2.5 h-2.5" /> בוצע!</> : <><Clock className="w-2.5 h-2.5" /> בתהליך</>}
                   </span>
                   {allFiles.length > 0 && done && (
-                    <span className="text-[10px] text-white/15 font-mono">{allFiles.length} קבצים</span>
+                    <span className="text-[10px] text-fg/50 font-mono">{allFiles.length} קבצים</span>
                   )}
                 </div>
               </div>
@@ -211,13 +211,13 @@ function SpineNode({
               <div className="flex items-center gap-3 flex-shrink-0">
                 <span className={cn(
                   'text-sm font-mono font-bold hidden sm:block',
-                  done ? 'text-emerald-500/50' : 'text-white/10'
+                  done ? 'text-good' : 'text-fg/50'
                 )}>
                   {service.completedActivities}/{service.totalActivities}
                 </span>
                 {done && (
                   <motion.div animate={{ rotate: open ? 180 : 0 }}>
-                    <ChevronDown className="w-4 h-4 text-white/15" />
+                    <ChevronDown className="w-4 h-4 text-fg/50" />
                   </motion.div>
                 )}
               </div>
@@ -234,20 +234,20 @@ function SpineNode({
                 transition={{ duration: 0.2 }}
                 className="overflow-hidden"
               >
-                <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-white/[0.04]">
+                <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-fg/15">
                   {/* Portal badge */}
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.6)]" />
-                    <HardDrive className="w-3 h-3 text-white/20" />
-                    <span className="text-[10px] text-white/20 tracking-wide">
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <HardDrive className="w-3 h-3 text-fg/50" />
+                    <span className="text-[10px] text-fg/50 tracking-wide">
                       {isAdmin ? 'ADMIN · PORTAL' : 'מחובר ל-Drive Portal — צפייה בלבד'}
                     </span>
-                    {!isAdmin && <Shield className="w-2.5 h-2.5 text-white/10" />}
+                    {!isAdmin && <Shield className="w-2.5 h-2.5 text-fg/50" />}
                   </div>
 
                   {msg && (
-                    <div className={cn('p-2 rounded-lg text-xs mb-2 ring-1',
-                      msg.ok ? 'bg-emerald-500/10 text-emerald-400 ring-emerald-500/20' : 'bg-red-500/10 text-red-400 ring-red-500/20'
+                    <div className={cn('p-2 rounded-sm text-xs mb-2 ring-1',
+                      msg.ok ? 'bg-emerald-500/10 text-good ring-emerald-500/20' : 'bg-red-500/10 text-bad ring-red-500/20'
                     )}>{msg.text}</div>
                   )}
 
@@ -256,26 +256,26 @@ function SpineNode({
                     {allFiles.map((f) => {
                       const fi = fileIcon(f.name, f.mime);
                       return (
-                        <div key={f.id} className="flex items-center gap-3 p-2.5 rounded-lg bg-white/[0.02] ring-1 ring-white/[0.04] hover:ring-white/[0.08] transition-all group">
-                          <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center', fi.bg, fi.color)}>
+                        <div key={f.id} className="flex items-center gap-3 p-2.5 rounded-sm bg-fg/[0.03] ring-1 ring-fg/15 hover:ring-fg/15 transition-all group">
+                          <div className={cn('w-8 h-8 rounded-sm flex items-center justify-center', fi.bg, fi.color)}>
                             {fi.icon}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-[13px] text-white/70 font-medium truncate">{f.name}</p>
-                            <p className="text-[10px] text-white/20">
+                            <p className="text-[13px] text-fg/85 font-medium truncate">{f.name}</p>
+                            <p className="text-[10px] text-fg/50">
                               {f.src === 'drive' && <><HardDrive className="w-2.5 h-2.5 inline -mt-px mr-0.5" />Drive · </>}
                               {fmtSize(f.size)}
                             </p>
                           </div>
                           <div className="flex gap-0.5 opacity-40 group-hover:opacity-100 transition-opacity">
                             <a href={f.viewUrl} target="_blank" rel="noopener noreferrer"
-                              className="p-2 rounded-md hover:bg-white/[0.06] text-white/60 hover:text-white transition-colors"
+                              className="p-2 rounded-md hover:bg-fg/[0.05] text-fg/75 hover:text-fg transition-colors"
                               title="צפה אונליין"
                               onClick={(e) => e.stopPropagation()}>
                               <Eye className="w-3.5 h-3.5" />
                             </a>
                             <a href={f.dlUrl} target="_blank" rel="noopener noreferrer"
-                              className="p-2 rounded-md hover:bg-white/[0.06] text-white/60 hover:text-white transition-colors"
+                              className="p-2 rounded-md hover:bg-fg/[0.05] text-fg/75 hover:text-fg transition-colors"
                               title="הורד"
                               onClick={(e) => e.stopPropagation()}>
                               <Download className="w-3.5 h-3.5" />
@@ -288,19 +288,19 @@ function SpineNode({
 
                   {allFiles.length === 0 && (
                     <div className="py-4 text-center">
-                      <FileText className="w-5 h-5 text-white/8 mx-auto mb-1" />
-                      <p className="text-[11px] text-white/15">אין קבצים זמינים</p>
+                      <FileText className="w-5 h-5 text-fg/50 mx-auto mb-1" />
+                      <p className="text-[11px] text-fg/50">אין קבצים זמינים</p>
                     </div>
                   )}
 
                   {/* Admin upload */}
                   {isAdmin && (
-                    <label className="flex items-center gap-3 p-3 mt-2 rounded-lg ring-1 ring-dashed ring-white/[0.08] hover:ring-[#c8a951]/20 cursor-pointer transition-all"
+                    <label className="flex items-center gap-3 p-3 mt-2 rounded-sm ring-1 ring-dashed ring-fg/15 hover:ring-mark/30 cursor-pointer transition-all"
                       onClick={(e) => e.stopPropagation()}>
                       {uploading
-                        ? <div className="w-7 h-7 border-2 border-[#c8a951] border-t-transparent rounded-full animate-spin" />
-                        : <div className="w-7 h-7 rounded-md bg-[#c8a951]/10 flex items-center justify-center"><Upload className="w-3.5 h-3.5 text-[#c8a951]" /></div>}
-                      <span className="text-[11px] text-white/40">{uploading ? 'מעלה...' : 'העלה קובץ סופי ל-Portal'}</span>
+                        ? <div className="w-7 h-7 border-2 border-mark border-t-transparent rounded-full animate-spin" />
+                        : <div className="w-7 h-7 rounded-md bg-accent/22 flex items-center justify-center"><Upload className="w-3.5 h-3.5 text-mark" /></div>}
+                      <span className="text-[11px] text-fg/65">{uploading ? 'מעלה...' : 'העלה קובץ סופי ל-Portal'}</span>
                       <input type="file" className="hidden" disabled={uploading}
                         accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.png" onChange={handleUpload} />
                     </label>
@@ -327,8 +327,8 @@ export function ServiceTimeline({ services, projectId, isAdmin = false, files = 
   if (!services || total === 0) {
     return (
       <div className="py-12 text-center">
-        <MapPin className="w-6 h-6 text-white/8 mx-auto mb-2" />
-        <p className="text-sm text-white/25">המסע טרם התחיל</p>
+        <MapPin className="w-6 h-6 text-fg/50 mx-auto mb-2" />
+        <p className="text-sm text-fg/65">המסע טרם התחיל</p>
       </div>
     );
   }
@@ -338,38 +338,38 @@ export function ServiceTimeline({ services, projectId, isAdmin = false, files = 
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] font-mono text-white/20 uppercase tracking-[0.15em] mb-1">רשת השירותים</p>
-          <h2 className="text-lg font-semibold text-white tracking-tight">השירותים שלך ב-WeCcelerate</h2>
-          <p className="text-sm text-white/30 mt-0.5">{done} מתוך {total} שירותים הושלמו</p>
+          <p className="text-[10px] font-mono text-fg/50 mb-1">רשת השירותים</p>
+          <h2 className="text-lg font-semibold text-fg tracking-tight">השירותים שלך ב-WeCcelerate</h2>
+          <p className="text-sm text-fg/65 mt-0.5">{done} מתוך {total} שירותים הושלמו</p>
         </div>
 
         {/* Progress ring */}
         <div className="flex items-center gap-3">
           <div className="relative w-12 h-12">
             <svg viewBox="0 0 48 48" className="-rotate-90">
-              <circle cx="24" cy="24" r="20" fill="none" strokeWidth="2.5" className="stroke-white/[0.04]" />
+              <circle cx="24" cy="24" r="20" fill="none" strokeWidth="2.5" className="stroke-fg/15" />
               <motion.circle cx="24" cy="24" r="20" fill="none" strokeWidth="2.5" strokeLinecap="round"
                 strokeDasharray={`${pct * 1.257} 125.7`}
                 initial={{ strokeDasharray: '0 125.7' }}
                 animate={{ strokeDasharray: `${pct * 1.257} 125.7` }}
                 transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                className={pct === 100 ? 'stroke-emerald-400' : 'stroke-[#c8a951]'}
+                className={pct === 100 ? "stroke-emerald-600" : "stroke-accent"}
               />
             </svg>
             <span className={cn('absolute inset-0 flex items-center justify-center text-[11px] font-mono font-bold',
-              pct === 100 ? 'text-emerald-400' : 'text-[#c8a951]'
+              pct === 100 ? 'text-good' : 'text-mark'
             )}>{pct}%</span>
           </div>
         </div>
       </div>
 
       {/* Progress bar */}
-      <div className="h-1 bg-white/[0.03] rounded-full overflow-hidden">
+      <div className="h-1 bg-fg/[0.03] rounded-full overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${pct}%` }}
           transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className={cn('h-full rounded-full', pct === 100 ? 'bg-emerald-500' : 'bg-[#c8a951]')}
+          className={cn('h-full rounded-full', pct === 100 ? 'bg-emerald-500' : 'bg-accent')}
         />
       </div>
 
@@ -384,7 +384,7 @@ export function ServiceTimeline({ services, projectId, isAdmin = false, files = 
       {/* Completion */}
       {pct === 100 && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="text-center pt-2 pb-4">
-          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-emerald-400 bg-emerald-500/[0.06] ring-1 ring-emerald-500/15">
+          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-good bg-emerald-500/[0.06] ring-1 ring-emerald-500/15">
             <Trophy className="w-4 h-4" /> כל השירותים הושלמו
           </span>
         </motion.div>

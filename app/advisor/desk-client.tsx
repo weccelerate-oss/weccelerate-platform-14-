@@ -119,12 +119,12 @@ export function AdvisorDesk({
   };
 
   return (
-    <div className="min-h-screen bg-[#070b1e] text-white" dir="rtl">
+    <div className="min-h-screen bg-page text-fg" dir="rtl">
       <div
         className="fixed inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(900px 460px at 88% -8%, rgba(200,169,81,0.11), transparent 60%), radial-gradient(700px 460px at -8% 42%, rgba(63,86,201,0.11), transparent 60%)',
+            'none',
         }}
         aria-hidden="true"
       />
@@ -134,12 +134,12 @@ export function AdvisorDesk({
         <header className="flex items-start justify-between gap-4 mb-7">
           <div className="flex items-center gap-3 min-w-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/weccelerate-gold-trimmed.png" alt="WeCcelerate" className="h-9 w-auto shrink-0" />
+            <img src="/images/logos/weccelerate-logo-ink.png" alt="WeCcelerate" className="h-9 w-auto shrink-0" />
             <div className="min-w-0">
-              <div className="text-[10.5px] tracking-[0.24em] text-[#c8a951] font-bold">אזור המלווה</div>
-              <div className="text-[15px] font-bold text-white/95 truncate">
+              <div className="text-[10.5px] text-mark font-bold">אזור המלווה</div>
+              <div className="text-[15px] font-bold text-fg truncate">
                 בוקר טוב, {advisorName}
-                {isAdmin && <span className="text-white/40 font-normal text-[13px]"> · תצוגת אדמין</span>}
+                {isAdmin && <span className="text-fg/65 font-normal text-[13px]"> · תצוגת אדמין</span>}
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function AdvisorDesk({
           <NotificationBell initial={notifications} />
           <button
             onClick={() => signOut({ callbackUrl: '/login' })}
-            className="flex items-center gap-1.5 shrink-0 rounded-xl border border-white/[0.12] px-3 py-2 text-[12.5px] text-white/55 hover:text-white/90 hover:border-white/25 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 shrink-0 rounded-sm border border-fg/15 px-3 py-2 text-[12.5px] text-fg/75 hover:text-fg hover:border-fg/30 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             התנתק
@@ -168,11 +168,11 @@ export function AdvisorDesk({
         </div>
 
         {/* ── tabs ────────────────────────────────────────────────── */}
-        <div className="flex items-center gap-1.5 mb-5 border-b border-white/[0.08]">
+        <div className="flex items-center gap-1.5 mb-5 border-b border-fg/15">
           <TabButton active={tab === 'waiting'} onClick={() => setTab('waiting')}>
             ממתינות לתשובה
             {waiting.length > 0 && (
-              <span className="mr-1.5 rounded-full bg-[#c8a951] text-[#1d1704] text-[10.5px] font-bold px-1.5 py-px">
+              <span className="mr-1.5 rounded-full bg-accent text-ink text-[10.5px] font-bold px-1.5 py-px">
                 {waiting.length}
               </span>
             )}
@@ -197,27 +197,27 @@ export function AdvisorDesk({
             {advisees.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-white/[0.09] bg-white/[0.03] px-4 py-3.5 flex items-center gap-3"
+                className="rounded-sm border border-fg/15 bg-fg/[0.03] px-4 py-3.5 flex items-center gap-3"
               >
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#c8a951] to-[#e8d48b] grid place-items-center text-[#070b1e] font-bold text-[13px] shrink-0">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-accent to-accent grid place-items-center text-ink font-bold text-[13px] shrink-0">
                   {p.name.charAt(0)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[14px] font-semibold text-white/90 truncate">
+                  <div className="text-[14px] font-semibold text-fg truncate">
                     {p.name}
-                    {p.company && <span className="text-white/35 font-normal"> · {p.company}</span>}
+                    {p.company && <span className="text-fg/65 font-normal"> · {p.company}</span>}
                   </div>
-                  <div className="text-[11.5px] text-white/40 mt-0.5">
+                  <div className="text-[11.5px] text-fg/65 mt-0.5">
                     {p.answersCount} תשובות במסע · {p.openThreads} שיחות איתך
                     {isAdmin && p.advisorName && ` · מלווה: ${p.advisorName}`}
                   </div>
                 </div>
                 {p.openThreads === 0 && (
-                  <span className="text-[11px] text-white/30 shrink-0">טרם פנה אליך</span>
+                  <span className="text-[11px] text-fg/65 shrink-0">טרם פנה אליך</span>
                 )}
                 <Link
                   href={`/advisor/entrepreneur/${p.id}/trackers`}
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#c8a951]/30 px-3 py-1.5 text-[11.5px] font-semibold text-[#e8d48b] hover:bg-[#c8a951]/10 transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-sm border border-mark/30 px-3 py-1.5 text-[11.5px] font-semibold text-mark hover:bg-accent/22 transition-colors"
                 >
                   <Table2 className="w-3.5 h-3.5" />
                   שיחות ופניות
@@ -255,7 +255,7 @@ export function AdvisorDesk({
           </div>
         )}
 
-        <p className="text-[11.5px] text-white/25 text-center mt-10">
+        <p className="text-[11.5px] text-fg/65 text-center mt-10">
           WeCcelerate · אזור המלווה — היזמים רואים את השם שלך, לא את כתובת המייל.
         </p>
       </div>
@@ -313,22 +313,22 @@ function ThreadCard({
   return (
     <div
       className={cn(
-        'rounded-2xl border bg-white/[0.03] overflow-hidden transition-colors',
-        thread.needsReply ? 'border-[#c8a951]/35' : 'border-white/[0.09]',
+        'rounded-sm border bg-fg/[0.03] overflow-hidden transition-colors',
+        thread.needsReply ? 'border-mark/35' : 'border-fg/15',
       )}
     >
       {/* summary row — always visible */}
       <button
         onClick={onToggle}
-        className="w-full text-right px-4 sm:px-5 py-4 flex items-start gap-3 hover:bg-white/[0.02] transition-colors cursor-pointer"
+        className="w-full text-right px-4 sm:px-5 py-4 flex items-start gap-3 hover:bg-fg/[0.03] transition-colors cursor-pointer"
         aria-expanded={open}
       >
         <div
           className={cn(
             'w-9 h-9 rounded-full grid place-items-center font-bold text-[13px] shrink-0',
             thread.needsReply
-              ? 'bg-gradient-to-br from-[#c8a951] to-[#e8d48b] text-[#070b1e]'
-              : 'bg-white/[0.07] text-white/60',
+              ? 'bg-gradient-to-br from-accent to-accent text-ink'
+              : 'bg-fg/[0.06] text-fg/75',
           )}
         >
           {thread.entrepreneur.name.charAt(0)}
@@ -336,30 +336,30 @@ function ThreadCard({
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[14px] font-semibold text-white/90">{thread.entrepreneur.name}</span>
+            <span className="text-[14px] font-semibold text-fg">{thread.entrepreneur.name}</span>
             {thread.entrepreneur.company && (
-              <span className="inline-flex items-center gap-1 text-[11.5px] text-white/35">
+              <span className="inline-flex items-center gap-1 text-[11.5px] text-fg/65">
                 <Building2 className="w-3 h-3" />
                 {thread.entrepreneur.company}
               </span>
             )}
             {thread.needsReply ? (
-              <span className="rounded-full bg-[#c8a951]/15 border border-[#c8a951]/35 text-[#e8d48b] text-[10.5px] font-bold px-2 py-px">
+              <span className="rounded-full bg-accent/33 border border-mark/35 text-mark text-[10.5px] font-bold px-2 py-px">
                 ממתין לתשובתך
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[10.5px] text-emerald-400/75">
+              <span className="inline-flex items-center gap-1 text-[10.5px] text-good">
                 <CheckCircle2 className="w-3 h-3" /> נענה
               </span>
             )}
             {isAdmin && thread.advisorName && (
-              <span className="text-[10.5px] text-white/30">מלווה: {thread.advisorName}</span>
+              <span className="text-[10.5px] text-fg/65">מלווה: {thread.advisorName}</span>
             )}
           </div>
-          <div className="text-[13px] text-white/60 mt-1 line-clamp-2 leading-relaxed">
+          <div className="text-[13px] text-fg/75 mt-1 line-clamp-2 leading-relaxed">
             {thread.questionPrompt}
           </div>
-          <div className="flex items-center gap-3 mt-1.5 text-[11px] text-white/30">
+          <div className="flex items-center gap-3 mt-1.5 text-[11px] text-fg/65">
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3 h-3" />
               {relativeTime(thread.lastActivityAt)}
@@ -375,36 +375,36 @@ function ThreadCard({
         </div>
 
         <ChevronDown
-          className={cn('w-4 h-4 text-white/30 shrink-0 mt-1 transition-transform', open && 'rotate-180')}
+          className={cn('w-4 h-4 text-fg/65 shrink-0 mt-1 transition-transform', open && 'rotate-180')}
         />
       </button>
 
       {/* expanded body */}
       {open && (
-        <div className="px-4 sm:px-5 pb-5 border-t border-white/[0.07] pt-4 space-y-4">
+        <div className="px-4 sm:px-5 pb-5 border-t border-fg/15 pt-4 space-y-4">
           {/* the answer */}
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] text-white/40 mb-1.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-fg/65 mb-1.5">
               התשובה של {thread.entrepreneur.name}
               {thread.answerStatus === 'READY' && (
-                <span className="inline-flex items-center gap-1 text-[#e8d48b]">
+                <span className="inline-flex items-center gap-1 text-mark">
                   <BadgeCheck className="w-3.5 h-3.5" /> סומנה כמוכנה להצגה
                 </span>
               )}
             </div>
-            <p className="text-[14px] leading-relaxed text-white/80 whitespace-pre-line m-0 bg-white/[0.04] border border-white/[0.07] rounded-lg px-4 py-3">
+            <p className="text-[14px] leading-relaxed text-fg/85 whitespace-pre-line m-0 bg-fg/[0.03] border border-fg/15 rounded-sm px-4 py-3">
               {thread.answerContent}
             </p>
           </div>
 
           {/* the AI review, for context */}
           {thread.aiFeedback && (
-            <div className="rounded-xl border border-[#c8a951]/22 bg-[#c8a951]/[0.06] px-4 py-3">
-              <div className="flex items-center gap-1.5 text-[10.5px] tracking-[0.14em] text-[#e8d48b] font-bold mb-1.5">
+            <div className="rounded-sm border border-mark/30 bg-accent/13 px-4 py-3">
+              <div className="flex items-center gap-1.5 text-[10.5px] text-mark font-bold mb-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 חוות הדעת האוטומטית — לעיונך
               </div>
-              <p className="text-[13px] text-white/65 leading-relaxed whitespace-pre-line m-0">
+              <p className="text-[13px] text-fg/85 leading-relaxed whitespace-pre-line m-0">
                 {thread.aiFeedback}
               </p>
             </div>
@@ -417,29 +417,29 @@ function ThreadCard({
                 <div
                   key={c.id}
                   className={cn(
-                    'rounded-xl px-3.5 py-2.5 text-[13px] leading-relaxed max-w-[92%]',
+                    'rounded-sm px-3.5 py-2.5 text-[13px] leading-relaxed max-w-[92%]',
                     c.authorType === 'ADVISOR'
-                      ? 'bg-[#c8a951]/[0.12] border border-[#c8a951]/28 mr-auto'
+                      ? 'bg-accent/26 border border-mark/30 mr-auto'
                       : c.authorType === 'ADMIN'
-                        ? 'bg-[#3f56c9]/[0.14] border border-[#3f56c9]/35 mr-auto'
-                        : 'bg-white/[0.05] border border-white/[0.09] ml-auto',
+                        ? 'bg-mark/[0.14] border border-mark/35 mr-auto'
+                        : 'bg-fg/[0.04] border border-fg/15 ml-auto',
                   )}
                 >
                   <div
                     className={cn(
                       'text-[10.5px] font-bold mb-0.5',
                       c.authorType === 'ADVISOR'
-                        ? 'text-[#e8d48b]'
+                        ? 'text-mark'
                         : c.authorType === 'ADMIN'
-                          ? 'text-[#9fb0ff]'
-                          : 'text-white/45',
+                          ? 'text-mark'
+                          : 'text-fg/65',
                     )}
                   >
                     {c.authorName}
                     {c.authorType === 'ADMIN' && ' · צוות WeCcelerate'}
-                    <span className="font-normal text-white/25 mr-2">{relativeTime(c.createdAt)}</span>
+                    <span className="font-normal text-fg/65 mr-2">{relativeTime(c.createdAt)}</span>
                   </div>
-                  <div className="text-white/80 whitespace-pre-line">{c.body}</div>
+                  <div className="text-fg/85 whitespace-pre-line">{c.body}</div>
                 </div>
               ))}
             </div>
@@ -447,7 +447,7 @@ function ThreadCard({
 
           {/* reply */}
           {isAdmin ? (
-            <p className="text-[12.5px] text-white/35 m-0">
+            <p className="text-[12.5px] text-fg/65 m-0">
               תצוגת אדמין — רק המלווה המשויך יכול להשיב ליזם.
             </p>
           ) : (
@@ -458,20 +458,20 @@ function ThreadCard({
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder={`המשוב שלך ל${thread.entrepreneur.name}...`}
                 rows={4}
-                className="w-full resize-y rounded-xl bg-[#03061a]/60 border border-white/[0.1] focus:border-[#c8a951] focus:ring-[3px] focus:ring-[#c8a951]/15 outline-none px-4 py-3 text-[14.5px] leading-relaxed text-white/90 placeholder:text-white/25 transition-colors"
+                className="w-full resize-y rounded-sm bg-page/60 border border-fg/15 focus:border-mark focus:ring-[3px] focus:ring-mark/30 outline-none px-4 py-3 text-[14.5px] leading-relaxed text-fg placeholder:text-fg/65 transition-colors"
               />
-              {error && <p className="text-[13px] text-amber-400/90 mt-2 mb-0">{error}</p>}
+              {error && <p className="text-[13px] text-amber-700 mt-2 mb-0">{error}</p>}
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <button
                   onClick={submit}
                   disabled={sending || draft.trim().length < 2}
-                  className="flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#c8a951] to-[#e8d48b] text-[#1d1704] font-bold px-5 py-2.5 text-[13.5px] shadow-[0_8px_26px_-10px_rgba(200,169,81,.6)] hover:brightness-105 active:scale-[0.97] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 rounded-sm bg-gradient-to-l from-accent to-accent text-ink font-bold px-5 py-2.5 text-[13.5px] hover:brightness-105 active:scale-[0.97] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Send className="w-4 h-4" />
                   {sending ? 'שולח...' : 'שלח משוב ליזם'}
                 </button>
                 {justSent && (
-                  <span className="text-[12.5px] text-emerald-400">
+                  <span className="text-[12.5px] text-good">
                     נשלח — היזם רואה את התשובה ומקבל עדכון בפורטל ✓
                   </span>
                 )}
@@ -498,15 +498,15 @@ function Stat({
   return (
     <div
       className={cn(
-        'rounded-2xl border px-3 py-3 sm:px-4',
-        accent ? 'border-[#c8a951]/35 bg-[#c8a951]/[0.08]' : 'border-white/[0.09] bg-white/[0.03]',
+        'rounded-sm border px-3 py-3 sm:px-4',
+        accent ? 'border-mark/35 bg-accent/18' : 'border-fg/15 bg-fg/[0.03]',
       )}
     >
-      <div className={cn('flex items-center gap-1.5', accent ? 'text-[#e8d48b]' : 'text-white/35')}>
+      <div className={cn('flex items-center gap-1.5', accent ? 'text-mark' : 'text-fg/65')}>
         {icon}
-        <span className="text-[10.5px] font-bold tracking-[0.1em]">{label}</span>
+        <span className="text-[10.5px] font-bold">{label}</span>
       </div>
-      <div className={cn('text-2xl font-bold mt-1', accent ? 'text-[#e8d48b]' : 'text-white/85')}>{value}</div>
+      <div className={cn('text-2xl font-bold mt-1', accent ? 'text-mark' : 'text-fg/85')}>{value}</div>
     </div>
   );
 }
@@ -526,8 +526,8 @@ function TabButton({
       className={cn(
         'px-3 sm:px-4 py-2.5 text-[13px] font-semibold border-b-2 -mb-px transition-colors cursor-pointer',
         active
-          ? 'border-[#c8a951] text-[#e8d48b]'
-          : 'border-transparent text-white/40 hover:text-white/70',
+          ? 'border-mark text-mark'
+          : 'border-transparent text-fg/65 hover:text-fg/85',
       )}
     >
       {children}
@@ -537,10 +537,10 @@ function TabButton({
 
 function Empty({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] px-6 py-12 text-center">
-      <Inbox className="w-8 h-8 mx-auto text-white/15 mb-3" />
-      <h2 className="text-[15px] font-bold text-white/80 m-0 mb-1.5">{title}</h2>
-      <p className="text-[13px] text-white/40 m-0 max-w-sm mx-auto leading-relaxed">{body}</p>
+    <div className="rounded-sm border border-fg/15 bg-fg/[0.03] px-6 py-12 text-center">
+      <Inbox className="w-8 h-8 mx-auto text-fg/50 mb-3" />
+      <h2 className="text-[15px] font-bold text-fg/85 m-0 mb-1.5">{title}</h2>
+      <p className="text-[13px] text-fg/65 m-0 max-w-sm mx-auto leading-relaxed">{body}</p>
     </div>
   );
 }

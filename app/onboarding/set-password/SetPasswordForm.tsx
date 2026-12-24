@@ -46,12 +46,12 @@ export function SetPasswordForm({
   return (
     <form
       action={formAction}
-      className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 sm:p-8 backdrop-blur-sm"
+      className="bg-fg/[0.03] border border-fg/15 rounded-sm p-6 sm:p-8 backdrop-blur-sm"
     >
       {/* Display the email so user knows which account they're securing */}
-      <div className="mb-5 rounded-lg bg-white/[0.03] border border-white/[0.06] p-3">
-        <div className="text-[10px] uppercase tracking-wider text-white/40 mb-1">חשבון</div>
-        <div className="text-sm font-mono text-white/80" dir="ltr">{userEmail}</div>
+      <div className="mb-5 rounded-sm bg-fg/[0.03] border border-fg/15 p-3">
+        <div className="text-[10px] text-fg/65 mb-1">חשבון</div>
+        <div className="text-sm font-mono text-fg/85" dir="ltr">{userEmail}</div>
       </div>
 
       <Field
@@ -69,7 +69,7 @@ export function SetPasswordForm({
         disabled={isPending}
       />
 
-      <ul className="mb-5 space-y-1 text-[11px] text-white/40">
+      <ul className="mb-5 space-y-1 text-[11px] text-fg/65">
         <li>· לפחות 8 תווים</li>
         <li>· אות גדולה אחת לפחות (A-Z)</li>
         <li>· אות קטנה אחת לפחות (a-z)</li>
@@ -78,7 +78,7 @@ export function SetPasswordForm({
       </ul>
 
       {state.message && !state.success && (
-        <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">
+        <div className="mb-4 flex items-start gap-2 rounded-sm border border-red-500/30 bg-red-500/10 p-3 text-sm text-bad">
           <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
           <div>
             <div>{state.message}</div>
@@ -94,7 +94,7 @@ export function SetPasswordForm({
       )}
 
       {state.success && (
-        <div className="mb-4 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-200">
+        <div className="mb-4 flex items-center gap-2 rounded-sm border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-good">
           <CheckCircle className="w-4 h-4" />
           הסיסמה הוגדרה. מעביר אותך להתחברות עם הסיסמה החדשה...
         </div>
@@ -103,7 +103,7 @@ export function SetPasswordForm({
       <button
         type="submit"
         disabled={isPending || state.success}
-        className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-6 py-3 font-bold rounded-xl shadow-lg shadow-[#c8a951]/20 hover:shadow-xl hover:shadow-[#c8a951]/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent to-accent text-ink px-6 py-3 font-bold rounded-sm shadow-lg shadow-transparent hover:shadow-xl hover:shadow-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isPending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lock className="w-5 h-5" />}
         הגדר סיסמה והמשך
@@ -127,7 +127,7 @@ function Field({
 }) {
   return (
     <div className="mb-4">
-      <label htmlFor={name} className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-2">
+      <label htmlFor={name} className="block text-xs font-semibold text-fg/75 mb-2">
         {label}
       </label>
       <div className="relative">
@@ -141,13 +141,13 @@ function Field({
           autoComplete="new-password"
           disabled={disabled}
           dir="ltr"
-          className="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 pe-12 text-white placeholder:text-white/30 focus:border-[#c8a951]/50 focus:outline-none focus:ring-2 focus:ring-[#c8a951]/20 transition disabled:opacity-50"
+          className="w-full bg-fg/[0.03] border border-fg/15 rounded-sm px-4 py-3 pe-12 text-fg placeholder:text-fg/65 focus:border-mark/50 focus:outline-none focus:ring-2 focus:ring-mark/30 transition disabled:opacity-50"
         />
         <button
           type="button"
           onClick={onToggle}
           tabIndex={-1}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-fg/65 hover:text-fg/85 transition"
           aria-label={show ? 'הסתר סיסמה' : 'הצג סיסמה'}
         >
           {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

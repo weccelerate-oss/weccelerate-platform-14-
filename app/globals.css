@@ -57,16 +57,16 @@
   --blue-900: #1E3A8A;
   
   /* Royal Blue - Original brand */
-  --royal-50: #EEF2FF;
-  --royal-100: #E0E7FF;
-  --royal-200: #C7D2FE;
-  --royal-300: #A5B4FC;
-  --royal-400: #818CF8;
-  --royal-500: #1E3A8A;
-  --royal-600: #1E40AF;
-  --royal-700: #1D4ED8;
-  --royal-800: #1E3A8A;
-  --royal-900: #172554;
+  --royal-50: #eef1fe;
+  --royal-100: #dfe5fd;
+  --royal-200: #c3cefb;
+  --royal-300: #97a9f6;
+  --royal-400: #647ff0;
+  --royal-500: #2347e0;
+  --royal-600: #2347e0;
+  --royal-700: #1b38b8;
+  --royal-800: #172f96;
+  --royal-900: #10182b;
   
   /* Gold - Premium Accent */
   --gold-50: #FFFBEB;
@@ -90,7 +90,7 @@
   --slate-600: #475569;
   --slate-700: #334155;
   --slate-800: #1E293B;
-  --slate-900: #0F172A;
+  --slate-900: #10182b;
   
   /* Teal - Secondary (Innovation) */
   --teal-50: #F0FDFA;
@@ -113,7 +113,36 @@
   --error-600: #DC2626;
 }
 
+/* Public site ("sketch") tokens. .on-dark flips them for sections on ink or over photos. */
+:root {
+  --ink: #10182b;
+  --fg: #10182b;
+  --page: #ffffff;
+  --panel: #f3f5fb;
+  --mark: #2347e0;
+  --accent: #ffc42e;
+  --bad: #c81e1e;
+  --good: #047857;
+}
+.on-dark {
+  --fg: #ffffff;
+  --page: #10182b;
+  --panel: #1b2540;
+  --mark: #ffc42e;
+  --bad: #fca5a5;
+  --good: #6ee7b7;
+}
+
 @theme inline {
+  --color-ink: var(--ink);
+  --color-fg: var(--fg);
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-mark: var(--mark);
+  --color-accent: var(--accent);
+  --color-bad: var(--bad);
+  --color-good: var(--good);
+
   --color-background: var(--background);
   --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
@@ -1094,46 +1123,21 @@ textarea:focus-visible,
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 /* =============================================================================
-   PORTAL DESIGN SYSTEM — "Deep Glass" (direction A) + cinematic moments (B)
+   PORTAL — same tokens as the public site (see "sketch" tokens at the top)
    (the כוכבי mascot was retired 2026-07-29 — no character in the portal).
-   Owner-approved 2026-07-20: glass layers with light sweeps, cinema entrances,
-   and the star mascot living across the portal.
    ============================================================================= */
 
-/* ---- Deep glass card: crystal layer + inner top highlight + hover lift ---- */
+/* ---- Card: white sheet, ink line, small lift ---- */
 .wc-glass {
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 22px 50px -26px rgba(0, 0, 0, 0.85);
+  background: var(--page);
+  border: 1.5px solid color-mix(in srgb, var(--fg) 18%, transparent);
   position: relative;
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s;
+  transition: transform 0.25s ease, border-color 0.25s;
 }
-.wc-glass:hover {
-  border-color: rgba(200, 169, 81, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 26px 60px -26px rgba(200, 169, 81, 0.35);
-}
-.wc-glass-lift:hover { transform: translateY(-5px); }
-
-/* Shine sweep that crosses the glass on hover */
-.wc-shine::after {
-  content: "";
-  position: absolute;
-  inset: -60% auto auto -60%;
-  width: 55%;
-  height: 240%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-  transform: rotate(18deg) translateX(-180%);
-  transition: transform 0.9s ease;
-  pointer-events: none;
-}
-.wc-shine:hover::after { transform: rotate(18deg) translateX(440%); }
-
-/* Breathing aurora blobs (page background layer) */
-.wc-aurora { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; pointer-events: none; animation: wc-aurora-drift 22s ease-in-out infinite alternate; }
-@keyframes wc-aurora-drift { to { transform: translate(50px, 34px) scale(1.18); } }
+.wc-glass:hover { border-color: var(--fg); }
+.wc-glass-lift:hover { transform: translateY(-4px); }
+.wc-aurora { display: none; }
 
 /* ---- Cinematic entrance (B moments): gold light sweep on route change ---- */
 .wc-cine-sweep {
@@ -1141,7 +1145,7 @@ textarea:focus-visible,
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  background: linear-gradient(100deg, transparent 30%, rgba(232, 212, 139, 0.16) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 196, 46, 0.28) 50%, transparent 70%);
   transform: translateX(110%);
   animation: wc-cine 0.85s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
@@ -1159,3 +1163,48 @@ textarea:focus-visible,
   .wc-glass, .wc-glass-lift { transition: none; }
   .wc-shine::after { display: none; }
 }
+
+/* =============================================================================
+   SITE — one look for the public site, the portal and the sign-in screens.
+   .site sits on <body> in app/layout.tsx.
+   ============================================================================= */
+.site {
+  background: var(--page);
+  color: var(--fg);
+  font-family: var(--sk-sans), 'Heebo', sans-serif;
+}
+.site h1,
+.site h2 {
+  font-family: var(--sk-serif), serif;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.site .on-dark { color: var(--fg); }
+.site .glass-card {
+  background: var(--page);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.site .glass-card:hover {
+  border-color: var(--fg);
+  box-shadow: none;
+  transform: translateY(-4px);
+}
+.site .glass-card-glow:hover { animation: none; }
+.site .gold-glow,
+.site .gold-glow:hover { box-shadow: none; }
+.site .text-gold-gradient,
+.site .text-gold-shimmer {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--mark);
+  animation: none;
+}
+.site .premium-border-wrapper { background: var(--mark); animation: none; border-radius: 4px; }
+.site .network-bg::before,
+.site [class*='blur-['][class*='rounded-full'],
+.site .blur-3xl.rounded-full { display: none; }
+.site *:focus-visible { outline: 3px solid #ff5d47; outline-offset: 2px; box-shadow: none; }

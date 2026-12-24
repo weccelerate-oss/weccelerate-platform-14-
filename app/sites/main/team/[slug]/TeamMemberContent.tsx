@@ -59,20 +59,20 @@ export default function TeamMemberContent({
     .replace('{role}', role);
 
   return (
-    <main className="min-h-screen bg-[#070b1e]" id="main-content">
+    <main className="min-h-screen bg-page" id="main-content">
       <article className="mx-auto max-w-4xl px-4 py-12 md:py-20">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/50">
-          <Link href="/" className="transition-colors hover:text-[#c8a951]">{t('team.breadcrumb.home')}</Link>
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-fg/75">
+          <Link href="/" className="transition-colors hover:text-mark">{t('team.breadcrumb.home')}</Link>
           <span className="mx-2">›</span>
-          <Link href="/team" className="transition-colors hover:text-[#c8a951]">{t('team.breadcrumb.team')}</Link>
+          <Link href="/team" className="transition-colors hover:text-mark">{t('team.breadcrumb.team')}</Link>
           <span className="mx-2">›</span>
-          <span aria-current="page" className="text-white">{name}</span>
+          <span aria-current="page" className="text-fg">{name}</span>
         </nav>
 
         {/* Hero */}
-        <header className="mb-12 grid gap-8 border-b border-white/[0.06] pb-12 md:grid-cols-[auto_1fr] md:items-center">
-          <div className="relative h-44 w-44 flex-shrink-0 overflow-hidden border border-white/[0.06] bg-white/[0.05] md:h-56 md:w-56">
+        <header className="mb-12 grid gap-8 border-b border-fg/15 pb-12 md:grid-cols-[auto_1fr] md:items-center">
+          <div className="relative h-44 w-44 flex-shrink-0 overflow-hidden border border-fg/15 bg-fg/[0.04] md:h-56 md:w-56">
             <Image
               src={person.image}
               alt={imageAlt}
@@ -84,18 +84,18 @@ export default function TeamMemberContent({
             />
           </div>
           <div>
-            <h1 className="heading-1 mb-2 text-white">
+            <h1 className="heading-1 mb-2 text-fg">
               {name}
             </h1>
-            <p className="mb-1 text-lg font-semibold text-[#c8a951]">{role}</p>
-            <p className="mb-5 text-sm text-white/50">
+            <p className="mb-1 text-lg font-semibold text-mark">{role}</p>
+            <p className="mb-5 text-sm text-fg/75">
               {person.nameEn} · {person.roleEn}
             </p>
             <div className="flex flex-wrap gap-2">
               {(person.credentials ?? []).map((c) => (
                 <span
                   key={c}
-                  className="bg-[#c8a951]/10 px-3 py-1.5 text-xs font-medium text-[#c8a951]"
+                  className="bg-accent/22 px-3 py-1.5 text-xs font-medium text-mark"
                 >
                   {c}
                 </span>
@@ -118,8 +118,8 @@ export default function TeamMemberContent({
 
         {/* Bio */}
         <section className="mb-12">
-          <h2 className="heading-3 mb-4 text-white">{t('team.bio.title')}</h2>
-          <p data-speakable className="body-large text-white/60">
+          <h2 className="heading-3 mb-4 text-fg">{t('team.bio.title')}</h2>
+          <p data-speakable className="body-large text-fg/75">
             {bio}
           </p>
         </section>
@@ -127,7 +127,7 @@ export default function TeamMemberContent({
         {/* Expert in / contributing to */}
         {expertGuides.length > 0 && (
           <section className="mb-12">
-            <h2 className="heading-3 mb-5 text-white">
+            <h2 className="heading-3 mb-5 text-fg">
               {t('team.guides.title').replace('{name}', name)}
             </h2>
             <div className="grid gap-4 md:grid-cols-2">
@@ -135,12 +135,12 @@ export default function TeamMemberContent({
                 <Link
                   key={g.slug}
                   href={`/guides/${g.slug}`}
-                  className="group border border-white/[0.06] bg-white/[0.03] p-5 transition-colors hover:border-[#c8a951]/50 hover:bg-white/[0.05]"
+                  className="group border border-fg/15 bg-fg/[0.03] p-5 transition-colors hover:border-mark/50 hover:bg-fg/[0.04]"
                 >
-                  <h3 className="mb-2 font-semibold text-white transition-colors group-hover:text-[#c8a951]">
+                  <h3 className="mb-2 font-semibold text-fg transition-colors group-hover:text-mark">
                     {g.h1}
                   </h3>
-                  <p className="text-sm text-white/60">{g.metaDescription}</p>
+                  <p className="text-sm text-fg/75">{g.metaDescription}</p>
                 </Link>
               ))}
             </div>
@@ -150,7 +150,7 @@ export default function TeamMemberContent({
         {/* Press mentions */}
         {personPress.length > 0 && (
           <section className="mb-12">
-            <h2 className="heading-3 mb-5 text-white">{t('team.press.title')}</h2>
+            <h2 className="heading-3 mb-5 text-fg">{t('team.press.title')}</h2>
             <ul className="space-y-3">
               {personPress.map((mention) => {
                 const dateFormatted = new Date(mention.date).toLocaleDateString(
@@ -158,9 +158,9 @@ export default function TeamMemberContent({
                   { day: 'numeric', month: 'long', year: 'numeric' },
                 );
                 const content = (
-                  <article className="border border-white/[0.06] bg-white/[0.03] p-5 transition-colors hover:border-[#c8a951]/50 hover:bg-white/[0.05] md:flex md:items-start md:gap-5">
+                  <article className="border border-fg/15 bg-fg/[0.03] p-5 transition-colors hover:border-mark/50 hover:bg-fg/[0.04] md:flex md:items-start md:gap-5">
                     {mention.image && (
-                      <div className="relative mb-4 aspect-[900/520] w-full flex-shrink-0 overflow-hidden border border-white/[0.06] bg-white md:mb-0 md:w-64">
+                      <div className="relative mb-4 aspect-[900/520] w-full flex-shrink-0 overflow-hidden border border-fg/15 bg-white md:mb-0 md:w-64">
                         <Image
                           src={mention.image}
                           alt={`${en ? mention.outletNameEn : mention.outletName}: ${mention.title}`}
@@ -171,16 +171,16 @@ export default function TeamMemberContent({
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                    <div className="mb-2 flex items-center gap-3 text-xs text-white/50">
-                      <span className="font-semibold text-[#c8a951]">
+                    <div className="mb-2 flex items-center gap-3 text-xs text-fg/75">
+                      <span className="font-semibold text-mark">
                         {en ? mention.outletNameEn : mention.outletName}
                       </span>
                       <span>·</span>
                       <time dateTime={mention.date}>{dateFormatted}</time>
                     </div>
-                    <h3 className="font-semibold text-white">{mention.title}</h3>
+                    <h3 className="font-semibold text-fg">{mention.title}</h3>
                     {mention.excerpt && (
-                      <p className="mt-1 text-sm text-white/60">{mention.excerpt}</p>
+                      <p className="mt-1 text-sm text-fg/75">{mention.excerpt}</p>
                     )}
                     </div>
                   </article>
@@ -202,23 +202,23 @@ export default function TeamMemberContent({
         )}
 
         {/* CTA */}
-        <section className="mt-12 border border-white/[0.06] bg-[#0d1321] p-8 text-center text-white md:p-10">
-          <h2 className="heading-3 mb-3 text-white">
+        <section className="mt-12 border border-fg/15 bg-panel p-8 text-center text-fg md:p-10">
+          <h2 className="heading-3 mb-3 text-fg">
             {t('team.member.cta.title').replace('{name}', name)}
           </h2>
-          <p className="mb-6 text-white/60">
+          <p className="mb-6 text-fg/75">
             {t('team.cta.text')}
           </p>
           <a
             href={`mailto:info@weccelerate.co.il?subject=Press%20inquiry%20%E2%80%94%20${encodeURIComponent(person.nameEn)}`}
-            className="inline-block bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-bold text-[#070b1e] transition-opacity hover:opacity-90"
+            className="inline-block bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink transition-opacity hover:opacity-90"
           >
             {t('team.cta.email')}
           </a>
         </section>
 
-        <p className="mt-8 text-center text-sm text-white/50">
-          <Link href="/team" className="transition-colors hover:text-[#c8a951]">
+        <p className="mt-8 text-center text-sm text-fg/75">
+          <Link href="/team" className="transition-colors hover:text-mark">
             {t('team.back')}
           </Link>
         </p>

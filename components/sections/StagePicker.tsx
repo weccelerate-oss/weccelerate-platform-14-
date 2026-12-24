@@ -30,7 +30,7 @@ export function StagePicker() {
   const { t, lang, dir } = useLanguage();
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
   return (
-    <section aria-labelledby="stage-title" className="bg-[#c8a951] text-[#070b1e]">
+    <section aria-labelledby="stage-title" className="bg-accent text-ink">
       <div className="container-corporate grid gap-10 py-16 sm:py-20 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div>
           <h2 id="stage-title" className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
@@ -44,12 +44,12 @@ export function StagePicker() {
             {t('stage.all')}
           </Link>
         </div>
-        <ul className="border-t border-[#070b1e]/30">
+        <ul className="border-t border-page/30">
           {LINES[lang].map(([line, hint, href]) => (
-            <li key={href} className="border-b border-[#070b1e]/30">
+            <li key={href} className="border-b border-page/30">
               <Link
                 href={href}
-                className="group flex items-center justify-between gap-6 px-2 py-5 transition-colors hover:bg-[#070b1e] hover:text-[#e8d48b] focus-visible:bg-[#070b1e] focus-visible:text-[#e8d48b]"
+                className="group flex items-center justify-between gap-6 px-2 py-5 transition-colors hover:bg-ink hover:text-fg focus-visible:bg-ink focus-visible:text-fg"
               >
                 <span className="sm:flex sm:flex-1 sm:items-baseline sm:justify-between sm:gap-6">
                   <span className="block text-xl font-bold sm:text-2xl">{line}</span>

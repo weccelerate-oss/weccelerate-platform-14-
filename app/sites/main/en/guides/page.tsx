@@ -85,26 +85,26 @@ export default function GuidesHubPageEn() {
       />
 
       <main
-        className="min-h-screen bg-[#070b1e] text-white font-heebo"
+        className="min-h-screen bg-page text-fg font-heebo"
         id="main-content"
         dir="ltr"
       >
         <div className="mx-auto max-w-4xl px-4 py-12 md:py-16" lang="en">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/40">
-            <Link href="/" className="hover:text-white/80 transition-colors">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/65">
+            <Link href="/" className="hover:text-fg/85 transition-colors">
               Home
             </Link>
             <span className="mx-2">›</span>
-            <span aria-current="page" className="text-white/80">
+            <span aria-current="page" className="text-fg/85">
               Guides
             </span>
           </nav>
 
           <header className="mb-10">
-            <h1 className="mb-4 text-3xl font-bold text-white md:text-5xl">
+            <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
               WeCcelerate Startup Guides
             </h1>
-            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-white/60">
+            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/75">
               {GUIDES_EN.length} in-depth guides for founders building startups in Israel —
               MedTech regulation, Helsinki Committee, FDA 510(k), fundraising, and the
               Venture Builder model. Written by the WeCcelerate team, updated for 2026.
@@ -114,20 +114,20 @@ export default function GuidesHubPageEn() {
           <div className="space-y-12">
             {categories.map(({ category, label, guides }) => (
               <section key={category}>
-                <h2 className="mb-2 text-2xl font-bold text-white">{label.en}</h2>
-                <p className="mb-5 text-white/55">{label.description}</p>
+                <h2 className="mb-2 text-2xl font-bold text-fg">{label.en}</h2>
+                <p className="mb-5 text-fg/75">{label.description}</p>
                 <ul className="space-y-3">
                   {guides.map((g) => (
                     <li key={g.slug}>
                       <Link
                         href={`/en/guides/${g.slug}`}
-                        className="group block rounded-2xl border border-white/8 bg-gradient-to-b from-white/[0.03] to-transparent p-5 transition-all duration-300 hover:border-[#c8a951]/40 hover:from-[#c8a951]/[0.06]"
+                        className="group block rounded-sm border border-fg/15 bg-gradient-to-b from-fg/[0.03] to-transparent p-5 transition-all duration-300 hover:border-mark/40 hover:from-accent/13"
                       >
-                        <div className="mb-2 text-xs text-white/40">
+                        <div className="mb-2 text-xs text-fg/65">
                           {g.readingTimeMinutes} min read · Updated {g.lastUpdated}
                         </div>
-                        <h3 className="mb-1 text-lg font-semibold text-white group-hover:text-[#e8d48b] transition-colors">{g.h1}</h3>
-                        <p className="text-sm text-white/55">{g.metaDescription}</p>
+                        <h3 className="mb-1 text-lg font-semibold text-fg group-hover:text-fg transition-colors">{g.h1}</h3>
+                        <p className="text-sm text-fg/75">{g.metaDescription}</p>
                       </Link>
                     </li>
                   ))}
@@ -136,30 +136,30 @@ export default function GuidesHubPageEn() {
             ))}
           </div>
 
-          <section className="mt-16 relative overflow-hidden rounded-2xl border border-[#c8a951]/30 bg-gradient-to-br from-[#c8a951]/[0.08] via-transparent to-[#c8a951]/[0.04] p-8 text-center">
+          <section className="mt-16 relative overflow-hidden rounded-sm border border-mark/30 bg-gradient-to-br from-accent/18 via-transparent to-accent/12 p-8 text-center">
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse at center, rgba(200,169,81,0.10) 0%, transparent 70%)',
+                  'none',
               }}
             />
             <div className="relative z-10">
-              <h2 className="mb-3 text-2xl font-bold text-white">Looking for something specific?</h2>
-              <p className="mb-6 text-white/70">
+              <h2 className="mb-3 text-2xl font-bold text-fg">Looking for something specific?</h2>
+              <p className="mb-6 text-fg/85">
                 The Hebrew catalog has 24 guides. If you read Hebrew, start there.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link
                   href="/guides"
                   hrefLang="he"
-                  className="rounded-xl bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-bold text-[#070b1e] shadow-lg shadow-[#c8a951]/20 transition-all hover:shadow-xl hover:shadow-[#c8a951]/30"
+                  className="rounded-sm bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink shadow-lg shadow-transparent transition-all hover:shadow-xl hover:shadow-transparent"
                 >
                   Hebrew Catalog (24 guides) →
                 </Link>
                 <Link
                   href="/contact"
-                  className="rounded-xl border border-white/20 px-6 py-3 font-semibold text-white transition-all hover:border-white/40 hover:bg-white/[0.04]"
+                  className="rounded-sm border border-fg/30 px-6 py-3 font-semibold text-fg transition-all hover:border-fg/40 hover:bg-fg/[0.03]"
                 >
                   Get in touch
                 </Link>

@@ -72,8 +72,8 @@ export function EventGrid({ events }: { events: EventItem[] }) {
             onClick={() => setActiveStatus(key)}
             className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
               activeStatus === key
-                ? 'bg-[#c8a951] text-[#070b1e]'
-                : 'bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white border border-white/[0.06]'
+                ? 'bg-accent text-ink'
+                : 'bg-fg/[0.04] text-fg/75 hover:bg-fg/10 hover:text-fg border border-fg/15'
             }`}
           >
             {t(labelKey)}
@@ -83,7 +83,7 @@ export function EventGrid({ events }: { events: EventItem[] }) {
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <p className="text-center text-white/40 py-20">{t('events.empty')}</p>
+        <p className="text-center text-fg/65 py-20">{t('events.empty')}</p>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((event) => (
@@ -111,7 +111,7 @@ function EventCard({ event }: { event: EventItem }) {
 
   return (
     <div
-      className={`group bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300 ${
+      className={`group bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300 ${
         isPast ? 'opacity-70' : ''
       }`}
     >
@@ -124,22 +124,22 @@ function EventCard({ event }: { event: EventItem }) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#0a0e27] to-[#1a1f3d] flex items-center justify-center">
-            <Calendar className="w-12 h-12 text-white/10" />
+          <div className="w-full h-full bg-gradient-to-br from-page to-panel flex items-center justify-center">
+            <Calendar className="w-12 h-12 text-fg/65" />
           </div>
         )}
         {/* Date Badge */}
-        <div className="absolute top-3 end-3 bg-[#c8a951] rounded-lg px-3 py-2 text-center min-w-[52px] shadow-lg">
-          <span className="block text-[#070b1e] text-lg font-bold leading-none">
+        <div className="absolute top-3 end-3 bg-accent rounded-sm px-3 py-2 text-center min-w-[52px] shadow-lg">
+          <span className="block text-ink text-lg font-bold leading-none">
             {day}
           </span>
-          <span className="block text-[#070b1e]/70 text-[10px] font-medium uppercase mt-0.5">
+          <span className="block text-ink/75 text-[10px] font-medium uppercase mt-0.5">
             {month}
           </span>
         </div>
         {/* Status Badge */}
         {isPast && (
-          <span className="absolute top-3 start-3 bg-white/10 text-white/50 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
+          <span className="absolute top-3 start-3 bg-fg/10 text-fg/75 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
             {t('events.ended')}
           </span>
         )}
@@ -148,22 +148,22 @@ function EventCard({ event }: { event: EventItem }) {
       {/* Info */}
       <div className="p-5">
         {event.category && (
-          <span className="inline-flex items-center gap-1.5 text-[#c8a951] text-[10px] font-bold uppercase tracking-wider mb-3">
+          <span className="inline-flex items-center gap-1.5 text-mark text-[10px] font-bold mb-3">
             <Tag className="w-3 h-3" />
             {event.category}
           </span>
         )}
-        <h3 className="text-white font-semibold text-base mb-2 line-clamp-2 group-hover:text-[#c8a951] transition-colors">
+        <h3 className="text-fg font-semibold text-base mb-2 line-clamp-2 group-hover:text-mark transition-colors">
           <Link href={`/events/${event.slug}`}>{name}</Link>
         </h3>
         {description && (
-          <p className="text-white/40 text-sm line-clamp-2 mb-4">
+          <p className="text-fg/65 text-sm line-clamp-2 mb-4">
             {description}
           </p>
         )}
 
         {/* Meta */}
-        <div className="flex flex-wrap gap-3 text-white/30 text-xs mb-5">
+        <div className="flex flex-wrap gap-3 text-fg/65 text-xs mb-5">
           <span className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" />
             {formatEventDate(event.date, locale)}
@@ -188,7 +188,7 @@ function EventCard({ event }: { event: EventItem }) {
             externalUrl={event.registrationLink}
           />
         ) : isPast ? (
-          <span className="inline-block text-white/20 text-sm font-medium">
+          <span className="inline-block text-fg/65 text-sm font-medium">
             {t('events.endedFull')}
           </span>
         ) : null}

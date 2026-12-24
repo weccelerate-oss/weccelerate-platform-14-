@@ -50,22 +50,22 @@ export default async function AdvisorTrackersPage({
   const definition = TRACKERS[slug];
 
   return (
-    <div className="min-h-screen text-white" dir="rtl">
+    <div className="min-h-screen text-fg" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-20">
         <Link
           href="/advisor"
-          className="inline-flex items-center gap-1.5 text-sm text-white/50 hover:text-[#e8d48b] transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm text-fg/75 hover:text-fg transition-colors"
         >
           <ArrowRight className="w-4 h-4" />
           חזרה לאזור המלווה
         </Link>
 
         <header className="mt-5 mb-6">
-          <h1 className="text-2xl sm:text-3xl font-black text-white/95">
+          <h1 className="text-2xl sm:text-3xl font-black text-fg">
             {ownerName}
             {access.owner?.company ? ` · ${access.owner.company}` : ''}
           </h1>
-          <p className="mt-1.5 text-sm text-white/45">{definition.subtitle}</p>
+          <p className="mt-1.5 text-sm text-fg/65">{definition.subtitle}</p>
         </header>
 
         <div className="mb-6 flex flex-wrap gap-2">
@@ -75,8 +75,8 @@ export default async function AdvisorTrackersPage({
               href={`/advisor/entrepreneur/${ownerId}/trackers?tab=${s}`}
               className={
                 s === slug
-                  ? 'inline-flex items-center rounded-xl bg-gradient-to-l from-[#c8a951] to-[#e8d48b] px-4 py-2.5 text-[13px] font-bold text-[#1d1704]'
-                  : 'inline-flex items-center rounded-xl border border-[#c8a951]/30 px-4 py-2.5 text-[13px] font-semibold text-[#e8d48b] hover:bg-[#c8a951]/10 transition-colors'
+                  ? 'inline-flex items-center rounded-sm bg-gradient-to-l from-accent to-accent px-4 py-2.5 text-[13px] font-bold text-ink'
+                  : 'inline-flex items-center rounded-sm border border-mark/30 px-4 py-2.5 text-[13px] font-semibold text-mark hover:bg-accent/22 transition-colors'
               }
             >
               {TRACKERS[s].title}

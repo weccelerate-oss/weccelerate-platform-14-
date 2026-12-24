@@ -30,8 +30,8 @@ export default async function AdvisorReviewPage({
     return (
       <Shell>
         <div className="text-center py-16">
-          <h1 className="text-xl font-bold text-white mb-2">הקישור פג תוקף</h1>
-          <p className="text-white/50 text-sm">בקש מהיזם לשלוח את הבקשה מחדש, או פנה לצוות.</p>
+          <h1 className="text-xl font-bold text-fg mb-2">הקישור פג תוקף</h1>
+          <p className="text-fg/75 text-sm">בקש מהיזם לשלוח את הבקשה מחדש, או פנה לצוות.</p>
         </div>
       </Shell>
     );
@@ -57,9 +57,9 @@ export default async function AdvisorReviewPage({
     return (
       <Shell>
         <div className="text-center py-16">
-          <h1 className="text-xl font-bold text-white mb-2">הקישור אינו תקף</h1>
-          <p className="text-white/50 text-sm">
-            ייתכן שהשיוך ליזם השתנה. אפשר לראות את כל הפניות שלך ב<Link href="/advisor" className="text-[#c8a951] underline">אזור המלווה</Link>.
+          <h1 className="text-xl font-bold text-fg mb-2">הקישור אינו תקף</h1>
+          <p className="text-fg/75 text-sm">
+            ייתכן שהשיוך ליזם השתנה. אפשר לראות את כל הפניות שלך ב<Link href="/advisor" className="text-mark underline">אזור המלווה</Link>.
           </p>
         </div>
       </Shell>
@@ -91,19 +91,19 @@ export default async function AdvisorReviewPage({
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#070b1e] text-white" dir="rtl">
+    <div className="min-h-screen bg-page text-fg" dir="rtl">
       <div
         className="fixed inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(800px 400px at 85% -5%, rgba(200,169,81,0.10), transparent 60%), radial-gradient(600px 400px at -5% 40%, rgba(63,86,201,0.10), transparent 60%)',
+            'none',
         }}
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-center gap-2.5 mb-8">
-          <img src="/images/weccelerate-gold-trimmed.png" alt="WeCcelerate" className="h-9 w-auto" />
-          <span className="text-[11px] tracking-[0.24em] text-[#c8a951] font-bold">מסע מרעיון למיזם · משוב מלווה</span>
+          <img src="/images/logos/weccelerate-logo-ink.png" alt="WeCcelerate" className="h-9 w-auto" />
+          <span className="text-[11px] text-mark font-bold">מסע מרעיון למיזם · משוב מלווה</span>
         </div>
         {children}
       </div>

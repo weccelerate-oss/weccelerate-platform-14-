@@ -3,7 +3,7 @@
 /**
  * Hebrew homepage, "כל מיזם מתחיל בשרבוט".
  *
- * The visitor draws an idea; the same drawing (one SVG <symbol>) then shows up on
+ * The visitor mixes an idea (object + twist + audience); the same drawing (one SVG <symbol>) then shows up on
  * a business plan, a product box, posters and an event screen as they scroll.
  * The markup is static and server-rendered. All motion and drawing is wired up
  * once, in sketch-engine.ts, which also owns every DOM change inside .sk.
@@ -12,15 +12,10 @@
 import { memo, useEffect, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import localFont from 'next/font/local';
-import { Frank_Ruhl_Libre, IBM_Plex_Sans_Hebrew } from 'next/font/google';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { startSketch } from './sketch-engine';
 import './sketch-home.css';
 
-const serif = Frank_Ruhl_Libre({ subsets: ['hebrew', 'latin'], weight: ['500', '800'], variable: '--sk-serif', display: 'swap', preload: false });
-const sans = IBM_Plex_Sans_Hebrew({ subsets: ['hebrew', 'latin'], weight: ['400', '600'], variable: '--sk-sans', display: 'swap', preload: false });
-const hand = localFont({ src: './fonts/gveret-levin-hebrew.woff2', weight: '400', variable: '--sk-hand', display: 'swap', preload: false });
 
 export interface SketchQuote {
   id: string;
@@ -38,7 +33,7 @@ export const SketchHome = memo(function SketchHome({ quotes, picker, children }:
   useEffect(() => (root.current ? startSketch(root.current) : undefined), []);
 
   return (
-    <div ref={root} className={`sk-root ${serif.variable} ${sans.variable} ${hand.variable}`}>
+    <div ref={root} className="sk-root">
       <div className="sk">
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><symbol id="sk-doodle" viewBox="0 0 400 400" /></svg>
 
@@ -59,28 +54,26 @@ export const SketchHome = memo(function SketchHome({ quotes, picker, children }:
           <div className="wrap strip">
             <h1 data-speakable>כל מיזם מתחיל בשרבוט <small>ליווי סטארטאפים ויזמים, מהרעיון ועד המשקיעים</small></h1>
             <p data-speakable>WeCcelerate (וויסלרייט) מלווה יזמים מהרעיון הראשון: תוכנית עסקית, פיתוח מוצר, שיווק והכנה למפגש עם משקיעים.</p>
-            <a className="btn" href="#sk-draw">ציירו את שלכם</a>
+            <a className="btn" href="#sk-draw">ערבבו רעיון</a>
           </div>
         </div></section>
 
         <section className="hero" id="sk-draw"><div className="wrap">
           <div>
-            <h2>עכשיו תורכם לצייר</h2>
-            <p className="lead">ציירו כאן את הרעיון שלכם, וגללו לראות לאן הוא יכול להתפתח.</p>
-            <label className="namer">איך קוראים לזה?<input id="sk-name" maxLength={22} autoComplete="off" defaultValue="קפה מעופף" /></label>
-            <a className="btn" href="#sk-plan">קחו את הרעיון קדימה</a>
+            <h2>אין רעיון? ערבבו אחד</h2>
+            <p className="lead">לחצו ותקבלו מיזם שעוד לא קיים. אחר כך גללו, ותראו איך מביאים אותו לעולם.</p>
+            <div className="reels" role="group" aria-label="חלקי הרעיון. לחיצה על חלק מחליפה רק אותו">
+              <button type="button" data-reel="0">ספל</button>
+              <button type="button" data-reel="1">מעופף</button>
+              <button type="button" data-reel="2">לסבתות</button>
+            </div>
+            <button type="button" className="btn mix" id="sk-mix">ערבבו שוב</button>
+            <label className="namer">כבר יש לכם רעיון? כתבו אותו כאן<input id="sk-name" maxLength={22} autoComplete="off" placeholder="שם הרעיון שלי" /></label>
           </div>
           <div className="pad">
-            <div className="sheet" id="sk-sheet" role="img" aria-label="דף לציור הרעיון שלכם"><Doodle />
-              <p className="hint hand">הדף שלכם. פשוט תתחילו לצייר</p></div>
-            <div className="tools">
-              <button type="button" className="pen" data-pen="blue" style={{ '--c': 'var(--blue)' } as React.CSSProperties} aria-label="עט כחול" aria-pressed="true" />
-              <button type="button" className="pen" data-pen="coral" style={{ '--c': 'var(--coral)' } as React.CSSProperties} aria-label="עט אדום" aria-pressed="false" />
-              <button type="button" className="pen" data-pen="ink" style={{ '--c': 'var(--ink)' } as React.CSSProperties} aria-label="עט כהה" aria-pressed="false" />
-              <span className="sp" />
-              <button type="button" className="line" id="sk-undo">צעד אחורה</button><button type="button" className="line" id="sk-clear">דף חדש</button>
-            </div>
-            <div className="shy"><span>לא מציירים? קחו שרבוט מוכן:</span><button type="button" data-s="cup">קפה מעופף</button><button type="button" data-s="phone">אפליקציה שמחה</button><button type="button" data-s="heart">לב חכם</button></div>
+            <div className="sheet" id="sk-sheet" role="img" aria-label="שרטוט של הרעיון"><Doodle />
+              <p className="hint hand"><b data-name /> <span data-for /></p></div>
+            <a className="more" href="#sk-plan">קחו את הרעיון קדימה</a>
           </div>
         </div></section>
 
@@ -94,7 +87,7 @@ export const SketchHome = memo(function SketchHome({ quotes, picker, children }:
 
             <section className="scene plan"><div className="wrap">
               <div><h2>קודם בודקים שיש לזה מקום בעולם</h2><p>מי צריך את זה, מי כבר ניסה, ואיך זה הופך לעסק. בסוף יש ביד תוכנית עסקית שאפשר לעבוד לפיה ולהראות למשקיעים.</p><Link className="more" href="/services/business-consulting">ייעוץ עסקי לסטארטאפים</Link></div>
-              <div className="doc"><Doodle /><b data-name /><span>תוכנית עסקית</span><ul><li>השוק</li><li>המתחרים</li><li>המודל העסקי</li><li>הצוות</li><li>אבני דרך</li><li>תחזית פיננסית</li></ul></div>
+              <div className="doc"><Doodle /><b data-name /><span>תוכנית עסקית <i data-for /></span><ul><li>השוק</li><li>המתחרים</li><li>המודל העסקי</li><li>הצוות</li><li>אבני דרך</li><li>תחזית פיננסית</li></ul></div>
             </div></section>
 
             <section className="scene build"><div className="wrap">
@@ -155,7 +148,7 @@ export const SketchHome = memo(function SketchHome({ quotes, picker, children }:
 
         <section className="end" id="lead-form"><div className="wrap">
           <div><h2>השרבוט מוכן. נשאר רק להכיר</h2><p className="lead">השאירו פרטים, ונחזור אליכם לשיחת היכרות על <b data-name />.</p></div>
-          <div className="card" id="sk-form"><div className="clip" aria-hidden="true"><Doodle /></div>
+          <div className="card on-dark" id="sk-form"><div className="clip" aria-hidden="true"><Doodle /></div>
             <LeadForm formType="home_cta" /></div>
         </div></section>
       </div>

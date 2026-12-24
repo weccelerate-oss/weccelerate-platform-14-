@@ -11,29 +11,46 @@ export function startSketch(root: HTMLElement): () => void {
 const $=(i:string):any=>document.getElementById('sk-'+i),all=(s:string):any[]=>[...root.querySelectorAll(s)];
 const ac=new AbortController(),on=(t:any,e:string,f:any,o:any={})=>t.addEventListener(e,f,{...o,signal:ac.signal});let raf=0,dead=false;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S={
-cup:['M120 170 Q200 190 282 170 L262 305 Q200 326 140 305 Z','M280 196 Q336 192 326 238 Q316 274 268 268','M118 208 Q60 150 26 172 Q46 190 40 210 Q62 214 62 238 Q90 232 128 256','M326 206 Q352 158 384 176 Q366 194 374 214 Q352 220 336 240','M170 146 Q150 118 174 96 Q192 76 176 54','M224 146 Q206 118 230 96 Q246 76 230 54','M178 238 Q200 262 224 238'],
-phone:['M140 60 Q138 46 154 44 L250 44 Q264 46 264 60 L262 330 Q262 346 246 346 L156 346 Q140 346 140 330 Z','M178 150 L178 168','M226 150 L226 168','M164 204 Q202 250 240 204','M186 318 L218 318','M100 120 Q70 100 60 70','M96 180 Q64 182 42 168','M304 120 Q334 100 344 70','M308 180 Q340 182 362 168'],
-heart:['M200 318 Q64 226 78 142 Q92 78 152 86 Q188 94 200 136 Q214 92 256 86 Q314 82 324 146 Q328 226 200 318','M52 206 L142 206 L166 160 L196 248 L222 184 L238 206 L352 206','M200 318 Q204 350 236 352 Q270 354 268 376']};
-let strokes=[],sample=true,cur=null,shape='box';
-const sym=$('doodle'),sheet=$('sheet'),NS='http://www.w3.org/2000/svg';
+const face=(x,y)=>[`M${x-24} ${y} l0 13`,`M${x+24} ${y} l0 13`,`M${x-17} ${y+27} Q${x} ${y+44} ${x+17} ${y+27}`];
+// [masculine?, name, strokes]
+const THINGS=[
+[1,'ספל',['M122 160 Q200 180 278 160 L260 308 Q200 328 140 308 Z','M276 188 Q322 184 314 228 Q306 262 264 256',...face(198,212)]],
+[0,'מטריה',['M104 226 Q114 134 200 128 Q286 134 296 226 Q272 206 248 226 Q224 206 200 226 Q176 206 152 226 Q128 206 104 226','M200 226 L200 302 Q200 326 180 322 Q166 318 170 304',...face(200,158)]],
+[1,'תיק',['M130 190 Q130 140 200 140 Q270 140 270 190 L276 312 Q200 326 124 312 Z','M172 142 Q174 116 200 116 Q226 116 228 142','M152 256 L248 256 L246 298 Q200 306 154 298 Z',...face(200,182)]],
+[0,'מנורה',['M160 130 L240 130 L286 226 L114 226 Z','M200 226 L200 300','M148 318 Q200 288 252 318 Z',...face(200,160)]],
+[1,'עציץ',['M134 226 L266 226 L246 320 L154 320 Z','M200 226 Q196 190 200 160','M200 186 Q150 186 146 140 Q196 140 200 186','M200 172 Q210 126 256 126 Q254 172 200 172',...face(200,250)]],
+[0,'נעל',['M120 176 Q148 190 172 170 Q212 226 278 238 Q300 248 294 286 L116 286 Q108 230 120 176 Z','M116 306 L294 306','M198 214 L216 196','M224 230 L240 212',...face(156,218)]]];
+// [masculine, feminine, strokes]
+const TWISTS=[
+['מעופף','מעופפת',['M112 214 Q60 150 26 172 Q46 190 40 210 Q62 214 62 238 Q88 232 118 252','M290 214 Q340 150 374 172 Q354 190 360 210 Q338 214 338 238 Q312 232 288 252']],
+['חכם','חכמה',['M200 118 L200 92','M170 80 Q200 52 230 80','M146 58 Q200 8 254 58']],
+['טורבו','טורבו',['M156 334 Q146 362 162 388 Q172 366 184 376 Q196 396 202 372 Q214 392 224 374 Q238 384 242 334','M60 180 L24 180','M70 226 L14 226','M60 272 L30 272']],
+['סולארי','סולארית',['M366 84 A28 28 0 1 1 365 80','M338 32 L338 18','M338 136 L338 150','M286 84 L272 84','M302 48 L292 38','M302 120 L292 130']],
+['על גלגלים','על גלגלים',['M176 352 A22 22 0 1 1 175 348','M270 352 A22 22 0 1 1 269 348','M154 330 L154 318','M248 330 L248 318']]];
+const WHO=['לסבתות','לחתולים','לעצלנים','לסטודנטים','לנהגים בפקק','לישנוניים'];
+const N=[THINGS.length,TWISTS.length,WHO.length],pickNow=[0,0,0];
+let strokes=[],cur=null,mixing=0;
+const sym=$('doodle'),sheet=$('sheet'),reels=all('[data-reel]'),NS='http://www.w3.org/2000/svg';
 function draw(anim){sym.replaceChildren(...strokes.map(d=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);return p}));
- if(anim&&!calm){let t=250;for(const p of sym.children){const L=p.getTotalLength()||400;p.style.strokeDasharray=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:L*1.5,delay:t,fill:'backwards',easing:'ease-in-out'}).onfinish=()=>p.style.strokeDasharray='';t+=L*1.2}}}
-const names={cup:'קפה מעופף',phone:'אפליקציה שמחה',heart:'לב חכם'};
-let named=false;
-function setName(v){const n=v.trim()||'הרעיון שלי';all('[data-name]').forEach(e=>e.textContent=n);$('scr').textContent=n}
-function load(k){strokes=[...S[k]];sample=true;if(!named){$('name').value=names[k];setName(names[k])}draw(true)}
+ if(anim&&!calm){let t=60;for(const p of sym.children){const L=p.getTotalLength()||400;p.style.strokeDasharray=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:Math.max(90,L*.9),delay:t,fill:'backwards',easing:'ease-in-out'}).onfinish=()=>p.style.strokeDasharray='';t+=L*.5}}}
+const word=(r,i)=>r===0?THINGS[i][1]:r===1?TWISTS[i][THINGS[pickNow[0]][0]?0:1]:WHO[i];
+function setName(v,who){all('[data-name]').forEach(e=>e.textContent=v);all('[data-for]').forEach(e=>e.textContent=who);$('scr').textContent=v}
+function show3(){reels.forEach((b,r)=>b.textContent=word(r,pickNow[r]))}
+function idea(){const own=$('name').value.trim();show3();setName(own||word(0,pickNow[0])+' '+word(1,pickNow[1]),own?'':word(2,pickNow[2]))}
+function settle(){strokes=[...THINGS[pickNow[0]][2],...TWISTS[pickNow[1]][2]];idea();draw(true)}
+// Spin the chosen reels, stop them one after the other, then draw the result.
+function mix(which){clearInterval(mixing);$('name').value='';const goal=pickNow.map((v,r)=>which.includes(r)?(v+1+Math.floor(Math.random()*(N[r]-1)))%N[r]:v);
+ if(calm){goal.forEach((v,r)=>pickNow[r]=v);settle();return}
+ let k=0;which.forEach(r=>reels[r].classList.add('spin'));mixing=setInterval(()=>{k++;which.forEach((r,o)=>{const end=7+o*5;if(k<end)pickNow[r]=(pickNow[r]+1)%N[r];else if(k===end){pickNow[r]=goal[r];reels[r].classList.remove('spin')}});show3();if(k>=7+(which.length-1)*5){clearInterval(mixing);settle()}},75)}
+$('mix').onclick=()=>mix([0,1,2]);
+reels.forEach((b,r)=>b.onclick=()=>mix([r]));
+$('name').oninput=idea;
+// The sheet can also be drawn on.
 const at=e=>{const r=sheet.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*400),Math.round((e.clientY-r.top)/r.height*400)]};
 const path=p=>{if(p.length<2)return`M${p[0]} l.1 .1`;let d='M'+p[0];for(let i=1;i<p.length-1;i++)d+=` Q${p[i]} ${(p[i][0]+p[i+1][0])/2},${(p[i][1]+p[i+1][1])/2}`;return d+' L'+p.at(-1)};
-on(sheet,'pointerdown',e=>{e.preventDefault();sheet.setPointerCapture(e.pointerId);sheet.classList.add('on');if(sample){strokes=[];sample=false;if(!named){$('name').value='';setName('')}}cur=[at(e)];strokes.push(path(cur));draw()});
+on(sheet,'pointerdown',e=>{if(e.pointerType!=='mouse')return;e.preventDefault();sheet.setPointerCapture(e.pointerId);cur=[at(e)];strokes.push(path(cur));draw()});
 on(sheet,'pointermove',e=>{if(!cur)return;const p=at(e),l=cur.at(-1);if(Math.hypot(p[0]-l[0],p[1]-l[1])<4)return;cur.push(p);strokes[strokes.length-1]=path(cur);sym.lastChild.setAttribute('d',path(cur))});
 for(const x of['pointerup','pointercancel'])on(sheet,x,()=>cur=null);
-$('undo').onclick=()=>{strokes.pop();draw()};
-$('clear').onclick=()=>{strokes=[];sample=false;sheet.classList.remove('on');draw()};
-all('[data-s]').forEach(b=>b.onclick=()=>{sheet.classList.add('on');load(b.dataset.s)});
-function pen(c){root.style.setProperty('--pen',`var(--${c})`);all('.pen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pen===c))}
-all('.pen').forEach(b=>b.onclick=()=>pen(b.dataset.pen));
-$('name').oninput=e=>{named=!!e.target.value;setName(e.target.value)};
 
 const use='<svg viewBox="0 0 400 400" aria-hidden="true"><use href="#sk-doodle"/></svg>',nm='<b data-name></b>';
 $('box').innerHTML=[use,nm,use,nm,use,''].map(x=>`<div>${x}</div>`).join('');
@@ -43,7 +60,7 @@ const turn=()=>{bench.style.setProperty('--rx',rx+srx+'deg');bench.style.setProp
 on(bench,'pointerdown',e=>{drag=[e.clientX,e.clientY];bench.setPointerCapture(e.pointerId)});
 on(bench,'pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.5;rx=Math.max(-50,Math.min(30,rx-(e.clientY-drag[1])*.3));drag=[e.clientX,e.clientY];turn()});
 for(const x of['pointerup','pointercancel'])on(bench,x,()=>drag=null);
-function as(p){shape=p?'phone':'box';$('box').hidden=p;$('phone').hidden=!p;$('asBox').setAttribute('aria-pressed',!p);$('asPhone').setAttribute('aria-pressed',p);$('buildLink').hidden=p;$('appLink').hidden=!p}
+function as(p){$('box').hidden=p;$('phone').hidden=!p;$('asBox').setAttribute('aria-pressed',!p);$('asPhone').setAttribute('aria-pressed',p);$('buildLink').hidden=p;$('appLink').hidden=!p}
 $('asBox').onclick=()=>as(false);$('asPhone').onclick=()=>as(true);
 
 const G=[
@@ -117,6 +134,6 @@ tick=(force?:boolean)=>{if(!root.isConnected)return;const y=scrollY,H=innerHeigh
 const refit=()=>{if(!root.isConnected)return;measure();centre();tick(true)};
 on(window,'resize',refit);document.fonts.ready.then(()=>dead||refit());refit();(function loop(){tick();raf=requestAnimationFrame(loop)})();
 }
-load('cup');
-return()=>{dead=true;ac.abort();cancelAnimationFrame(raf);clearInterval(clock);root.classList.remove('anim')};
+settle();
+return()=>{dead=true;ac.abort();cancelAnimationFrame(raf);clearInterval(clock);clearInterval(mixing);root.classList.remove('anim')};
 }

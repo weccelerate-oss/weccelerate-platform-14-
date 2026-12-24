@@ -173,13 +173,13 @@ function buildSchema() {
   };
 }
 
-const h2 = 'text-2xl sm:text-3xl font-bold text-white tracking-tight mb-6';
-const body = 'text-white/70 leading-relaxed';
-const gold = 'text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-4';
+const h2 = 'text-2xl sm:text-3xl font-bold text-fg tracking-tight mb-6';
+const body = 'text-fg/85 leading-relaxed';
+const gold = 'text-mark hover:text-fg underline underline-offset-4';
 
 export default function AcceleratorPage() {
   return (
-    <main id="main-content" dir="rtl" className="relative bg-[#070b1e]">
+    <main id="main-content" dir="rtl" className="relative bg-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSchema()) }}
@@ -188,15 +188,15 @@ export default function AcceleratorPage() {
       {/* Hero: the direct answer comes first */}
       <section className="pt-36 pb-14 sm:pt-44 sm:pb-20">
         <div className="container-corporate max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/40">
-            <Link href="/" className="hover:text-white">בית</Link>
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-fg/65">
+            <Link href="/" className="hover:text-fg">בית</Link>
             <span className="mx-2">›</span>
-            <span aria-current="page" className="text-white/70">{TITLE}</span>
+            <span aria-current="page" className="text-fg/85">{TITLE}</span>
           </nav>
-          <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight leading-[1.15] mb-8">
+          <h1 className="text-4xl sm:text-5xl font-bold text-fg tracking-tight leading-[1.15] mb-8">
             {TITLE}
           </h1>
-          <p data-speakable className="text-lg sm:text-xl text-white/80 leading-relaxed mb-5">
+          <p data-speakable className="text-lg sm:text-xl text-fg/85 leading-relaxed mb-5">
             אקסלרטור, או מאיץ, הוא תוכנית שמלווה סטארטאפ בשלב מוקדם לתקופה מוגדרת ועוזרת לו להתקדם
             מהר יותר: חידוד המודל העסקי, בניית מוצר ראשון, וחיבור למנטורים ולמשקיעים.
           </p>
@@ -206,7 +206,7 @@ export default function AcceleratorPage() {
           </p>
           <Link
             href="/contact?source=accelerator-page"
-            className="inline-flex items-center bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-8 py-4 text-lg font-bold rounded-sm transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+            className="inline-flex items-center bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 text-lg font-bold rounded-sm transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
           >
             לשיחת היכרות
           </Link>
@@ -214,16 +214,16 @@ export default function AcceleratorPage() {
       </section>
 
       {/* Comparison table */}
-      <section className="py-14 sm:py-20 border-t border-white/[0.06]">
+      <section className="py-14 sm:py-20 border-t border-fg/15">
         <div className="container-corporate max-w-5xl">
           <h2 className={h2}>מה ההבדל בין אקסלרטור, חממה ו-Venture Builder?</h2>
           <p className={`${body} max-w-3xl mb-8`}>
             שלושת המודלים מלווים מיזמים בתחילת הדרך, אבל הם נבדלים במשך הליווי, במה שהיזם מקבל ובשלב
             שבו הם מתאימים.
           </p>
-          <div className="overflow-x-auto rounded-lg border border-white/10">
+          <div className="overflow-x-auto rounded-sm border border-fg/15">
             <table className="w-full min-w-[640px] text-right text-sm sm:text-base">
-              <thead className="bg-white/[0.04] text-white">
+              <thead className="bg-fg/[0.03] text-fg">
                 <tr>
                   <th scope="col" className="p-4 font-semibold">מודל</th>
                   <th scope="col" className="p-4 font-semibold">מה זה</th>
@@ -231,13 +231,13 @@ export default function AcceleratorPage() {
                   <th scope="col" className="p-4 font-semibold">למי מתאים</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.08]">
+              <tbody className="divide-y divide-fg/15">
                 {MODELS.map((m) => (
                   <tr key={m.name} className="align-top">
-                    <th scope="row" className="p-4 font-semibold text-[#e8d48b] whitespace-nowrap">{m.name}</th>
-                    <td className="p-4 text-white/70">{m.what}</td>
-                    <td className="p-4 text-white/70">{m.gives}</td>
-                    <td className="p-4 text-white/70">{m.fits}</td>
+                    <th scope="row" className="p-4 font-semibold text-mark whitespace-nowrap">{m.name}</th>
+                    <td className="p-4 text-fg/85">{m.what}</td>
+                    <td className="p-4 text-fg/85">{m.gives}</td>
+                    <td className="p-4 text-fg/85">{m.fits}</td>
                   </tr>
                 ))}
               </tbody>
@@ -251,17 +251,17 @@ export default function AcceleratorPage() {
       </section>
 
       {/* How to choose */}
-      <section className="py-14 sm:py-20 border-t border-white/[0.06]">
+      <section className="py-14 sm:py-20 border-t border-fg/15">
         <div className="container-corporate max-w-3xl">
           <h2 className={h2}>איך בוחרים אקסלרטור?</h2>
           <ol className="space-y-6">
             {CRITERIA.map((c, i) => (
               <li key={c.title} className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#c8a951]/15 text-[#e8d48b] font-bold flex items-center justify-center tabular-nums">
+                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-accent/33 text-mark font-bold flex items-center justify-center tabular-nums">
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold text-white mb-1">{c.title}</h3>
+                  <h3 className="text-lg font-semibold text-fg mb-1">{c.title}</h3>
                   <p className={body}>{c.text}</p>
                 </div>
               </li>
@@ -271,7 +271,7 @@ export default function AcceleratorPage() {
       </section>
 
       {/* What WeCcelerate provides */}
-      <section className="py-14 sm:py-20 border-t border-white/[0.06]">
+      <section className="py-14 sm:py-20 border-t border-fg/15">
         <div className="container-corporate max-w-5xl">
           <h2 className={h2}>מה כולל הליווי של WeCcelerate?</h2>
           <p className={`${body} max-w-3xl mb-8`}>
@@ -282,10 +282,10 @@ export default function AcceleratorPage() {
               <li key={s.href}>
                 <Link
                   href={s.href}
-                  className="block h-full rounded-lg border border-white/10 bg-white/[0.02] p-5 transition-colors duration-200 hover:border-[#c8a951]/40 hover:bg-white/[0.04]"
+                  className="block h-full rounded-sm border border-fg/15 bg-fg/[0.03] p-5 transition-colors duration-200 hover:border-mark/40 hover:bg-fg/[0.03]"
                 >
-                  <h3 className="text-lg font-semibold text-white mb-1">{s.name}</h3>
-                  <p className="text-white/60 leading-relaxed">{s.text}</p>
+                  <h3 className="text-lg font-semibold text-fg mb-1">{s.name}</h3>
+                  <p className="text-fg/75 leading-relaxed">{s.text}</p>
                 </Link>
               </li>
             ))}
@@ -294,7 +294,7 @@ export default function AcceleratorPage() {
       </section>
 
       {/* MedTech + location */}
-      <section className="py-14 sm:py-20 border-t border-white/[0.06]">
+      <section className="py-14 sm:py-20 border-t border-fg/15">
         <div className="container-corporate max-w-3xl space-y-12">
           <div>
             <h2 className={h2}>מאיץ רפואי: מסלול MedTech עם לאומית</h2>

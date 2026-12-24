@@ -74,11 +74,11 @@ const categoryKeys: Record<string, string> = {
 
 // Category config
 const categoryConfig: Record<string, { icon: React.ReactNode; accentColor: string; layout: 'featured' | 'grid' | 'reels' }> = {
-  podcast: { icon: <Mic2 className="w-5 h-5" />, accentColor: '#c8a951', layout: 'featured' },
-  testimonial: { icon: <MessageCircle className="w-5 h-5" />, accentColor: '#6ee7b7', layout: 'grid' },
-  tv_interview: { icon: <Monitor className="w-5 h-5" />, accentColor: '#a78bfa', layout: 'grid' },
-  interview: { icon: <Tv className="w-5 h-5" />, accentColor: '#93c5fd', layout: 'grid' },
-  reels: { icon: <Film className="w-5 h-5" />, accentColor: '#f472b6', layout: 'reels' },
+  podcast: { icon: <Mic2 className="w-5 h-5" />, accentColor: '#2347e0', layout: 'featured' },
+  testimonial: { icon: <MessageCircle className="w-5 h-5" />, accentColor: '#2347e0', layout: 'grid' },
+  tv_interview: { icon: <Monitor className="w-5 h-5" />, accentColor: '#2347e0', layout: 'grid' },
+  interview: { icon: <Tv className="w-5 h-5" />, accentColor: '#2347e0', layout: 'grid' },
+  reels: { icon: <Film className="w-5 h-5" />, accentColor: '#2347e0', layout: 'reels' },
 };
 
 // =============================================================================
@@ -134,7 +134,7 @@ export function VideoSections({ videos }: { videos: VideoItem[] }) {
   return (
     <>
       {/* Quick Nav Pills */}
-      <div className="sticky top-16 z-30 bg-[#070b1e]/90 backdrop-blur-lg border-b border-white/[0.06]">
+      <div className="sticky top-16 z-30 bg-page/90 backdrop-blur-lg border-b border-fg/15">
         <div className="container-corporate py-3">
           <div className="flex gap-2 overflow-x-auto scrollbar-hide">
             {availableCategories.map(({ key, count }) => (
@@ -143,12 +143,12 @@ export function VideoSections({ videos }: { videos: VideoItem[] }) {
                 onClick={() => setActiveFilter(key)}
                 className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 flex items-center gap-2 ${
                   activeFilter === key
-                    ? 'bg-[#c8a951] text-[#070b1e]'
-                    : 'bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white border border-white/[0.06]'
+                    ? 'bg-accent text-ink'
+                    : 'bg-fg/[0.04] text-fg/75 hover:bg-fg/10 hover:text-fg border border-fg/15'
                 }`}
               >
                 {t(categoryKeys[key] ?? key)}
-                <span className={`text-xs ${activeFilter === key ? 'text-[#070b1e]/60' : 'text-white/30'}`}>
+                <span className={`text-xs ${activeFilter === key ? 'text-ink/75' : 'text-fg/65'}`}>
                   {count}
                 </span>
               </button>
@@ -179,7 +179,7 @@ export function VideoSections({ videos }: { videos: VideoItem[] }) {
                 subtitle={t(sec.tSubtitle)}
                 videos={sec.videos}
                 layout={categoryConfig[sec.key]?.layout ?? 'grid'}
-                accentColor={categoryConfig[sec.key]?.accentColor ?? '#93c5fd'}
+                accentColor={categoryConfig[sec.key]?.accentColor ?? '#2347e0'}
               />
             )
         )}
@@ -197,7 +197,7 @@ export function VideoSections({ videos }: { videos: VideoItem[] }) {
               : videos.filter((v) => v.category === activeFilter)
           }
           layout={categoryConfig[activeFilter]?.layout ?? 'grid'}
-          accentColor={categoryConfig[activeFilter]?.accentColor ?? '#93c5fd'}
+          accentColor={categoryConfig[activeFilter]?.accentColor ?? '#2347e0'}
           showAllByDefault
         />
       )}
@@ -206,15 +206,15 @@ export function VideoSections({ videos }: { videos: VideoItem[] }) {
       <section className="py-16 sm:py-24">
         <div className="container-corporate text-center">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-fg mb-4">
               {t('videos.cta.title')}
             </h2>
-            <p className="text-white/50 mb-8">
+            <p className="text-fg/75 mb-8">
               {t('videos.cta.text')}
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#c8a951] text-[#070b1e] font-bold px-8 py-4 rounded-xl hover:bg-[#d4b962] transition-colors"
+              className="inline-flex items-center gap-2 bg-accent text-ink font-bold px-8 py-4 rounded-sm hover:bg-accent transition-colors"
             >
               {t('videos.cta.button')}
             </a>
@@ -237,7 +237,7 @@ function FeaturedVideo({ video }: { video: VideoItem }) {
 
   return (
     <div
-      className="group relative block rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.02]"
+      className="group relative block rounded-sm overflow-hidden border border-fg/15 bg-fg/[0.03]"
     >
       <div className="grid md:grid-cols-[1.5fr_1fr] gap-0">
         {/* Video Thumbnail / Player */}
@@ -256,20 +256,19 @@ function FeaturedVideo({ video }: { video: VideoItem }) {
                 src={thumb}
                 alt={video.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-l from-[#070b1e] via-transparent to-transparent opacity-0 md:opacity-100" />
+              />
               <button
                 onClick={() => ytId ? setPlaying(true) : window.open(video.videoUrl, '_blank')}
                 className="absolute inset-0 bg-black/20 flex items-center justify-center cursor-pointer"
                 aria-label={`${t('videos.play')} ${video.title}`}
               >
-                <div className="w-20 h-20 rounded-full bg-[#c8a951] flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
-                  <Play className="w-8 h-8 text-[#070b1e] fill-[#070b1e] mr-[-3px]" />
+                <div className="w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                  <Play className="w-8 h-8 text-ink fill-ink mr-[-3px]" />
                 </div>
               </button>
               {/* Badge */}
-              <div className="absolute top-4 end-4 flex items-center gap-2 bg-[#c8a951]/20 backdrop-blur-sm text-[#c8a951] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#c8a951]/30 pointer-events-none">
-                <Star className="w-3.5 h-3.5 fill-[#c8a951]" />
+              <div className="absolute top-4 end-4 flex items-center gap-2 bg-accent text-ink text-xs font-bold px-3 py-1.5 rounded-full pointer-events-none">
+                <Star className="w-3.5 h-3.5 fill-mark" />
                 {t('videos.featured.badge')}
               </div>
             </>
@@ -278,19 +277,19 @@ function FeaturedVideo({ video }: { video: VideoItem }) {
 
         {/* Info Panel */}
         <div className="p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-          <span className="inline-flex items-center gap-1.5 text-[#c8a951] text-xs font-semibold uppercase tracking-wider mb-4">
+          <span className="inline-flex items-center gap-1.5 text-mark text-xs font-semibold mb-4">
             <Mic2 className="w-3.5 h-3.5" />
             {t(categoryKeys[video.category] ?? 'videos.category.podcast')}
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug">
+          <h2 className="text-xl sm:text-2xl font-bold text-fg mb-4 leading-snug">
             {video.title}
           </h2>
           {video.description && (
-            <p className="text-white/40 text-sm leading-relaxed line-clamp-4 mb-6">
+            <p className="text-fg/65 text-sm leading-relaxed line-clamp-4 mb-6">
               {video.description}
             </p>
           )}
-          <div className="flex items-center gap-4 text-white/30 text-xs">
+          <div className="flex items-center gap-4 text-fg/65 text-xs">
             {video.speaker && (
               <span className="flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5" />
@@ -348,7 +347,7 @@ function VideoSection({
         <div className="flex items-start sm:items-center justify-between mb-8 sm:mb-10">
           <div>
             <div
-              className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider mb-3 px-3 py-1.5 rounded-full"
+              className="inline-flex items-center gap-2 text-sm font-semibold mb-3 px-3 py-1.5 rounded-full"
               style={{
                 color: accentColor,
                 backgroundColor: `${accentColor}15`,
@@ -359,12 +358,12 @@ function VideoSection({
               {title}
             </div>
             {subtitle && (
-              <p className="text-white/40 text-sm sm:text-base max-w-xl">
+              <p className="text-fg/65 text-sm sm:text-base max-w-xl">
                 {subtitle}
               </p>
             )}
           </div>
-          <span className="text-white/20 text-sm shrink-0">
+          <span className="text-fg/65 text-sm shrink-0">
             {videos.length} {t('videos.videoCount')}
           </span>
         </div>
@@ -383,7 +382,7 @@ function VideoSection({
           <div className="text-center mt-8">
             <button
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white border border-white/[0.06] transition-all text-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-fg/[0.04] text-fg/75 hover:bg-fg/10 hover:text-fg border border-fg/15 transition-all text-sm"
             >
               {showAll ? (
                 <>
@@ -403,7 +402,7 @@ function VideoSection({
 
       {/* Section Divider */}
       <div className="container-corporate mt-12 sm:mt-16">
-        <div className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div className="h-px bg-gradient-to-r from-transparent via-fg/[0.05] to-transparent" />
       </div>
     </section>
   );
@@ -429,7 +428,7 @@ function PodcastLayout({
     <div className="grid lg:grid-cols-[1.5fr_1fr] gap-6">
       {/* Main Featured Podcast */}
       {mainVideo && (
-        <div className="group block bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300">
+        <div className="group block bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300">
           <div className="relative aspect-video overflow-hidden">
             {mainPlaying && mainYtId ? (
               <iframe
@@ -451,24 +450,24 @@ function PodcastLayout({
                   className="absolute inset-0 bg-black/20 hover:bg-black/40 flex items-center justify-center cursor-pointer transition-colors"
                   aria-label={`${t('videos.play')} ${mainVideo.title}`}
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#c8a951] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                    <Play className="w-7 h-7 text-[#070b1e] fill-[#070b1e] mr-[-2px]" />
+                  <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <Play className="w-7 h-7 text-ink fill-ink mr-[-2px]" />
                   </div>
                 </button>
               </>
             )}
           </div>
           <div className="p-6">
-            <h3 className="text-white font-bold text-lg mb-3 line-clamp-2">
+            <h3 className="text-fg font-bold text-lg mb-3 line-clamp-2">
               {mainVideo.title}
             </h3>
             {mainVideo.description && (
-              <p className="text-white/40 text-sm line-clamp-3 mb-4">
+              <p className="text-fg/65 text-sm line-clamp-3 mb-4">
                 {mainVideo.description}
               </p>
             )}
             {mainVideo.speaker && (
-              <span className="flex items-center gap-1.5 text-white/30 text-xs">
+              <span className="flex items-center gap-1.5 text-fg/65 text-xs">
                 <User className="w-3.5 h-3.5" />
                 {mainVideo.speaker}
               </span>
@@ -494,7 +493,7 @@ function PodcastSideItem({ video, index, total, accentColor }: { video: VideoIte
 
   if (playing && ytId) {
     return (
-      <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden">
+      <div className="bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden">
         <div className="relative aspect-video">
           <iframe
             src={`https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`}
@@ -511,33 +510,33 @@ function PodcastSideItem({ video, index, total, accentColor }: { video: VideoIte
   return (
     <div
       onClick={() => ytId ? setPlaying(true) : window.open(video.videoUrl, '_blank')}
-      className="group flex gap-4 bg-white/[0.03] border border-white/[0.06] rounded-xl p-3 hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300 cursor-pointer"
+      className="group flex gap-4 bg-fg/[0.03] border border-fg/15 rounded-sm p-3 hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300 cursor-pointer"
     >
-      <div className="relative w-32 sm:w-36 shrink-0 aspect-video rounded-lg overflow-hidden">
+      <div className="relative w-32 sm:w-36 shrink-0 aspect-video rounded-sm overflow-hidden">
         <img
           src={getThumbnail(video)}
           alt={video.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-          <Play className="w-6 h-6 text-white" />
+          <Play className="w-6 h-6 text-fg" />
         </div>
         <span
           className="absolute top-1.5 end-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full"
           style={{
-            color: accentColor,
-            backgroundColor: `${accentColor}20`,
+            color: '#ffffff',
+            backgroundColor: accentColor,
           }}
         >
           #{total - index}
         </span>
       </div>
       <div className="flex-1 min-w-0 flex flex-col justify-center">
-        <h4 className="text-white text-sm font-semibold line-clamp-2 group-hover:text-[#c8a951] transition-colors">
+        <h4 className="text-fg text-sm font-semibold line-clamp-2 group-hover:text-mark transition-colors">
           {video.title}
         </h4>
         {video.speaker && (
-          <span className="text-white/30 text-xs mt-2 flex items-center gap-1">
+          <span className="text-fg/65 text-xs mt-2 flex items-center gap-1">
             <User className="w-3 h-3" />
             {video.speaker}
           </span>
@@ -593,7 +592,7 @@ function ReelCard({ video, accentColor }: { video: VideoItem; accentColor: strin
   const ytId = extractYouTubeId(video.videoUrl);
 
   return (
-    <div className="group block bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300">
+    <div className="group block bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300">
       <div className="relative aspect-video overflow-hidden">
         {playing && ytId ? (
           <iframe
@@ -619,7 +618,7 @@ function ReelCard({ video, accentColor }: { video: VideoItem; accentColor: strin
                 className="w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all"
                 style={{ backgroundColor: accentColor }}
               >
-                <Play className="w-4 h-4 text-[#070b1e] fill-[#070b1e] mr-[-1px]" />
+                <Play className="w-4 h-4 text-ink fill-ink mr-[-1px]" />
               </div>
             </button>
             {video.duration && (
@@ -628,10 +627,10 @@ function ReelCard({ video, accentColor }: { video: VideoItem; accentColor: strin
               </span>
             )}
             <span
-              className="absolute top-2 end-2 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-sm pointer-events-none"
+              className="absolute top-2 end-2 text-[9px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm pointer-events-none"
               style={{
-                color: accentColor,
-                backgroundColor: `${accentColor}20`,
+                color: '#ffffff',
+                backgroundColor: accentColor,
                 border: `1px solid ${accentColor}30`,
               }}
             >
@@ -641,11 +640,11 @@ function ReelCard({ video, accentColor }: { video: VideoItem; accentColor: strin
         )}
       </div>
       <div className="p-3">
-        <h4 className="text-white text-xs sm:text-sm font-semibold line-clamp-2 group-hover:text-[#c8a951] transition-colors">
+        <h4 className="text-fg text-xs sm:text-sm font-semibold line-clamp-2 group-hover:text-mark transition-colors">
           {video.title}
         </h4>
         {video.speaker && (
-          <span className="text-white/30 text-[10px] mt-1.5 flex items-center gap-1">
+          <span className="text-fg/65 text-[10px] mt-1.5 flex items-center gap-1">
             <User className="w-3 h-3" />
             {video.speaker}
           </span>
@@ -672,7 +671,7 @@ function VideoCard({
   const ytId = extractYouTubeId(video.videoUrl);
 
   return (
-    <div className="group block bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300">
+    <div className="group block bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300">
       {/* Thumbnail / Player */}
       <div className="relative aspect-video overflow-hidden">
         {playing && ytId ? (
@@ -695,8 +694,8 @@ function VideoCard({
               className="absolute inset-0 bg-black/20 hover:bg-black/40 flex items-center justify-center cursor-pointer transition-colors"
               aria-label={`${t('videos.play')} ${video.title}`}
             >
-              <div className="w-14 h-14 rounded-full bg-[#c8a951] flex items-center justify-center shadow-lg opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all">
-                <Play className="w-6 h-6 text-[#070b1e] fill-[#070b1e] mr-[-2px]" />
+              <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center shadow-lg opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all">
+                <Play className="w-6 h-6 text-ink fill-ink mr-[-2px]" />
               </div>
             </button>
             {video.duration && (
@@ -705,10 +704,10 @@ function VideoCard({
               </span>
             )}
             <span
-              className="absolute top-3 end-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-sm pointer-events-none"
+              className="absolute top-3 end-3 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm pointer-events-none"
               style={{
-                color: accentColor,
-                backgroundColor: `${accentColor}20`,
+                color: '#ffffff',
+                backgroundColor: accentColor,
                 border: `1px solid ${accentColor}30`,
               }}
             >
@@ -720,15 +719,15 @@ function VideoCard({
 
       {/* Info */}
       <div className="p-5">
-        <h3 className="text-white font-semibold text-base mb-2 line-clamp-2 group-hover:text-[#c8a951] transition-colors">
+        <h3 className="text-fg font-semibold text-base mb-2 line-clamp-2 group-hover:text-mark transition-colors">
           {video.title}
         </h3>
         {video.description && (
-          <p className="text-white/40 text-sm line-clamp-2 mb-4">
+          <p className="text-fg/65 text-sm line-clamp-2 mb-4">
             {video.description}
           </p>
         )}
-        <div className="flex items-center gap-4 text-white/30 text-xs">
+        <div className="flex items-center gap-4 text-fg/65 text-xs">
           {video.speaker && (
             <span className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />

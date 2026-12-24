@@ -46,25 +46,25 @@ type ViewMode = 'grid' | 'list';
 const FILE_TYPE_CONFIG: Record<string, { icon: React.ReactNode; color: string; bgColor: string; label: string }> = {
   DOCUMENT: {
     icon: <FileText className="w-5 h-5" />,
-    color: 'text-blue-400',
+    color: 'text-mark',
     bgColor: 'bg-blue-500/10 group-hover:bg-blue-500/15',
     label: 'מסמך',
   },
   SPREADSHEET: {
     icon: <FileSpreadsheet className="w-5 h-5" />,
-    color: 'text-emerald-400',
+    color: 'text-good',
     bgColor: 'bg-emerald-500/10 group-hover:bg-emerald-500/15',
     label: 'גיליון',
   },
   PRESENTATION: {
     icon: <FileText className="w-5 h-5" />,
-    color: 'text-orange-400',
+    color: 'text-orange-700',
     bgColor: 'bg-orange-500/10 group-hover:bg-orange-500/15',
     label: 'מצגת',
   },
   IMAGE: {
     icon: <FileImage className="w-5 h-5" />,
-    color: 'text-violet-400',
+    color: 'text-violet-700',
     bgColor: 'bg-violet-500/10 group-hover:bg-violet-500/15',
     label: 'תמונה',
   },
@@ -79,8 +79,8 @@ const FILE_TYPE_CONFIG: Record<string, { icon: React.ReactNode; color: string; b
 function getTypeConfig(type: FileTypeEnum) {
   return FILE_TYPE_CONFIG[type] || {
     icon: <File className="w-5 h-5" />,
-    color: 'text-white/50',
-    bgColor: 'bg-white/[0.04]',
+    color: 'text-fg/75',
+    bgColor: 'bg-fg/[0.03]',
     label: 'קובץ',
   };
 }
@@ -150,11 +150,11 @@ export function FileVault({ files }: FileVaultProps) {
   if (files.length === 0) {
     return (
       <div className="text-center py-8 sm:py-10">
-        <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/[0.04] flex items-center justify-center">
-          <Folder className="w-7 h-7 text-white/20" />
+        <div className="w-14 h-14 mx-auto mb-4 rounded-sm bg-fg/[0.03] flex items-center justify-center">
+          <Folder className="w-7 h-7 text-fg/50" />
         </div>
-        <h3 className="text-sm font-semibold text-white/70 mb-1">אין מסמכים עדיין</h3>
-        <p className="text-xs text-white/40">המסמכים שלך יופיעו כאן כשהצוות יעלה אותם</p>
+        <h3 className="text-sm font-semibold text-fg/85 mb-1">אין מסמכים עדיין</h3>
+        <p className="text-xs text-fg/65">המסמכים שלך יופיעו כאן כשהצוות יעלה אותם</p>
       </div>
     );
   }
@@ -163,9 +163,9 @@ export function FileVault({ files }: FileVaultProps) {
     <div className="space-y-3 sm:space-y-4">
       {/* Download Error */}
       {downloadError && (
-        <div className="p-3 bg-red-500/10 text-red-400 rounded-xl text-sm flex items-center justify-between border border-red-500/20">
+        <div className="p-3 bg-red-500/10 text-bad rounded-sm text-sm flex items-center justify-between border border-red-500/20">
           <span>{downloadError}</span>
-          <button onClick={() => setDownloadError(null)} className="text-red-400 hover:text-red-300 text-xs underline mr-2">סגור</button>
+          <button onClick={() => setDownloadError(null)} className="text-bad hover:text-bad text-xs underline mr-2">סגור</button>
         </div>
       )}
       {/* Toolbar */}
@@ -173,13 +173,13 @@ export function FileVault({ files }: FileVaultProps) {
         {/* Search row */}
         <div className="flex gap-2 items-center">
           <div className="relative flex-1">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-fg/65" />
             <input
               type="text"
               placeholder="חיפוש מסמכים..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pr-9 pl-3 py-2 sm:py-2.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#c8a951]/20 focus:border-[#c8a951]/40 transition-all"
+              className="w-full pr-9 pl-3 py-2 sm:py-2.5 bg-fg/[0.03] border border-fg/15 rounded-sm text-sm text-fg placeholder:text-fg/65 focus:outline-none focus:ring-2 focus:ring-mark/30 focus:border-mark/40 transition-all"
             />
           </div>
 
@@ -187,20 +187,20 @@ export function FileVault({ files }: FileVaultProps) {
           <button
             onClick={() => setShowFilters(!showFilters)}
             className={cn(
-              'sm:hidden p-2.5 rounded-xl border transition-colors',
-              showFilters ? 'bg-[#c8a951]/10 border-[#c8a951]/20 text-[#c8a951]' : 'bg-white/[0.04] border-white/[0.08] text-white/50'
+              'sm:hidden p-2.5 rounded-sm border transition-colors',
+              showFilters ? 'bg-accent/22 border-mark/30 text-mark' : 'bg-fg/[0.03] border-fg/15 text-fg/75'
             )}
           >
             <ChevronDown className={cn('w-4 h-4 transition-transform', showFilters && 'rotate-180')} />
           </button>
 
           {/* View toggle */}
-          <div className="flex items-center bg-white/[0.04] rounded-xl p-1 border border-white/[0.08]">
+          <div className="flex items-center bg-fg/[0.03] rounded-sm p-1 border border-fg/15">
             <button
               onClick={() => setViewMode('grid')}
               className={cn(
-                'p-1.5 rounded-lg transition-all',
-                viewMode === 'grid' ? 'bg-white/[0.08] shadow-sm text-white' : 'text-white/40 hover:text-white/60'
+                'p-1.5 rounded-sm transition-all',
+                viewMode === 'grid' ? 'bg-fg/[0.06] shadow-sm text-fg' : 'text-fg/65 hover:text-fg/75'
               )}
             >
               <Grid className="w-3.5 h-3.5" />
@@ -208,8 +208,8 @@ export function FileVault({ files }: FileVaultProps) {
             <button
               onClick={() => setViewMode('list')}
               className={cn(
-                'p-1.5 rounded-lg transition-all',
-                viewMode === 'list' ? 'bg-white/[0.08] shadow-sm text-white' : 'text-white/40 hover:text-white/60'
+                'p-1.5 rounded-sm transition-all',
+                viewMode === 'list' ? 'bg-fg/[0.06] shadow-sm text-fg' : 'text-fg/65 hover:text-fg/75'
               )}
             >
               <List className="w-3.5 h-3.5" />
@@ -219,7 +219,7 @@ export function FileVault({ files }: FileVaultProps) {
 
         {/* Type filter pills */}
         <div className={cn(
-          'sm:flex items-center gap-1 bg-white/[0.03] rounded-xl p-1 border border-white/[0.06]',
+          'sm:flex items-center gap-1 bg-fg/[0.03] rounded-sm p-1 border border-fg/15',
           showFilters ? 'flex flex-wrap' : 'hidden'
         )}>
           {['ALL', 'DOCUMENT', 'SPREADSHEET', 'PRESENTATION', 'IMAGE', 'VIDEO'].map((type) => {
@@ -232,10 +232,10 @@ export function FileVault({ files }: FileVaultProps) {
                 key={type}
                 onClick={() => setSelectedType(type as FileTypeEnum | 'ALL')}
                 className={cn(
-                  'px-3 py-1.5 text-xs font-medium rounded-lg transition-all',
+                  'px-3 py-1.5 text-xs font-medium rounded-sm transition-all',
                   selectedType === type
-                    ? 'bg-white/[0.08] text-white shadow-sm'
-                    : 'text-white/40 hover:text-white/60 active:bg-white/[0.04]'
+                    ? 'bg-fg/[0.06] text-fg shadow-sm'
+                    : 'text-fg/65 hover:text-fg/75 active:bg-fg/[0.03]'
                 )}
               >
                 {labels[type]}
@@ -248,8 +248,8 @@ export function FileVault({ files }: FileVaultProps) {
       {/* No results */}
       {filteredFiles.length === 0 && (
         <div className="text-center py-8">
-          <Search className="w-6 h-6 mx-auto text-white/20 mb-2" />
-          <p className="text-sm text-white/40">לא נמצאו מסמכים מתאימים</p>
+          <Search className="w-6 h-6 mx-auto text-fg/50 mb-2" />
+          <p className="text-sm text-fg/65">לא נמצאו מסמכים מתאימים</p>
         </div>
       )}
 
@@ -268,11 +268,11 @@ export function FileVault({ files }: FileVaultProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ delay: index * 0.03 }}
-                  className="group relative bg-white/[0.03] rounded-xl p-3 sm:p-4 hover:bg-white/[0.06] hover:border-[#c8a951]/20 border border-white/[0.06] transition-all duration-200 cursor-pointer"
+                  className="group relative bg-fg/[0.03] rounded-sm p-3 sm:p-4 hover:bg-fg/[0.05] hover:border-mark/30 border border-fg/15 transition-all duration-200 cursor-pointer"
                 >
                   {/* File icon */}
                   <div className={cn(
-                    'w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center mb-2 sm:mb-3 transition-colors',
+                    'w-10 h-10 sm:w-11 sm:h-11 rounded-sm flex items-center justify-center mb-2 sm:mb-3 transition-colors',
                     config.bgColor,
                     config.color
                   )}>
@@ -280,12 +280,12 @@ export function FileVault({ files }: FileVaultProps) {
                   </div>
 
                   {/* File info */}
-                  <h4 className="font-medium text-xs sm:text-sm text-white/90 truncate mb-0.5">
+                  <h4 className="font-medium text-xs sm:text-sm text-fg truncate mb-0.5">
                     {file.displayName || file.name}
                   </h4>
-                  <p className="text-[10px] sm:text-[11px] text-white/40 flex items-center gap-1">
+                  <p className="text-[10px] sm:text-[11px] text-fg/65 flex items-center gap-1">
                     <span>{formatFileSize(file.size)}</span>
-                    <span className="text-white/20 hidden sm:inline">·</span>
+                    <span className="text-fg/50 hidden sm:inline">·</span>
                     <span className="hidden sm:inline">{formatDate(file.uploadedAt)}</span>
                   </p>
 
@@ -294,18 +294,18 @@ export function FileVault({ files }: FileVaultProps) {
                     onClick={(e) => { e.stopPropagation(); handleDownload(file); }}
                     disabled={isDownloading}
                     className={cn(
-                      'absolute top-2 left-2 sm:top-3 sm:left-3 p-1.5 sm:p-2 rounded-lg transition-all border',
+                      'absolute top-2 left-2 sm:top-3 sm:left-3 p-1.5 sm:p-2 rounded-sm transition-all border',
                       'sm:opacity-0 sm:group-hover:opacity-100',
                       isDownloading
                         ? 'bg-emerald-500/10 border-emerald-500/20'
-                        : 'bg-white/[0.06] border-white/[0.08] hover:bg-white/[0.1] active:bg-white/[0.04]'
+                        : 'bg-fg/[0.05] border-fg/15 hover:bg-fg/10 active:bg-fg/[0.03]'
                     )}
                     title="הורדה"
                   >
                     {isDownloading ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-good" />
                     ) : (
-                      <Download className="w-3.5 h-3.5 text-white/60" />
+                      <Download className="w-3.5 h-3.5 text-fg/75" />
                     )}
                   </button>
                 </motion.div>
@@ -330,11 +330,11 @@ export function FileVault({ files }: FileVaultProps) {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 8 }}
                   transition={{ delay: index * 0.02 }}
-                  className="flex items-center gap-3 py-2.5 px-2 sm:px-3 rounded-xl hover:bg-white/[0.03] active:bg-white/[0.05] transition-colors group cursor-pointer"
+                  className="flex items-center gap-3 py-2.5 px-2 sm:px-3 rounded-sm hover:bg-fg/[0.03] active:bg-fg/[0.04] transition-colors group cursor-pointer"
                 >
                   {/* Icon */}
                   <div className={cn(
-                    'w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors',
+                    'w-9 h-9 rounded-sm flex items-center justify-center flex-shrink-0 transition-colors',
                     config.bgColor,
                     config.color
                   )}>
@@ -343,12 +343,12 @@ export function FileVault({ files }: FileVaultProps) {
 
                   {/* Info */}
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-sm text-white/90 truncate">
+                    <h4 className="font-medium text-sm text-fg truncate">
                       {file.displayName || file.name}
                     </h4>
-                    <p className="text-[11px] text-white/40 flex items-center gap-1.5">
+                    <p className="text-[11px] text-fg/65 flex items-center gap-1.5">
                       <span>{formatFileSize(file.size)}</span>
-                      <span className="text-white/20">·</span>
+                      <span className="text-fg/50">·</span>
                       <span>{formatDate(file.uploadedAt)}</span>
                     </p>
                   </div>
@@ -358,20 +358,20 @@ export function FileVault({ files }: FileVaultProps) {
                     <button
                       onClick={() => handleDownload(file)}
                       disabled={isDownloading}
-                      className="p-2 hover:bg-white/[0.06] active:bg-white/[0.08] rounded-lg transition-colors"
+                      className="p-2 hover:bg-fg/[0.05] active:bg-fg/[0.06] rounded-sm transition-colors"
                       title="הורדה"
                     >
                       {isDownloading ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                        <CheckCircle2 className="w-4 h-4 text-good" />
                       ) : (
-                        <Download className="w-4 h-4 text-white/50" />
+                        <Download className="w-4 h-4 text-fg/75" />
                       )}
                     </button>
                     <button
-                      className="p-2 hover:bg-white/[0.06] active:bg-white/[0.08] rounded-lg transition-colors hidden sm:block"
+                      className="p-2 hover:bg-fg/[0.05] active:bg-fg/[0.06] rounded-sm transition-colors hidden sm:block"
                       title="תצוגה מקדימה"
                     >
-                      <Eye className="w-4 h-4 text-white/50" />
+                      <Eye className="w-4 h-4 text-fg/75" />
                     </button>
                   </div>
                 </motion.div>
@@ -382,7 +382,7 @@ export function FileVault({ files }: FileVaultProps) {
       )}
 
       {/* Count */}
-      <p className="text-[11px] text-white/30 text-center pt-1">
+      <p className="text-[11px] text-fg/65 text-center pt-1">
         {filteredFiles.length} מתוך {files.length} מסמכים
       </p>
     </div>

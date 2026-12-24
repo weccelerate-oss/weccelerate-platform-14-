@@ -22,9 +22,9 @@ interface TrackerFieldProps {
 }
 
 const inputBase =
-  'w-full rounded-xl border bg-white/[0.03] px-3.5 py-2.5 text-[14px] text-white/90 ' +
-  'placeholder:text-white/25 outline-none transition-colors ' +
-  'focus:border-[#c8a951]/50 focus:bg-white/[0.05]';
+  'w-full rounded-sm border bg-fg/[0.03] px-3.5 py-2.5 text-[14px] text-fg ' +
+  'placeholder:text-fg/65 outline-none transition-colors ' +
+  'focus:border-mark/50 focus:bg-fg/[0.04]';
 
 export default function TrackerField({
   column,
@@ -35,20 +35,20 @@ export default function TrackerField({
   onChange,
 }: TrackerFieldProps) {
   const text = value ?? '';
-  const border = warning ? 'border-amber-400/40' : 'border-white/10';
+  const border = warning ? 'border-amber-400/40' : 'border-fg/15';
 
   const isLtr = column.kind === 'url' || column.key === 'email' || column.key === 'phone';
 
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <label className="text-[12.5px] font-semibold text-[#c8a951]">{column.label}</label>
+        <label className="text-[12.5px] font-semibold text-mark">{column.label}</label>
         {column.kind === 'url' && /^https?:\/\//i.test(text) && (
           <a
             href={text}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11.5px] text-[#e8d48b] hover:underline"
+            className="inline-flex items-center gap-1 text-[11.5px] text-mark hover:underline"
           >
             <ExternalLink className="w-3 h-3" />
             פתח
@@ -59,8 +59,8 @@ export default function TrackerField({
       {readOnly ? (
         <div
           className={cn(
-            'rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 text-[14px]',
-            text ? 'text-white/80' : 'text-white/25',
+            'rounded-sm border border-fg/15 bg-fg/[0.03] px-3.5 py-2.5 text-[14px]',
+            text ? 'text-fg/85' : 'text-fg/65',
             column.kind === 'longtext' && 'whitespace-pre-wrap',
             isLtr && 'text-left',
           )}
@@ -99,8 +99,8 @@ export default function TrackerField({
                   className={cn(
                     'rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors',
                     active
-                      ? 'bg-gradient-to-l from-[#c8a951] to-[#e8d48b] text-[#1d1704]'
-                      : 'border border-white/[0.12] text-white/55 hover:border-[#c8a951]/40 hover:text-white/80',
+                      ? 'bg-gradient-to-l from-accent to-accent text-ink'
+                      : 'border border-fg/15 text-fg/75 hover:border-mark/40 hover:text-fg/85',
                   )}
                 >
                   {s}
@@ -130,7 +130,7 @@ export default function TrackerField({
         />
       )}
 
-      {warning && <p className="mt-1.5 text-[11.5px] text-amber-300/75">{warning}</p>}
+      {warning && <p className="mt-1.5 text-[11.5px] text-amber-700">{warning}</p>}
     </div>
   );
 }

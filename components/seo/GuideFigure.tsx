@@ -13,10 +13,10 @@ export function GuideFigure({ figure }: { figure: GuideFigureData }) {
           width={figure.width}
           height={figure.height}
           sizes="(max-width: 768px) 100vw, 768px"
-          className="w-full h-auto rounded-xl border border-white/10 bg-white"
+          className="w-full h-auto rounded-sm border border-fg/15 bg-white"
         />
       </a>
-      <figcaption className="mt-2 text-sm text-white/55">
+      <figcaption className="mt-2 text-sm text-fg/75">
         {figure.caption}
         {figure.credit && (
           <>
@@ -26,7 +26,7 @@ export function GuideFigure({ figure }: { figure: GuideFigureData }) {
                 href={figure.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-[#e8d48b]"
+                className="underline hover:text-fg"
               >
                 {figure.credit}
               </a>

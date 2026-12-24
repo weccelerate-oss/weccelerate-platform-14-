@@ -9,12 +9,12 @@ import TrackerTabs from '@/components/trackers/tracker-tabs';
  */
 export default function TrackersLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen text-white print:text-black print:bg-white" dir="rtl">
+    <div className="min-h-screen text-fg print:text-black print:bg-white" dir="rtl">
       <div
         className="fixed inset-0 pointer-events-none print:hidden"
         style={{
           background:
-            'radial-gradient(900px 480px at 85% -5%, rgba(200,169,81,0.10), transparent 60%), radial-gradient(700px 500px at -5% 30%, rgba(63,86,201,0.12), transparent 60%)',
+            'none',
         }}
         aria-hidden="true"
       />
@@ -23,7 +23,7 @@ export default function TrackersLayout({ children }: { children: React.ReactNode
         <div className="pt-6 pb-3 print:hidden">
           <Link
             href="/portal/journey"
-            className="inline-flex items-center gap-1.5 text-sm text-white/50 hover:text-[#e8d48b] transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm text-fg/75 hover:text-fg transition-colors"
           >
             <ArrowRight className="w-4 h-4" />
             חזרה למסע

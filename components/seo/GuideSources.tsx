@@ -12,19 +12,19 @@ export function GuideSources({ sources, locale }: { sources?: readonly GuideSour
   return (
     <section id="sources" className="mt-14 scroll-mt-24">
       <h2 className="mb-2 text-2xl md:text-3xl font-bold tracking-tight">{t.heading}</h2>
-      <p className="mb-4 text-sm text-white/50">{t.note}</p>
-      <ol className={`list-decimal space-y-2 text-white/70 ${locale === 'he' ? 'pr-6' : 'pl-6'}`}>
+      <p className="mb-4 text-sm text-fg/75">{t.note}</p>
+      <ol className={`list-decimal space-y-2 text-fg/85 ${locale === 'he' ? 'pr-6' : 'pl-6'}`}>
         {sources.map((s) => (
           <li key={s.url}>
             <a
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-white/30 hover:text-[#e8d48b]"
+              className="underline decoration-fg/65 hover:text-fg"
             >
               {s.title}
             </a>
-            <span className="text-white/45"> · {s.publisher}</span>
+            <span className="text-fg/65"> · {s.publisher}</span>
           </li>
         ))}
       </ol>

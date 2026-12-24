@@ -60,24 +60,24 @@ export function SlideInOffer() {
       aria-hidden={!show}
       className={`hidden md:block fixed bottom-6 end-6 z-[9996] w-[320px] transition-all duration-300 ${show ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 pointer-events-none'}`}
     >
-      <div className="relative rounded-2xl border border-[#c8a951]/30 bg-[#0d1321] p-5 shadow-2xl shadow-black/40">
+      <div className="relative rounded-sm border border-mark/30 bg-panel p-5 shadow-2xl shadow-ink/10">
         <button
           type="button"
           onClick={dismiss}
           aria-label={t('wa.gate.close')}
           tabIndex={show ? 0 : -1}
-          className="absolute top-2 end-2 w-8 h-8 flex items-center justify-center text-white/50 hover:text-white rounded-full hover:bg-white/5"
+          className="absolute top-2 end-2 w-8 h-8 flex items-center justify-center text-fg/75 hover:text-fg rounded-full hover:bg-fg/[0.04]"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
-        <p className="text-[#c8a951] text-xs font-semibold tracking-[0.12em] mb-1">{t('lead.section.tag')}</p>
-        <p className="text-white font-bold text-lg leading-snug pe-6">{t('lead.slidein.title')}</p>
-        <p className="text-white/55 text-sm mt-1.5 leading-relaxed">{t('lead.slidein.text')}</p>
+        <p className="text-mark text-xs font-semibold mb-1">{t('lead.section.tag')}</p>
+        <p className="text-fg font-bold text-lg leading-snug pe-6">{t('lead.slidein.title')}</p>
+        <p className="text-fg/75 text-sm mt-1.5 leading-relaxed">{t('lead.slidein.text')}</p>
         <button
           type="button"
           onClick={go}
           tabIndex={show ? 0 : -1}
-          className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] font-bold py-2.5 rounded-xl hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8a951]/60"
+          className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent to-accent text-ink font-bold py-2.5 rounded-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-mark/60"
         >
           {t('lead.sticky.cta')}
           <ArrowLeft className={`w-4 h-4 ${dir === 'rtl' ? '' : 'rotate-180'}`} aria-hidden="true" />

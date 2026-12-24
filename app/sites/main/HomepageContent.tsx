@@ -220,7 +220,7 @@ export function HomepageContent({ news, events, videos, stories }: HomepageConte
   }
 
   return (
-    <div className="bg-[#070b1e] min-h-screen">
+    <div className="bg-page min-h-screen">
       <LiveTicker updates={news.map((n) => ({ ...n, urgencyLevel: (n.urgencyLevel?.toLowerCase?.() ?? 'normal') as 'normal' | 'important' | 'urgent' | 'breaking' }))} speed={4} pauseOnHover={true} />
 
       <main id="main-content">
@@ -249,16 +249,16 @@ function HeroSection() {
   const DirArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="relative min-h-screen flex flex-col overflow-hidden">
+    <section className="on-dark relative min-h-screen flex flex-col overflow-hidden">
       <HeroBackground />
 
       {/* Light overlay only at top for navbar readability */}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0a0e27]/80 to-transparent pointer-events-none z-[2]" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-page/80 to-transparent pointer-events-none z-[2]" aria-hidden="true" />
       {/* Bottom gradient where text sits */}
-      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[#050810] via-[#050810]/90 to-transparent pointer-events-none z-[2]" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-page via-page/90 to-transparent pointer-events-none z-[2]" aria-hidden="true" />
       {/* Extra mobile overlay behind text area for readability */}
-      <div className="absolute inset-0 bg-[#050810]/40 md:bg-transparent pointer-events-none z-[2]" aria-hidden="true" />
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#c8a951]/30 to-transparent z-[3]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-page/40 md:bg-transparent pointer-events-none z-[2]" aria-hidden="true" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent z-[3]" aria-hidden="true" />
 
       {/* Spacer — none on mobile (text starts near top), flex on desktop for video */}
       <div className="hidden md:block md:flex-1" />
@@ -267,12 +267,12 @@ function HeroSection() {
       <div className="relative z-10 container-corporate w-full pt-16 pb-8 md:pt-8 md:pb-24">
         {/* Mobile: centered. Desktop: right in RTL, left in LTR — away from video center */}
         <div className="max-w-3xl mx-auto text-center md:mx-0 md:me-auto md:text-start md:max-w-lg lg:max-w-xl">
-          <div className="hero-fade-in inline-flex items-center gap-3 bg-white/[0.06] backdrop-blur-md border border-white/[0.10] rounded-full px-5 py-2.5 mb-6">
+          <div className="hero-fade-in inline-flex items-center gap-3 bg-fg/[0.05] backdrop-blur-md border border-fg/15 rounded-full px-5 py-2.5 mb-6">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c8a951] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#c8a951]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
             </span>
-            <span className="text-white/70 text-sm font-medium tracking-wide">
+            <span className="text-fg/85 text-sm font-medium tracking-wide">
               {t('hero.badge')}
             </span>
           </div>
@@ -282,31 +282,31 @@ function HeroSection() {
             className="hero-fade-in-delay-1 text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl font-bold tracking-tight mb-4 leading-[1.15]"
             style={{ textShadow: '0 2px 24px rgba(0,0,0,0.7)' }}
           >
-            <span className="bg-gradient-to-r from-[#e8d48b] to-[#c8a951] bg-clip-text text-transparent" dir="ltr">{t('hero.title1')}</span>
+            <span className="text-mark" dir="ltr">{t('hero.title1')}</span>
             <br />
-            <span className="text-white">{t('hero.title2')}</span>
+            <span className="text-fg">{t('hero.title2')}</span>
             <br />
-            <span className="text-white/95">{t('hero.title3')}</span>
+            <span className="text-fg">{t('hero.title3')}</span>
             <br />
-            <span className="text-white/95">{t('hero.title4')}</span>
+            <span className="text-fg">{t('hero.title4')}</span>
           </h1>
 
           <p
             data-speakable
-            className="hero-fade-in-delay-2 text-base sm:text-lg md:text-base lg:text-lg text-white/70 mb-8 max-w-xl leading-relaxed"
+            className="hero-fade-in-delay-2 text-base sm:text-lg md:text-base lg:text-lg text-fg/85 mb-8 max-w-xl leading-relaxed"
             style={{ textShadow: '0 1px 12px rgba(0,0,0,0.5)' }}
           >
             {t('hero.subtitle.prefix')}{' '}
-            <span className="text-white/85">{t('hero.subtitle.tech')}</span>,{' '}
-            <span className="text-white/85">{t('hero.subtitle.capital')}</span>{' '}
+            <span className="text-fg/85">{t('hero.subtitle.tech')}</span>,{' '}
+            <span className="text-fg/85">{t('hero.subtitle.capital')}</span>{' '}
             {dir === 'rtl' ? 'ו' : '& '}
-            <span className="text-white/85">{t('hero.subtitle.partnerships')}</span>.
+            <span className="text-fg/85">{t('hero.subtitle.partnerships')}</span>.
           </p>
 
           <div className="hero-fade-in-delay-3 flex flex-col sm:flex-row gap-4 items-center md:items-start justify-center md:justify-start">
             <Link
               href="/services"
-              className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-8 py-4 md:px-9 md:py-4 text-base font-bold gold-glow hover:scale-[1.03] transition-all duration-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#c8a951] focus:ring-offset-2 focus:ring-offset-[#050810]"
+              className="group inline-flex items-center gap-3 bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 md:px-9 md:py-4 text-base font-bold gold-glow hover:scale-[1.03] transition-all duration-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-mark focus:ring-offset-2 focus:ring-offset-page"
             >
               {t('hero.cta1')}
               <DirArrow className={`w-5 h-5 transition-transform ${dir === 'rtl' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} aria-hidden="true" />
@@ -316,9 +316,9 @@ function HeroSection() {
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 hero-fade-in-delay-4 z-10" aria-hidden="true">
-        <span className="text-white/25 text-[11px] tracking-[0.25em] uppercase">{t('hero.scroll')}</span>
-        <div className="w-px h-8 bg-white/[0.08] relative overflow-hidden rounded-full">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#c8a951] to-transparent animate-scroll-line" />
+        <span className="text-fg/65 text-[11px]">{t('hero.scroll')}</span>
+        <div className="w-px h-8 bg-fg/[0.06] relative overflow-hidden rounded-full">
+          <div className="absolute inset-0 bg-gradient-to-b from-accent to-transparent animate-scroll-line" />
         </div>
       </div>
     </section>
@@ -335,19 +335,19 @@ function PartnersSection() {
   return (
     <section className="relative py-20 sm:py-28 overflow-hidden">
       {/* Dark background matching the logo images */}
-      <div className="absolute inset-0 bg-[#0a0a0a]" />
+      <div className="absolute inset-0 bg-page" />
 
       {/* Subtle top/bottom gold accent lines */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c8a951]/20 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c8a951]/20 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
 
       {/* Ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#c8a951]/[0.03] rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-accent/12 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="container-corporate relative z-10">
         <ScrollReveal variant="blur">
           {/* Section heading */}
-          <p className="text-center text-[#c8a951]/70 text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-14">
+          <p className="text-center text-mark text-xs sm:text-sm font-semibold mb-14">
             {t('sections.partners')}
           </p>
 
@@ -356,14 +356,14 @@ function PartnersSection() {
             {partnersLogos.map((partner, i) => (
               <div
                 key={partner.name}
-                className="group relative flex items-center justify-center rounded-xl overflow-hidden cursor-default transition-all duration-300 ease-in-out hover:scale-[1.05]"
+                className="group relative flex items-center justify-center rounded-sm overflow-hidden cursor-default transition-all duration-300 ease-in-out hover:scale-[1.05]"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
                 {/* Hover glow effect */}
                 <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-xl"
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-sm"
                   style={{
-                    boxShadow: 'inset 0 0 30px rgba(200,169,81,0.08), 0 0 40px rgba(200,169,81,0.06)',
+                    boxShadow: 'inset 0 0 30px rgba(255,196,46,0.08), 0 0 40px rgba(255,196,46,0.06)',
                   }}
                 />
 
@@ -373,7 +373,7 @@ function PartnersSection() {
                   alt={partner.name}
                   width={280}
                   height={160}
-                  className="relative w-full h-auto object-contain rounded-xl brightness-90 group-hover:brightness-110 transition-all duration-300 ease-in-out"
+                  className="relative w-full h-auto object-contain rounded-sm brightness-90 group-hover:brightness-110 transition-all duration-300 ease-in-out"
                 />
               </div>
             ))}
@@ -393,17 +393,17 @@ function VideosSection({ videos }: { videos: VideoItem[] }) {
 
   return (
     <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#070b1e] via-[#0d1321] to-[#070b1e]" />
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#c8a951]/[0.03] rounded-full blur-[150px] pointer-events-none" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-b from-page via-panel to-page" />
+      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-accent/12 rounded-full blur-[150px] pointer-events-none" aria-hidden="true" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-600/[0.04] rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
 
       <div className="container-corporate relative z-10">
         <ScrollReveal variant="right">
           <div className="mb-14 sm:mb-16">
-            <p className="text-gold-500 text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+            <p className="text-mark text-sm font-semibold mb-4">
               {t('sections.videos.tag')}
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight">
               {t('sections.videos.title')}
             </h2>
           </div>
@@ -427,14 +427,14 @@ function TestimonialsSection({ stories }: { stories: StoryItem[] }) {
 
   return (
     <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#070b1e] via-[#0a1025] to-[#070b1e]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-page via-page to-page" />
       <div className="container-corporate relative z-10">
         <ScrollReveal variant="left">
           <div className="text-center mb-16">
-            <p className="text-gold-500 text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+            <p className="text-mark text-sm font-semibold mb-4">
               {t('sections.testimonials.tag')}
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight">
               {t('sections.testimonials.title')}
             </h2>
           </div>
@@ -452,36 +452,36 @@ function TestimonialsSection({ stories }: { stories: StoryItem[] }) {
             const displayIndustry = pick(story.industry, story.industryEn);
             return (
               <div key={story.id} className="glass-card p-8 w-[300px] sm:w-[400px] flex-shrink-0 snap-center">
-                <Quote className="w-8 h-8 text-gold-500/30 mb-4" />
-                <p className="text-white/70 text-sm leading-relaxed mb-6 line-clamp-4">
+                <Quote className="w-8 h-8 text-mark mb-4" />
+                <p className="text-fg/85 text-sm leading-relaxed mb-6 line-clamp-4">
                   &ldquo;{pick(story.quote, story.quoteEn)}&rdquo;
                 </p>
                 {metrics.length > 0 && (
-                  <div className="flex gap-4 mb-6 pb-6 border-b border-white/5">
+                  <div className="flex gap-4 mb-6 pb-6 border-b border-fg/15">
                     {metrics.slice(0, 3).map((m) => (
                       <div key={m.label}>
-                        <p className="text-lg font-bold text-gold-400" dir="ltr">{pick(m.value, m.valueEn)}</p>
-                        <p className="text-xs text-white/60">{pick(m.label, m.labelEn)}</p>
+                        <p className="text-lg font-bold text-mark" dir="ltr">{pick(m.value, m.valueEn)}</p>
+                        <p className="text-xs text-fg/75">{pick(m.label, m.labelEn)}</p>
                       </div>
                     ))}
                   </div>
                 )}
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#c8a951]/25 to-[#e8d48b]/10 border border-[#c8a951]/30 flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#c8a951] font-bold text-xs">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent/55 to-accent/22 border border-mark/30 flex items-center justify-center flex-shrink-0">
+                    <span className="text-mark font-bold text-xs">
                       {displayName.split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
                     </span>
                   </div>
                   <div>
-                    <p className="text-white font-semibold text-sm">{displayName}</p>
-                    <p className="text-white/60 text-xs">
+                    <p className="text-fg font-semibold text-sm">{displayName}</p>
+                    <p className="text-fg/75 text-xs">
                       {displayRole} · {story.companyName}
                     </p>
                   </div>
                 </div>
                 {displayIndustry && (
                   <div className="mt-4">
-                    <span className="inline-block bg-white/5 text-white/60 text-xs px-3 py-1 rounded-full">
+                    <span className="inline-block bg-fg/[0.04] text-fg/75 text-xs px-3 py-1 rounded-full">
                       {displayIndustry}
                     </span>
                   </div>
@@ -505,21 +505,21 @@ function AlumniSection() {
   return (
     <section className="relative py-20 sm:py-32 overflow-hidden">
       {/* Background — same deep navy family as neighbouring sections */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#070b1e] via-[#0d1321] to-[#070b1e]" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-page via-panel to-page" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
       {/* Ambient gold glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#c8a951]/[0.04] rounded-full blur-[160px] pointer-events-none" aria-hidden="true" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-accent/12 rounded-full blur-[160px] pointer-events-none" aria-hidden="true" />
 
       <div className="container-corporate relative z-10">
         <ScrollReveal variant="blur">
           <div className="text-center mb-12 sm:mb-16">
-            <p className="text-gold-500 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-3 sm:mb-4">
+            <p className="text-mark text-xs sm:text-sm font-semibold mb-3 sm:mb-4">
               {t('sections.portfolio.tag')}
             </p>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-4 sm:mb-5 px-2">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight mb-4 sm:mb-5 px-2">
               {t('sections.portfolio.title')}
             </h2>
-            <p className="text-sm sm:text-lg text-white/60 max-w-2xl mx-auto leading-relaxed px-2">
+            <p className="text-sm sm:text-lg text-fg/75 max-w-2xl mx-auto leading-relaxed px-2">
               {t('sections.portfolio.subtitle')}
             </p>
           </div>
@@ -536,16 +536,16 @@ function AlumniSection() {
                   rel="noopener noreferrer"
                   aria-label={`${company.name} — ${t('sections.portfolio.visit')}`}
                   style={{ ['--sheen-delay' as string]: `${i * 0.45}s` } as React.CSSProperties}
-                  className="alumni-card group relative flex h-full flex-col gap-3 sm:gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-5 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#c8a951]/50 hover:bg-white/[0.05] hover:shadow-[0_24px_60px_-20px_rgba(200,169,81,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8a951]/60"
+                  className="alumni-card group relative flex h-full flex-col gap-3 sm:gap-4 rounded-sm border border-fg/15 bg-fg/[0.03] p-3 sm:p-5 transition-all duration-500 hover:-translate-y-1.5 hover:border-mark/50 hover:bg-fg/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-mark/60"
                 >
                   {/* Logo plate — uniform white chip; soft gold glow blooms on hover */}
                   <div className="relative">
                     <div
-                      className="absolute -inset-2 rounded-2xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 pointer-events-none"
-                      style={{ background: 'radial-gradient(circle, rgba(200,169,81,0.18), transparent 70%)' }}
+                      className="absolute -inset-2 rounded-sm opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 pointer-events-none"
+                      style={{ background: 'none' }}
                       aria-hidden="true"
                     />
-                    <div className="alumni-plate relative flex h-[4.5rem] sm:h-24 w-full items-center justify-center rounded-xl bg-white px-3 sm:px-4 ring-1 ring-black/[0.04] shadow-sm overflow-hidden">
+                    <div className="alumni-plate relative flex h-[4.5rem] sm:h-24 w-full items-center justify-center rounded-sm bg-white px-3 sm:px-4 ring-1 ring-black/[0.04] shadow-sm overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={company.logo}
@@ -559,16 +559,16 @@ function AlumniSection() {
                   {/* Company name + category + hover arrow */}
                   <div className="flex items-center justify-between gap-2 px-0.5">
                     <div className="min-w-0">
-                      <p className="truncate text-white font-bold text-sm sm:text-base leading-tight group-hover:text-gold-300 transition-colors duration-300" dir="ltr">
+                      <p className="truncate text-fg font-bold text-sm sm:text-base leading-tight group-hover:text-mark transition-colors duration-300" dir="ltr">
                         {company.name}
                       </p>
-                      <span className="mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-medium text-[#c8a951]/85">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#c8a951]/70 flex-shrink-0" aria-hidden="true" />
+                      <span className="mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-medium text-mark">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent/100 flex-shrink-0" aria-hidden="true" />
                         <span className="truncate">{category}</span>
                       </span>
                     </div>
                     <span
-                      className="flex-shrink-0 text-white/25 transition-all duration-300 opacity-60 sm:opacity-0 group-hover:opacity-100 group-hover:text-[#c8a951] rtl:rotate-[-90deg]"
+                      className="flex-shrink-0 text-fg/65 transition-all duration-300 opacity-60 sm:opacity-0 group-hover:opacity-100 group-hover:text-mark rtl:rotate-[-90deg]"
                       aria-hidden="true"
                     >
                       <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -576,7 +576,7 @@ function AlumniSection() {
                   </div>
 
                   {/* Bottom gold underline on hover */}
-                  <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+                  <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
                 </a>
               </ScrollReveal>
             );
@@ -609,16 +609,16 @@ function PressSection({ articles }: { articles: NewsItem[] }) {
 
   return (
     <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#070b1e] via-[#0d1321] to-[#070b1e]" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-page via-panel to-page" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
 
       <div className="container-corporate relative z-10">
         <ScrollReveal variant="right">
           <div className="mb-12 sm:mb-16">
-            <p className="text-gold-500 text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+            <p className="text-mark text-sm font-semibold mb-4">
               {t('sections.press.tag')}
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight">
               {t('sections.press.title')}
             </h2>
           </div>
@@ -628,11 +628,11 @@ function PressSection({ articles }: { articles: NewsItem[] }) {
           {visibleArticles.map((article, idx) => (
             <ScrollReveal key={article.id} delay={idx * 80} variant="scale">
               <a href={article.link} target="_blank" rel="noopener noreferrer" className="group block h-full">
-                <div className="relative h-full rounded-2xl border border-white/[0.06] overflow-hidden bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.12] transition-all duration-500">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-[#0a0f1e]">
+                <div className="relative h-full rounded-sm border border-fg/15 overflow-hidden bg-fg/[0.03] hover:bg-fg/[0.03] hover:border-fg/15 transition-all duration-500">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-page">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-page via-transparent to-transparent opacity-60" />
                     {article.source && (
                       <div className="absolute top-3 end-3">
                         <span className="inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-sm border border-white/10 text-white/90 text-xs font-medium px-3 py-1.5 rounded-full">
@@ -642,19 +642,19 @@ function PressSection({ articles }: { articles: NewsItem[] }) {
                     )}
                   </div>
                   <div className="p-5 sm:p-6">
-                    <p className="text-white/40 text-xs font-medium mb-2">{formatDate(article.createdAt)}</p>
-                    <h3 className="text-white font-bold text-base sm:text-lg leading-snug mb-3 line-clamp-2 group-hover:text-gold-300 transition-colors duration-300">
+                    <p className="text-fg/65 text-xs font-medium mb-2">{formatDate(article.createdAt)}</p>
+                    <h3 className="text-fg font-bold text-base sm:text-lg leading-snug mb-3 line-clamp-2 group-hover:text-mark transition-colors duration-300">
                       {article.title}
                     </h3>
                     {article.excerpt && (
-                      <p className="text-white/50 text-sm leading-relaxed line-clamp-2 mb-4">{article.excerpt}</p>
+                      <p className="text-fg/75 text-sm leading-relaxed line-clamp-2 mb-4">{article.excerpt}</p>
                     )}
-                    <span className="inline-flex items-center gap-1.5 text-gold-400 text-sm font-semibold group-hover:text-gold-300 transition-colors">
+                    <span className="inline-flex items-center gap-1.5 text-mark text-sm font-semibold group-hover:text-mark transition-colors">
                       {t('sections.press.readMore')}
                       <ExternalLink className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                  <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
               </a>
             </ScrollReveal>
@@ -665,7 +665,7 @@ function PressSection({ articles }: { articles: NewsItem[] }) {
           <div className="text-center mt-10">
             <button
               onClick={() => setShowAll(true)}
-              className="inline-flex items-center gap-2 border border-white/20 text-white/70 px-8 py-3 font-medium hover:bg-white/5 hover:border-white/30 transition-all rounded-sm"
+              className="inline-flex items-center gap-2 border border-fg/30 text-fg/85 px-8 py-3 font-medium hover:bg-fg/[0.04] hover:border-fg/30 transition-all rounded-sm"
             >
               {t('sections.press.showMore')}
             </button>
@@ -686,21 +686,21 @@ function NewsSection({ events }: { events: EventItem[] }) {
 
   return (
     <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#070b1e] to-[#0d1321]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-page to-panel" />
       <div className="container-corporate relative z-10">
         <ScrollReveal variant="right">
           <div className="flex items-end justify-between mb-12 sm:mb-16">
             <div>
-              <p className="text-gold-500 text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+              <p className="text-mark text-sm font-semibold mb-4">
                 {t('sections.events.tag')}
               </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight">
                 {t('sections.events.title')}
               </h2>
             </div>
             <Link
               href="/events"
-              className="hidden md:inline-flex items-center gap-2 text-gold-400 text-sm font-semibold hover:text-gold-300 transition-colors group"
+              className="hidden md:inline-flex items-center gap-2 text-mark text-sm font-semibold hover:text-mark transition-colors group"
             >
               {t('sections.events.all')}
               <DirArrow className={`w-4 h-4 transition-transform ${dir === 'rtl' ? 'group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'}`} />
@@ -713,7 +713,7 @@ function NewsSection({ events }: { events: EventItem[] }) {
         </ScrollReveal>
 
         <div className="md:hidden text-center mt-8">
-          <Link href="/events" className="inline-flex items-center gap-2 text-gold-400 font-semibold text-sm">
+          <Link href="/events" className="inline-flex items-center gap-2 text-mark font-semibold text-sm">
             {t('sections.events.allMobile')}
             <DirArrow className="w-4 h-4" />
           </Link>
@@ -733,37 +733,37 @@ function CTASection() {
 
   return (
     <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0d1321] to-[#070b1e]" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gold-500/[0.04] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-panel to-page" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-accent/12 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container-corporate relative z-10 text-center">
         <ScrollReveal variant="blur">
-          <p className="text-gold-500 text-sm font-semibold uppercase tracking-[0.2em] mb-6">
+          <p className="text-mark text-sm font-semibold mb-6">
             {t('sections.cta.tag')}
           </p>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-fg mb-6 tracking-tight">
             {t('sections.cta.title1')}
             <br />
             <span className="text-gold-gradient">{t('sections.cta.title2')}</span>
           </h2>
 
-          <p className="text-lg text-white/60 max-w-2xl mx-auto mb-12 leading-relaxed">
+          <p className="text-lg text-fg/75 max-w-2xl mx-auto mb-12 leading-relaxed">
             {t('sections.cta.subtitle')}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <Link
               href="/contact?source=apply"
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-8 py-4 text-lg font-bold gold-glow hover:scale-[1.03] transition-all duration-300 rounded-sm"
+              className="inline-flex items-center gap-3 bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 text-lg font-bold gold-glow hover:scale-[1.03] transition-all duration-300 rounded-sm"
             >
               {t('sections.cta.apply')}
               <DirArrow className="w-5 h-5" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 border border-white/20 text-white/70 px-8 py-4 font-medium hover:bg-white/5 hover:border-white/30 transition-all rounded-sm"
+              className="inline-flex items-center gap-2 border border-fg/30 text-fg/85 px-8 py-4 font-medium hover:bg-fg/[0.04] hover:border-fg/30 transition-all rounded-sm"
             >
               {t('sections.cta.contact')}
             </Link>
@@ -772,19 +772,19 @@ function CTASection() {
           <div className="mb-16">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 text-gold-400/70 hover:text-gold-400 text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-2 text-mark hover:text-mark text-sm font-medium transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
               {t('sections.cta.portalLogin')}
             </Link>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-8 text-white/60 text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-8 text-fg/75 text-sm">
             <TrackedLink
               trackAction="click.phone"
               trackMeta={{ location: 'homepage-cta' }}
               href="tel:+972555647538"
-              className="flex items-center gap-2 hover:text-white/80 transition-colors"
+              className="flex items-center gap-2 hover:text-fg/85 transition-colors"
               aria-label={`${t('sections.cta.call')}: 055-564-7538`}
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
@@ -794,7 +794,7 @@ function CTASection() {
               trackAction="click.email"
               trackMeta={{ location: 'homepage-cta' }}
               href="mailto:info@weccelerate.co.il"
-              className="flex items-center gap-2 hover:text-white/80 transition-colors"
+              className="flex items-center gap-2 hover:text-fg/85 transition-colors"
               aria-label={`${t('sections.cta.email')}: info@weccelerate.co.il`}
             >
               <Mail className="w-4 h-4" aria-hidden="true" />

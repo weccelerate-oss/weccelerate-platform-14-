@@ -241,7 +241,7 @@ export function CorporateNavbar() {
   return (
     <>
       {/* Top Bar - Contact Info */}
-      <div className="bg-black text-white/70 text-sm hidden lg:block border-b border-white/5">
+      <div className="on-dark bg-page text-fg/85 text-sm hidden lg:block border-b border-fg/15">
         <div className="container-corporate">
           <div className="flex items-center justify-between h-10">
             {/* Contact */}
@@ -250,7 +250,7 @@ export function CorporateNavbar() {
                 trackAction="click.phone"
                 trackMeta={{ location: 'navbar-desktop' }}
                 href={`tel:${topBar.phoneFull}`}
-                className="flex items-center gap-2 hover:text-gold-400 transition-colors"
+                className="flex items-center gap-2 hover:text-mark transition-colors"
                 aria-label={`${t('nav.callUs')}: ${topBar.phone}`}
               >
                 <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -259,7 +259,7 @@ export function CorporateNavbar() {
               <button
                 type="button"
                 onClick={() => openWhatsAppGate({ location: 'navbar-desktop' })}
-                className="flex items-center gap-2 hover:text-green-400 transition-colors"
+                className="flex items-center gap-2 hover:text-good transition-colors"
                 aria-label={t('nav.sendWhatsApp')}
               >
                 <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -269,7 +269,7 @@ export function CorporateNavbar() {
                 trackAction="click.email"
                 trackMeta={{ location: 'navbar-desktop' }}
                 href={`mailto:${topBar.email}`}
-                className="flex items-center gap-2 hover:text-gold-400 transition-colors"
+                className="flex items-center gap-2 hover:text-mark transition-colors"
                 aria-label={`${t('nav.sendEmail')}: ${topBar.email}`}
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -279,26 +279,26 @@ export function CorporateNavbar() {
 
             {/* Language Switcher */}
             <div className="flex items-center gap-4" role="group" aria-label={t('nav.langLabel')}>
-              <Globe className="w-3.5 h-3.5 text-white/30" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-fg/65" aria-hidden="true" />
               <button
                 onClick={() => switchLang('he')}
                 lang="he"
                 aria-label={`${t('nav.switchLang')} עברית`}
                 aria-current={lang === 'he' ? 'true' : undefined}
-                className={`hover:text-gold-400 transition-colors ${
-                  lang === 'he' ? 'text-gold-400 font-medium' : ''
+                className={`hover:text-mark transition-colors ${
+                  lang === 'he' ? 'text-mark font-medium' : ''
                 }`}
               >
                 עברית
               </button>
-              <span className="text-white/20" aria-hidden="true">|</span>
+              <span className="text-fg/50" aria-hidden="true">|</span>
               <button
                 onClick={() => switchLang('en')}
                 lang="en"
                 aria-label={`${t('nav.switchLang')} English`}
                 aria-current={lang === 'en' ? 'true' : undefined}
-                className={`hover:text-gold-400 transition-colors ${
-                  lang === 'en' ? 'text-gold-400 font-medium' : ''
+                className={`hover:text-mark transition-colors ${
+                  lang === 'en' ? 'text-mark font-medium' : ''
                 }`}
               >
                 English
@@ -313,8 +313,8 @@ export function CorporateNavbar() {
         className={`
           sticky top-0 z-50 transition-all duration-500
           ${isScrolled
-            ? 'bg-black shadow-lg shadow-black/20 border-b border-white/5'
-            : 'bg-black'}
+            ? 'bg-page border-b border-fg/15'
+            : 'bg-page border-b border-transparent'}
         `}
       >
         <nav className="container-corporate" aria-label={t('nav.mainNav')}>
@@ -322,16 +322,12 @@ export function CorporateNavbar() {
             {/* Logo */}
             <Link href="/" className="relative flex-shrink-0 group" aria-label={t('nav.backToHome')}>
               <Image
-                src="/images/logos/weccelerate-logo-wide.jpeg"
+                src="/images/logos/weccelerate-logo-ink.png"
                 alt="WeCcelerate"
-                width={320}
-                height={96}
+                width={520}
+                height={109}
                 priority
-                className="h-24 w-auto object-contain transition-all duration-300 group-hover:brightness-110"
-                style={{
-                  maskImage: 'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
-                  WebkitMaskImage: 'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
-                }}
+                className="h-9 sm:h-10 w-auto object-contain"
               />
             </Link>
 
@@ -359,8 +355,8 @@ export function CorporateNavbar() {
                         className={`
                           flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-colors
                           ${activeDropdown === item.name
-                            ? 'text-gold-400'
-                            : 'text-white/80 hover:text-gold-400'}
+                            ? 'text-mark'
+                            : 'text-fg/85 hover:text-mark'}
                         `}
                         aria-expanded={activeDropdown === item.name}
                         aria-haspopup="true"
@@ -382,7 +378,7 @@ export function CorporateNavbar() {
                       {/* Always in the HTML (hidden when closed) so crawlers see the links */}
                         <div
                           hidden={activeDropdown !== item.name}
-                          className="absolute top-full right-0 w-80 bg-[#111b3c]/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40 mt-0 py-2 rounded-lg"
+                          className="absolute top-full right-0 w-80 bg-page border border-fg/15 shadow-2xl shadow-ink/10 mt-0 py-2 rounded-sm"
                           role="menu"
                           aria-label={item.name}
                         >
@@ -391,14 +387,14 @@ export function CorporateNavbar() {
                               key={child.name}
                               href={child.href}
                               role="menuitem"
-                              className="flex items-start gap-4 px-5 py-3 hover:bg-white/5 transition-colors"
+                              className="flex items-start gap-4 px-5 py-3 hover:bg-fg/[0.04] transition-colors"
                             >
-                              <div className="p-2 bg-white/5 rounded-md">
-                                <child.icon className="w-5 h-5 text-gold-400" aria-hidden="true" />
+                              <div className="p-2 bg-fg/[0.04] rounded-md">
+                                <child.icon className="w-5 h-5 text-mark" aria-hidden="true" />
                               </div>
                               <div>
-                                <p className="font-medium text-white">{child.name}</p>
-                                <p className="text-sm text-white/50 mt-0.5">{child.description}</p>
+                                <p className="font-medium text-fg">{child.name}</p>
+                                <p className="text-sm text-fg/75 mt-0.5">{child.description}</p>
                               </div>
                             </Link>
                           ))}
@@ -411,8 +407,8 @@ export function CorporateNavbar() {
                       className={`
                         px-4 py-2 text-sm font-medium transition-colors
                         ${pathname === item.href
-                          ? 'text-gold-400'
-                          : 'text-white/80 hover:text-gold-400'}
+                          ? 'text-mark'
+                          : 'text-fg/85 hover:text-mark'}
                       `}
                     >
                       {item.name}
@@ -432,7 +428,7 @@ export function CorporateNavbar() {
               {/* Portal Link */}
               <Link
                 href="/login"
-                className="hidden lg:inline-flex items-center gap-1 text-sm text-white/60 hover:text-white/80 transition-colors"
+                className="hidden lg:inline-flex items-center gap-1 text-sm text-fg/75 hover:text-fg/85 transition-colors"
               >
                 {t('nav.portalLogin')}
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -442,7 +438,7 @@ export function CorporateNavbar() {
               <button
                 ref={mobileToggleRef}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2 text-white/70 hover:text-white transition-colors"
+                className="lg:hidden p-2 text-fg/85 hover:text-fg transition-colors"
                 aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-menu"
@@ -462,14 +458,14 @@ export function CorporateNavbar() {
           <div
             id="mobile-menu"
             ref={mobileMenuRef}
-            className="lg:hidden bg-black border-t border-white/5"
+            className="lg:hidden bg-page border-t border-fg/15"
             role="dialog"
             aria-modal="true"
             aria-label={t('nav.menuDialog')}
           >
             <nav className="container-corporate py-4" aria-label={t('nav.mobileNav')}>
               {navigation.main.map((item) => (
-                <div key={item.name} className="border-b border-white/5 last:border-b-0">
+                <div key={item.name} className="border-b border-fg/15 last:border-b-0">
                   {item.children ? (
                     <div className="py-3">
                       <button
@@ -482,10 +478,10 @@ export function CorporateNavbar() {
                         aria-expanded={activeDropdown === item.name}
                         aria-haspopup="true"
                       >
-                        <span className="font-medium text-white">{item.name}</span>
+                        <span className="font-medium text-fg">{item.name}</span>
                         <ChevronDown
                           className={`
-                            w-5 h-5 text-white/30 transition-transform
+                            w-5 h-5 text-fg/65 transition-transform
                             ${activeDropdown === item.name ? 'rotate-180' : ''}
                           `}
                           aria-hidden="true"
@@ -499,7 +495,7 @@ export function CorporateNavbar() {
                               key={child.name}
                               href={child.href}
                               role="menuitem"
-                              className="flex items-center gap-3 py-2 text-white/60 hover:text-gold-400 transition-colors"
+                              className="flex items-center gap-3 py-2 text-fg/75 hover:text-mark transition-colors"
                             >
                               <child.icon className="w-4 h-4" aria-hidden="true" />
                               <span>{child.name}</span>
@@ -512,7 +508,7 @@ export function CorporateNavbar() {
                     <Link
                       href={item.href}
                       aria-current={pathname === item.href ? 'page' : undefined}
-                      className="block py-3 font-medium text-white"
+                      className="block py-3 font-medium text-fg"
                     >
                       {item.name}
                     </Link>
@@ -525,14 +521,14 @@ export function CorporateNavbar() {
               <div className="pt-4 space-y-3">
                 <Link
                   href="/login"
-                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-gold-500 to-gold-600 text-[#0a0e27] py-3 font-semibold rounded-sm"
+                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-accent to-accent text-ink py-3 font-semibold rounded-sm"
                 >
                   {t('nav.portalLogin')}
                   <DirArrow className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="flex items-center justify-center gap-2 w-full border border-white/20 text-white/70 py-3 font-medium rounded-sm"
+                  className="flex items-center justify-center gap-2 w-full border border-fg/30 text-fg/85 py-3 font-medium rounded-sm"
                 >
                   {t('nav.contact')}
                 </Link>
@@ -540,30 +536,30 @@ export function CorporateNavbar() {
 
               {/* Mobile Language Switcher */}
               <div
-                className="pt-4 mt-4 border-t border-white/5 flex items-center justify-center gap-4"
+                className="pt-4 mt-4 border-t border-fg/15 flex items-center justify-center gap-4"
                 role="group"
                 aria-label={t('nav.langLabel')}
               >
-                <Globe className="w-4 h-4 text-white/30" aria-hidden="true" />
+                <Globe className="w-4 h-4 text-fg/65" aria-hidden="true" />
                 <button
                   onClick={() => switchLang('he')}
                   lang="he"
                   aria-label={`${t('nav.switchLang')} עברית`}
                   aria-current={lang === 'he' ? 'true' : undefined}
                   className={`text-sm transition-colors ${
-                    lang === 'he' ? 'text-gold-400 font-medium' : 'text-white/60 hover:text-gold-400'
+                    lang === 'he' ? 'text-mark font-medium' : 'text-fg/75 hover:text-mark'
                   }`}
                 >
                   עברית
                 </button>
-                <span className="text-white/20" aria-hidden="true">|</span>
+                <span className="text-fg/50" aria-hidden="true">|</span>
                 <button
                   onClick={() => switchLang('en')}
                   lang="en"
                   aria-label={`${t('nav.switchLang')} English`}
                   aria-current={lang === 'en' ? 'true' : undefined}
                   className={`text-sm transition-colors ${
-                    lang === 'en' ? 'text-gold-400 font-medium' : 'text-white/60 hover:text-gold-400'
+                    lang === 'en' ? 'text-mark font-medium' : 'text-fg/75 hover:text-mark'
                   }`}
                 >
                   English
@@ -571,12 +567,12 @@ export function CorporateNavbar() {
               </div>
 
               {/* Mobile Contact */}
-              <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-center gap-6 text-sm text-white/60">
+              <div className="pt-4 mt-4 border-t border-fg/15 flex items-center justify-center gap-6 text-sm text-fg/75">
                 <TrackedLink
                   trackAction="click.phone"
                   trackMeta={{ location: 'navbar-mobile' }}
                   href={`tel:${topBar.phoneFull}`}
-                  className="flex items-center gap-2 hover:text-white/80 transition-colors"
+                  className="flex items-center gap-2 hover:text-fg/85 transition-colors"
                   aria-label={`${t('nav.callUs')}: ${topBar.phone}`}
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
@@ -585,7 +581,7 @@ export function CorporateNavbar() {
                 <button
                   type="button"
                   onClick={() => openWhatsAppGate({ location: 'navbar-mobile' })}
-                  className="flex items-center gap-2 text-green-500/70 hover:text-green-400 transition-colors"
+                  className="flex items-center gap-2 text-good hover:text-good transition-colors"
                   aria-label={t('nav.sendWhatsApp')}
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />

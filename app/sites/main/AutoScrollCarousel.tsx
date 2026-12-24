@@ -129,14 +129,14 @@ export function AutoScrollCarousel({ children, speed = 30 }: AutoScrollCarouselP
       <div className="hidden sm:flex items-center justify-center gap-4 mt-6">
         <button
           onClick={() => scrollByCard('prev')}
-          className="w-12 h-12 flex items-center justify-center rounded-full border border-white/20 text-white/70 hover:text-white hover:border-[#c8a951]/50 hover:bg-white/5 transition-all duration-200"
+          className="w-12 h-12 flex items-center justify-center rounded-full border border-fg/30 text-fg/85 hover:text-fg hover:border-mark/50 hover:bg-fg/[0.04] transition-all duration-200"
           aria-label={t('misc.carousel.prev')}
         >
           <ChevronRight className="w-5 h-5" />
         </button>
         <button
           onClick={() => scrollByCard('next')}
-          className="w-12 h-12 flex items-center justify-center rounded-full border border-white/20 text-white/70 hover:text-white hover:border-[#c8a951]/50 hover:bg-white/5 transition-all duration-200"
+          className="w-12 h-12 flex items-center justify-center rounded-full border border-fg/30 text-fg/85 hover:text-fg hover:border-mark/50 hover:bg-fg/[0.04] transition-all duration-200"
           aria-label={t('misc.carousel.next')}
         >
           <ChevronLeft className="w-5 h-5" />

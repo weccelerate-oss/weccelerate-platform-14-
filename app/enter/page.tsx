@@ -37,21 +37,21 @@ export default async function EnterPage({
   return (
     <main
       dir="rtl"
-      className="flex min-h-screen items-center justify-center bg-[#070b1e] px-4 font-heebo"
+      className="flex min-h-screen items-center justify-center bg-page px-4 "
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#c8a951]/25 bg-white/[0.03] p-10 text-center">
-        <h1 className="mb-2 text-2xl font-bold text-white">רגע, מכניסים אותך…</h1>
-        <p className="mb-8 text-white/60">פותחים לך את פורטל היזמים של WeCcelerate.</p>
+      <div className="w-full max-w-md rounded-sm border border-mark/30 bg-fg/[0.03] p-10 text-center">
+        <h1 className="mb-2 text-2xl font-bold text-fg">רגע, מכניסים אותך…</h1>
+        <p className="mb-8 text-fg/75">פותחים לך את פורטל היזמים של WeCcelerate.</p>
         <form id="magic-enter-form" action={enter}>
           <AutoSubmit formId="magic-enter-form" />
           <button
             type="submit"
-            className="w-full rounded-xl bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3.5 font-bold text-[#070b1e]"
+            className="w-full rounded-sm bg-gradient-to-r from-accent to-accent px-6 py-3.5 font-bold text-ink"
           >
             כניסה לפורטל ←
           </button>
         </form>
-        <p className="mt-6 text-xs text-white/40">
+        <p className="mt-6 text-xs text-fg/65">
           אם הכפתור לא עובד — הקישור פג תוקף. אפשר להיכנס כרגיל בעמוד ההתחברות.
         </p>
       </div>

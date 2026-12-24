@@ -167,14 +167,14 @@ function AllVideosList({ videos }: { videos: { title: string; slug?: string; has
   const linked = videos.filter((v) => v.slug && v.hasPage);
   if (linked.length === 0) return null;
   return (
-    <section className="bg-[#070b1e] pb-20">
+    <section className="bg-page pb-20">
       <div className="container-corporate">
-        <details className="border-t border-white/10 pt-6 text-white/70">
-          <summary className="cursor-pointer text-lg font-semibold text-white">כל הסרטונים לפי שם</summary>
+        <details className="border-t border-fg/15 pt-6 text-fg/85">
+          <summary className="cursor-pointer text-lg font-semibold text-fg">כל הסרטונים לפי שם</summary>
           <ul className="mt-6 grid gap-x-10 gap-y-3 text-sm sm:grid-cols-2">
             {linked.map((v) => (
               <li key={v.slug}>
-                <Link href={`/videos/${v.slug}`} prefetch={false} className="hover:text-[#e8d48b]">
+                <Link href={`/videos/${v.slug}`} prefetch={false} className="hover:text-fg">
                   {v.title}
                 </Link>
               </li>

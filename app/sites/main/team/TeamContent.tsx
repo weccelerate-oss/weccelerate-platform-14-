@@ -86,9 +86,9 @@ function Monogram({ name }: { name: string }) {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#111b3c] via-[#0d1321] to-[#070b1e]"
+      className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-panel via-panel to-page"
     >
-      <span className="text-6xl font-bold text-[#c8a951]/70 select-none">{name.trim().charAt(0)}</span>
+      <span className="text-6xl font-bold text-mark select-none">{name.trim().charAt(0)}</span>
     </div>
   );
 }
@@ -170,53 +170,53 @@ export default function TeamContent() {
   return (
     <main id="main-content">
       {/* Hero */}
-      <section className="relative bg-[#070b1e] py-20 md:py-28">
-        <div className="absolute bottom-0 start-0 end-0 h-px bg-gradient-to-r from-transparent via-[#c8a951]/30 to-transparent" />
+      <section className="relative bg-page py-20 md:py-28">
+        <div className="absolute bottom-0 start-0 end-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
         <div className="container-corporate">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-sm text-white/40">
+            <ol className="flex items-center gap-2 text-sm text-fg/65">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-fg transition-colors">
                   {t('team.breadcrumb.home')}
                 </Link>
               </li>
               <li>
                 <span className="mx-2">/</span>
               </li>
-              <li className="bg-gradient-to-r from-[#c8a951] to-[#e8d48b] bg-clip-text text-transparent">
+              <li className="text-mark">
                 {t('team.breadcrumb.current')}
               </li>
             </ol>
           </nav>
 
-          <h1 className="heading-display text-white mb-6">
+          <h1 className="heading-display text-fg mb-6">
             {t('team.hero.title1')}
             <br />
-            <span className="bg-gradient-to-r from-[#c8a951] to-[#e8d48b] bg-clip-text text-transparent">
+            <span className="text-mark">
               {t('team.hero.title2')}
             </span>
           </h1>
-          <p className="text-xl text-white/60 max-w-2xl leading-relaxed">
+          <p className="text-xl text-fg/75 max-w-2xl leading-relaxed">
             {t('team.hero.text')}
           </p>
         </div>
       </section>
 
       {/* Alon Pinhas -- Founder Spotlight */}
-      <section className="section-padding bg-[#070b1e] border-b border-white/[0.06]" aria-labelledby="founder-heading">
+      <section className="section-padding bg-page border-b border-fg/15" aria-labelledby="founder-heading">
         <div className="container-corporate">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <Star className="w-6 h-6 text-[#c8a951]" />
-                <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider">
+                <Star className="w-6 h-6 text-mark" />
+                <span className="text-sm font-semibold text-mark">
                   {t('team.founder.tag')}
                 </span>
               </div>
-              <h2 id="founder-heading" className="heading-1 text-white mb-6">
+              <h2 id="founder-heading" className="heading-1 text-fg mb-6">
                 {t('team.founder.name')}
               </h2>
-              <p className="body-large text-white/60 mb-6">
+              <p className="body-large text-fg/75 mb-6">
                 {t('team.founder.bio')}
               </p>
               <div className="flex flex-wrap gap-3 mb-8">
@@ -224,7 +224,7 @@ export default function TeamContent() {
                   (tag) => (
                     <span
                       key={tag}
-                      className="text-xs bg-[#c8a951]/10 text-[#c8a951] px-3 py-1.5 font-medium"
+                      className="text-xs bg-accent/22 text-mark px-3 py-1.5 font-medium"
                     >
                       {tag}
                     </span>
@@ -235,7 +235,7 @@ export default function TeamContent() {
                 href="https://www.youtube.com/@WeCcelerate.Ltd1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-white/[0.05] border border-white/[0.06] text-white px-6 py-3 font-semibold hover:bg-white/[0.08] transition-colors"
+                className="inline-flex items-center gap-3 bg-fg/[0.04] border border-fg/15 text-fg px-6 py-3 font-semibold hover:bg-fg/[0.06] transition-colors"
               >
                 <Youtube className="w-5 h-5 text-red-500" />
                 {t('team.founder.watchContent')}
@@ -243,7 +243,7 @@ export default function TeamContent() {
             </div>
 
             <div className="relative">
-              <div className="relative aspect-[3/4] max-w-sm mx-auto bg-white/[0.05] overflow-hidden">
+              <div className="relative aspect-[3/4] max-w-sm mx-auto bg-fg/[0.04] overflow-hidden">
                 <Image
                   src="/images/team/alon-pinhas.jpg"
                   alt={`${t('team.founder.name')} — ${t('team.founder.tag')}`}
@@ -252,8 +252,8 @@ export default function TeamContent() {
                   priority
                 />
               </div>
-              <div className="absolute -bottom-4 -end-4 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3">
-                <p className="text-sm font-bold text-[#070b1e]">{t('team.founder.tag')}</p>
+              <div className="absolute -bottom-4 -end-4 bg-gradient-to-r from-accent to-accent px-6 py-3">
+                <p className="text-sm font-bold text-ink">{t('team.founder.tag')}</p>
               </div>
             </div>
           </div>
@@ -261,23 +261,23 @@ export default function TeamContent() {
       </section>
 
       {/* Advisory Board */}
-      <section className="section-padding bg-[#0d1321]" aria-labelledby="advisory-heading">
+      <section className="section-padding bg-panel" aria-labelledby="advisory-heading">
         <div className="container-corporate">
           <div className="flex items-center gap-3 mb-2">
-            <Award className="w-6 h-6 text-[#c8a951]" />
-            <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider">
+            <Award className="w-6 h-6 text-mark" />
+            <span className="text-sm font-semibold text-mark">
               {t('team.advisory.tag')}
             </span>
           </div>
-          <h2 id="advisory-heading" className="heading-1 text-white mb-4">
+          <h2 id="advisory-heading" className="heading-1 text-fg mb-4">
             {t('team.advisory.title')}
           </h2>
-          <p className="body-large text-white/60 max-w-2xl mb-12">
+          <p className="body-large text-fg/75 max-w-2xl mb-12">
             {t('team.advisory.text')}
           </p>
           <Link
             href="/services/medtech-leumit"
-            className="inline-flex items-center gap-2 -mt-8 mb-12 text-sm font-semibold text-[#e8d48b] hover:text-[#c8a951]"
+            className="inline-flex items-center gap-2 -mt-8 mb-12 text-sm font-semibold text-mark hover:text-mark"
           >
             {t('team.advisory.link')}
             <DirArrow className="w-4 h-4" aria-hidden="true" />
@@ -291,7 +291,7 @@ export default function TeamContent() {
                 itemScope
                 itemType="https://schema.org/Person"
               >
-                <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-white/[0.05]">
+                <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-fg/[0.04]">
                   {member.image ? (
                     <Image
                       src={member.image}
@@ -304,34 +304,34 @@ export default function TeamContent() {
                     <Monogram name={member.name} />
                   )}
                   {member.linkedin && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070b1e]/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute inset-0 bg-gradient-to-t from-page/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="absolute bottom-4 start-4 end-4">
                         <a
                           href={member.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-10 h-10 bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+                          className="w-10 h-10 bg-fg/20 hover:bg-white/30 flex items-center justify-center transition-colors"
                           aria-label={`LinkedIn - ${member.name}`}
                         >
-                          <Linkedin className="w-5 h-5 text-white" />
+                          <Linkedin className="w-5 h-5 text-fg" />
                         </a>
                       </div>
                     </div>
                   )}
                 </div>
-                <h3 className="text-lg font-semibold text-white" itemProp="name">
+                <h3 className="text-lg font-semibold text-fg" itemProp="name">
                   {member.name}
                 </h3>
-                <p className="text-sm text-[#c8a951] font-medium mb-2" itemProp="jobTitle">
+                <p className="text-sm text-mark font-medium mb-2" itemProp="jobTitle">
                   {member.role}
                 </p>
-                <p className="text-sm text-white/60" itemProp="description">
+                <p className="text-sm text-fg/75" itemProp="description">
                   {member.bio}
                 </p>
                 {member.credentials && (
                   <ul className="flex flex-wrap gap-2 mt-3">
                     {member.credentials.map((c) => (
-                      <li key={c} className="text-xs bg-white/[0.05] text-white/50 px-2 py-1">
+                      <li key={c} className="text-xs bg-fg/[0.04] text-fg/75 px-2 py-1">
                         {c}
                       </li>
                     ))}
@@ -345,32 +345,32 @@ export default function TeamContent() {
       </section>
 
       {/* Group Companies — FOMO and Firefly (Maor, 2026-12-01) */}
-      <section className="section-padding bg-[#070b1e]" aria-labelledby="group-heading">
+      <section className="section-padding bg-page" aria-labelledby="group-heading">
         <div className="container-corporate">
-          <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider">
+          <span className="text-sm font-semibold text-mark">
             {t('team.group.tag')}
           </span>
-          <h2 id="group-heading" className="heading-1 text-white mt-2 mb-4">
+          <h2 id="group-heading" className="heading-1 text-fg mt-2 mb-4">
             {t('team.group.title')}
           </h2>
-          <p className="body-large text-white/60 max-w-2xl mb-12">{t('team.group.text')}</p>
+          <p className="body-large text-fg/75 max-w-2xl mb-12">{t('team.group.text')}</p>
 
           <div className="space-y-10">
             {groupCompanies.map((co) => (
               <article
                 key={co.key}
-                className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 md:p-10"
+                className="rounded-sm border border-fg/15 bg-fg/[0.03] p-6 md:p-10"
               >
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
                   <div className="max-w-2xl">
-                    <h3 className="text-2xl font-bold text-white mb-3">{t(`team.group.${co.key}.title`)}</h3>
-                    <p className="text-white/65 leading-relaxed">{t(`team.group.${co.key}.text`)}</p>
+                    <h3 className="text-2xl font-bold text-fg mb-3">{t(`team.group.${co.key}.title`)}</h3>
+                    <p className="text-fg/85 leading-relaxed">{t(`team.group.${co.key}.text`)}</p>
                   </div>
                   <a
                     href={co.url}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex items-center gap-2 shrink-0 font-semibold text-[#e8d48b] hover:text-[#c8a951]"
+                    className="inline-flex items-center gap-2 shrink-0 font-semibold text-mark hover:text-mark"
                   >
                     {t(`team.group.${co.key}.link`)}
                     <DirArrow className="w-4 h-4" aria-hidden="true" />
@@ -379,11 +379,11 @@ export default function TeamContent() {
                 <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
                   {co.people.map((p) => (
                     <li key={p.nameEn} className="text-center">
-                      <div className="relative aspect-square w-full max-w-[150px] mx-auto mb-3 overflow-hidden rounded-full border border-white/10">
+                      <div className="relative aspect-square w-full max-w-[150px] mx-auto mb-3 overflow-hidden rounded-full border border-fg/15">
                         <Image src={p.image} alt={p.name} fill sizes="150px" className="object-cover" />
                       </div>
-                      <p className="text-sm font-semibold text-white">{p.name}</p>
-                      <p className="text-xs text-white/50 mt-1 leading-snug">{t(p.roleKey)}</p>
+                      <p className="text-sm font-semibold text-fg">{p.name}</p>
+                      <p className="text-xs text-fg/75 mt-1 leading-snug">{t(p.roleKey)}</p>
                     </li>
                   ))}
                 </ul>
@@ -394,18 +394,18 @@ export default function TeamContent() {
       </section>
 
       {/* Partners & Ecosystem */}
-      <section className="section-padding bg-[#0d1321]" aria-labelledby="partners-heading">
+      <section className="section-padding bg-panel" aria-labelledby="partners-heading">
         <div className="container-corporate">
           <div className="flex items-center gap-3 mb-2">
-            <Briefcase className="w-6 h-6 text-[#c8a951]" />
-            <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-wider">
+            <Briefcase className="w-6 h-6 text-mark" />
+            <span className="text-sm font-semibold text-mark">
               {t('team.partners.tag')}
             </span>
           </div>
-          <h2 id="partners-heading" className="heading-1 text-white mb-4">
+          <h2 id="partners-heading" className="heading-1 text-fg mb-4">
             {t('team.partners.title')}
           </h2>
-          <p className="body-large text-white/60 max-w-2xl mb-12">
+          <p className="body-large text-fg/75 max-w-2xl mb-12">
             {t('team.partners.text')}
           </p>
 
@@ -413,7 +413,7 @@ export default function TeamContent() {
             {ecosystemPartners.map((partner) => (
               <article
                 key={partner.nameEn}
-                className="border border-white/[0.06] bg-white/[0.03] p-8 hover:border-[#c8a951]/40 transition-colors"
+                className="border border-fg/15 bg-fg/[0.03] p-8 hover:border-mark/40 transition-colors"
               >
                 {partner.logo && (
                   <div className="relative mb-6 h-28 w-full overflow-hidden bg-white">
@@ -426,19 +426,19 @@ export default function TeamContent() {
                     />
                   </div>
                 )}
-                <h3 className="text-lg font-semibold text-white mb-1">
+                <h3 className="text-lg font-semibold text-fg mb-1">
                   {partner.url ? (
-                    <a href={partner.url} target="_blank" rel="noopener" className="hover:text-[#e8d48b] transition-colors">
+                    <a href={partner.url} target="_blank" rel="noopener" className="hover:text-fg transition-colors">
                       {partner.name}
                     </a>
                   ) : (
                     partner.name
                   )}
                 </h3>
-                <p className="text-xs font-medium text-[#c8a951] uppercase tracking-wider mb-3">
+                <p className="text-xs font-medium text-mark mb-3">
                   {partner.roleKey ? t(partner.roleKey) : partner.role}
                 </p>
-                <p className="text-sm text-white/60">{partner.textKey ? t(partner.textKey) : partner.description}</p>
+                <p className="text-sm text-fg/75">{partner.textKey ? t(partner.textKey) : partner.description}</p>
               </article>
             ))}
           </div>
@@ -446,15 +446,15 @@ export default function TeamContent() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-[#050810] text-center">
+      <section className="section-padding bg-page text-center">
         <div className="container-corporate">
-          <h2 className="heading-1 text-white mb-6">{t('team.cta.title')}</h2>
-          <p className="body-large text-white/40 max-w-xl mx-auto mb-10">
+          <h2 className="heading-1 text-fg mb-6">{t('team.cta.title')}</h2>
+          <p className="body-large text-fg/65 max-w-xl mx-auto mb-10">
             {t('team.cta.text')}
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-8 py-4 font-semibold hover:opacity-90 transition-colors"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 font-semibold hover:opacity-90 transition-colors"
           >
             {t('team.cta.contact')}
             <DirArrow className="w-5 h-5" />

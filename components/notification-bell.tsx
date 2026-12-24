@@ -92,15 +92,15 @@ export function NotificationBell({ initial }: { initial: BellNotification[] }) {
         aria-label={items.length ? `${items.length} עדכונים חדשים` : 'עדכונים'}
         aria-expanded={open}
         className={cn(
-          'relative p-2 rounded-lg transition-colors',
+          'relative p-2 rounded-sm transition-colors',
           items.length
-            ? 'text-[#e8d48b] hover:bg-[#c8a951]/10'
-            : 'text-white/40 hover:text-white/70 hover:bg-white/[0.06]',
+            ? 'text-mark hover:bg-accent/22'
+            : 'text-fg/65 hover:text-fg/85 hover:bg-fg/[0.05]',
         )}
       >
         <Bell className="w-4 h-4" />
         {items.length > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#c8a951] text-[#1d1704] text-[10px] font-bold grid place-items-center">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-accent text-ink text-[10px] font-bold grid place-items-center">
             {items.length > 9 ? '9+' : items.length}
           </span>
         )}
@@ -121,24 +121,24 @@ export function NotificationBell({ initial }: { initial: BellNotification[] }) {
               // button does not work here — the bell sits mid-navbar, and a
               // 340px panel has no room to either side on a phone, so it used
               // to open half off-screen.
-              'fixed inset-x-0 bottom-0 z-50 max-h-[72vh] rounded-t-2xl border-t border-white/[0.1]',
-              'bg-[#0b1029] shadow-[0_-18px_48px_rgba(0,0,0,0.55)] overflow-hidden',
+              'fixed inset-x-0 bottom-0 z-50 max-h-[72vh] rounded-t-2xl border-t border-fg/15',
+              'bg-[#0b1029] overflow-hidden',
               'pb-[env(safe-area-inset-bottom)] sm:pb-0',
               // Desktop: the dropdown it always was.
               'sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:mt-2 sm:w-[340px]',
-              'sm:max-h-none sm:rounded-2xl sm:border sm:shadow-[0_18px_48px_rgba(0,0,0,0.55)]',
+              'sm:max-h-none sm:rounded-sm sm:border',
             )}
           >
             {/* grab handle — sheet affordance, mobile only */}
             <div className="sm:hidden flex justify-center pt-2.5 pb-1">
-              <span className="h-1 w-9 rounded-full bg-white/20" />
+              <span className="h-1 w-9 rounded-full bg-fg/20" />
             </div>
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07]">
-            <span className="text-[12.5px] font-bold text-white/85">עדכונים</span>
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-fg/15">
+            <span className="text-[12.5px] font-bold text-fg/85">עדכונים</span>
             {items.length > 0 && (
               <button
                 onClick={clearAll}
-                className="flex items-center gap-1 text-[11px] text-white/35 hover:text-[#e8d48b] transition-colors cursor-pointer"
+                className="flex items-center gap-1 text-[11px] text-fg/65 hover:text-fg transition-colors cursor-pointer"
               >
                 <Check className="w-3 h-3" />
                 סמן הכל כנקרא
@@ -147,9 +147,9 @@ export function NotificationBell({ initial }: { initial: BellNotification[] }) {
           </div>
 
           {items.length === 0 ? (
-            <p className="px-4 py-8 sm:py-6 text-[12.5px] text-white/35 text-center m-0">אין עדכונים חדשים</p>
+            <p className="px-4 py-8 sm:py-6 text-[12.5px] text-fg/65 text-center m-0">אין עדכונים חדשים</p>
           ) : (
-            <ul className="m-0 p-0 list-none max-h-[56vh] sm:max-h-[60vh] overflow-y-auto divide-y divide-white/[0.05]">
+            <ul className="m-0 p-0 list-none max-h-[56vh] sm:max-h-[60vh] overflow-y-auto divide-y divide-fg/15">
               {items.map((item) => {
                 // A reply from a mentor or the team wears the WeCcelerate mark;
                 // anything else gets a neutral glyph.
@@ -158,14 +158,14 @@ export function NotificationBell({ initial }: { initial: BellNotification[] }) {
                   <li key={item.id}>
                     <button
                       onClick={() => openItem(item)}
-                      className="w-full text-right flex items-start gap-2.5 px-4 py-3 hover:bg-white/[0.04] transition-colors cursor-pointer"
+                      className="w-full text-right flex items-start gap-2.5 px-4 py-3 hover:bg-fg/[0.03] transition-colors cursor-pointer"
                     >
                       <span
                         className={cn(
                           'mt-0.5 grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full',
                           fromHouse
-                            ? 'border border-[#c8a951]/35 bg-[#03061a]'
-                            : 'bg-white/[0.06] text-white/45',
+                            ? 'border border-mark/35 bg-page'
+                            : 'bg-fg/[0.05] text-fg/65',
                         )}
                       >
                         {fromHouse ? (
@@ -176,11 +176,11 @@ export function NotificationBell({ initial }: { initial: BellNotification[] }) {
                         )}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[12.5px] font-semibold text-white/90">{item.title}</span>
-                        <span className="block text-[11.5px] text-white/45 mt-0.5 leading-relaxed line-clamp-2">
+                        <span className="block text-[12.5px] font-semibold text-fg">{item.title}</span>
+                        <span className="block text-[11.5px] text-fg/65 mt-0.5 leading-relaxed line-clamp-2">
                           {item.message}
                         </span>
-                        <span className="block text-[10.5px] text-white/25 mt-1">{relativeTime(item.createdAt)}</span>
+                        <span className="block text-[10.5px] text-fg/65 mt-1">{relativeTime(item.createdAt)}</span>
                       </span>
                     </button>
                   </li>

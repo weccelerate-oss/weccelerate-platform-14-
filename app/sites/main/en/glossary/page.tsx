@@ -553,19 +553,19 @@ export default function EnGlossaryPage() {
  <link rel="alternate" hrefLang="he" href={`${SITE_CONFIG.url}/glossary`} />
  <link rel="alternate" hrefLang="en" href={`${SITE_CONFIG.url}/en/glossary`} />
 
- <main className="min-h-screen bg-[#070b1e]" id="main-content" dir="ltr">
+ <main className="min-h-screen bg-page" id="main-content" dir="ltr">
  <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
- <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/50">
- <Link href="/" className="hover:text-[#c8a951]">Home</Link>
+ <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
+ <Link href="/" className="hover:text-mark">Home</Link>
  <span className="mx-2">›</span>
- <span aria-current="page" className="text-white">Glossary</span>
+ <span aria-current="page" className="text-fg">Glossary</span>
  </nav>
 
  <header className="mb-10">
- <h1 className="mb-4 text-3xl font-bold text-white md:text-5xl">
+ <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
  Startup & Venture Glossary
  </h1>
- <p data-speakable className="max-w-3xl text-lg leading-relaxed text-white/70">
+ <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/85">
  A comprehensive glossary of {TERMS.length} key terms in the venture and startup world.
  Each term is defined in English with the Hebrew equivalent and context for the Israeli ecosystem.
  WeCcelerate, Israel&apos;s leading Venture Builder, has compiled the critical terminology every
@@ -573,8 +573,8 @@ export default function EnGlossaryPage() {
  </p>
  </header>
 
- <nav aria-label="Categories" className="mb-12 border border-white/[0.06] bg-white/[0.05] p-5">
- <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white/50">
+ <nav aria-label="Categories" className="mb-12 border border-fg/15 bg-fg/[0.04] p-5">
+ <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/75">
  Categories
  </h2>
  <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
@@ -582,10 +582,10 @@ export default function EnGlossaryPage() {
  <li key={category}>
  <a
  href={`#${category}`}
- className="flex items-center justify-between px-3 py-2 text-white/70 transition hover:bg-white/[0.08] hover:text-[#c8a951]"
+ className="flex items-center justify-between px-3 py-2 text-fg/85 transition hover:bg-fg/[0.06] hover:text-mark"
  >
  <span>{label.en}</span>
- <span className="text-xs text-white/40">{items.length}</span>
+ <span className="text-xs text-fg/65">{items.length}</span>
  </a>
  </li>
  ))}
@@ -595,10 +595,10 @@ export default function EnGlossaryPage() {
  <div className="space-y-12">
  {grouped.map(({ category, label, items }) => (
  <section key={category} id={category} className="scroll-mt-24">
- <h2 className="mb-2 border-b border-white/[0.06] pb-2 text-2xl font-bold text-white">
+ <h2 className="mb-2 border-b border-fg/15 pb-2 text-2xl font-bold text-fg">
  {label.en}
  </h2>
- <p className="mb-6 text-sm text-white/60">{label.description}</p>
+ <p className="mb-6 text-sm text-fg/75">{label.description}</p>
 
  <dl className="space-y-5">
  {items.map((term) => {
@@ -609,15 +609,15 @@ export default function EnGlossaryPage() {
  <div
  key={term.id}
  id={term.id}
- className="scroll-mt-24 border border-white/[0.06] bg-white/[0.03] p-5"
+ className="scroll-mt-24 border border-fg/15 bg-fg/[0.03] p-5"
  >
  <dt className="mb-2 flex flex-wrap items-baseline gap-2">
- <span className="text-xl font-bold text-white">{term.english}</span>
- <span className="text-sm text-white/50" dir="rtl">
+ <span className="text-xl font-bold text-fg">{term.english}</span>
+ <span className="text-sm text-fg/75" dir="rtl">
  · {term.hebrew}
  </span>
  </dt>
- <dd className="leading-relaxed text-white/70">{term.definition}</dd>
+ <dd className="leading-relaxed text-fg/85">{term.definition}</dd>
  {term.guideHebrewSlug && (
  <Link
  href={
@@ -625,7 +625,7 @@ export default function EnGlossaryPage() {
  ? `/en/guides/${enGuideSlug}`
  : `/guides/${term.guideHebrewSlug}`
  }
- className="mt-3 inline-block text-sm font-medium text-[#c8a951] hover:underline"
+ className="mt-3 inline-block text-sm font-medium text-mark hover:underline"
  >
  Full guide →
  </Link>
@@ -638,14 +638,14 @@ export default function EnGlossaryPage() {
  ))}
  </div>
 
- <section className="mt-16 border border-white/[0.06] bg-[#0d1321] p-8 text-center text-white">
+ <section className="mt-16 border border-fg/15 bg-panel p-8 text-center text-fg">
  <h2 className="mb-3 text-2xl font-bold">Missing a term?</h2>
- <p className="mb-6 text-white/60">
+ <p className="mb-6 text-fg/75">
  We&apos;ll happily add it — send a suggestion to info@weccelerate.co.il.
  </p>
  <Link
  href="/contact"
- className="inline-block bg-white/[0.03] px-6 py-3 font-semibold text-white transition hover:bg-white/[0.08]"
+ className="inline-block bg-fg/[0.03] px-6 py-3 font-semibold text-fg transition hover:bg-fg/[0.06]"
  >
  Contact us →
  </Link>

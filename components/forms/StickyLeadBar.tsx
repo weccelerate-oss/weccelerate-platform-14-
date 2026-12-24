@@ -76,12 +76,12 @@ export function StickyLeadBar() {
       aria-hidden={!visible}
       className={`md:hidden fixed inset-x-0 bottom-0 z-[9997] transition-transform duration-300 ${visible ? 'translate-y-0' : 'translate-y-full pointer-events-none'}`}
     >
-      <div className="mx-3 mb-3 rounded-2xl border border-[#c8a951]/30 bg-[#0d1321]/95 backdrop-blur shadow-2xl shadow-black/40 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center gap-2">
+      <div className="mx-3 mb-3 rounded-sm border border-mark/30 bg-panel/95 backdrop-blur shadow-2xl shadow-ink/10 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center gap-2">
         <button
           type="button"
           onClick={goToForm}
           tabIndex={visible ? 0 : -1}
-          className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] font-bold text-[15px] py-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c8a951]/60"
+          className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent to-accent text-ink font-bold text-[15px] py-3 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-mark/60"
         >
           <Send className="w-4 h-4" aria-hidden="true" />
           {t('lead.sticky.cta')}
@@ -91,7 +91,7 @@ export function StickyLeadBar() {
           onClick={() => openWhatsAppGate({ location: 'sticky-bar' })}
           tabIndex={visible ? 0 : -1}
           aria-label="WhatsApp"
-          className="w-12 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/60"
+          className="w-12 h-12 rounded-sm bg-[#25D366] text-white flex items-center justify-center flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/60"
         >
           <MessageCircle className="w-5 h-5" aria-hidden="true" />
         </button>

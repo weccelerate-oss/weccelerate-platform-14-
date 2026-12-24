@@ -230,30 +230,30 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
       ))}
 
       <article
-        className="min-h-screen bg-[#070b1e] text-white font-heebo"
+        className="min-h-screen bg-page text-fg font-heebo"
         id="main-content"
         dir="rtl"
       >
         {/* Hero band */}
-        <header className="relative overflow-hidden border-b border-white/5 pt-28 pb-12 md:pt-36 md:pb-16">
+        <header className="relative overflow-hidden border-b border-fg/15 pt-28 pb-12 md:pt-36 md:pb-16">
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(200,169,81,0.10) 0%, transparent 70%)',
+                'none',
             }}
           />
           <div className="container mx-auto px-4 relative z-10 max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/40">
-              <Link href="/" className="hover:text-white/80 transition-colors">בית</Link>
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/65">
+              <Link href="/" className="hover:text-fg/85 transition-colors">בית</Link>
               <span className="mx-2">›</span>
-              <Link href="/guides" className="hover:text-white/80 transition-colors">מדריכים</Link>
+              <Link href="/guides" className="hover:text-fg/85 transition-colors">מדריכים</Link>
               <span className="mx-2">›</span>
-              <span aria-current="page" className="text-white/80">{guide.targetKeyword}</span>
+              <span aria-current="page" className="text-fg/85">{guide.targetKeyword}</span>
             </nav>
 
-            <div className="mb-3 flex items-center gap-3 text-xs text-white/40">
-              <span className="rounded-full border border-[#c8a951]/30 bg-[#c8a951]/10 px-3 py-1 font-semibold text-[#e8d48b] uppercase tracking-wider">
+            <div className="mb-3 flex items-center gap-3 text-xs text-fg/65">
+              <span className="rounded-full border border-mark/30 bg-accent/22 px-3 py-1 font-semibold text-mark">
                 {category.he}
               </span>
               <span>{guide.readingTimeMinutes} דק׳ קריאה</span>
@@ -267,11 +267,11 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
             </h1>
 
             {/* Speakable answer */}
-            <div className="rounded-2xl border border-[#c8a951]/25 bg-gradient-to-br from-[#c8a951]/[0.08] via-transparent to-[#c8a951]/[0.04] p-5">
-              <div className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[#c8a951]">
+            <div className="rounded-sm border border-mark/30 bg-gradient-to-br from-accent/18 via-transparent to-accent/12 p-5">
+              <div className="mb-2 text-xs font-bold text-mark">
                 תשובה מהירה
               </div>
-              <p data-speakable className="text-lg leading-relaxed text-white">
+              <p data-speakable className="text-lg leading-relaxed text-fg">
                 {guide.speakableAnswer}
               </p>
             </div>
@@ -282,34 +282,34 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
           {/* Table of contents */}
           <nav
             aria-label="תוכן עניינים"
-            className="mb-10 rounded-2xl border border-white/8 bg-white/[0.02] p-5"
+            className="mb-10 rounded-sm border border-fg/15 bg-fg/[0.03] p-5"
           >
-            <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#c8a951]">
+            <h2 className="mb-3 text-xs font-bold text-mark">
               תוכן עניינים
             </h2>
-            <ol className="list-decimal space-y-1.5 pr-5 text-white/70">
+            <ol className="list-decimal space-y-1.5 pr-5 text-fg/85">
               {guide.sections.map((s, i) => (
                 <li key={i}>
-                  <a href={`#section-${i + 1}`} className="hover:text-[#e8d48b] transition-colors">
+                  <a href={`#section-${i + 1}`} className="hover:text-fg transition-colors">
                     {s.heading}
                   </a>
                 </li>
               ))}
               {guide.howToSteps && (
                 <li>
-                  <a href="#howto" className="hover:text-[#e8d48b] transition-colors">
+                  <a href="#howto" className="hover:text-fg transition-colors">
                     שלבים מעשיים
                   </a>
                 </li>
               )}
               <li>
-                <a href="#faq" className="hover:text-[#e8d48b] transition-colors">
+                <a href="#faq" className="hover:text-fg transition-colors">
                   שאלות נפוצות
                 </a>
               </li>
               {guide.sources?.length ? (
                 <li>
-                  <a href="#sources" className="hover:text-[#e8d48b] transition-colors">
+                  <a href="#sources" className="hover:text-fg transition-colors">
                     מקורות
                   </a>
                 </li>
@@ -323,12 +323,12 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
               <section key={i} id={`section-${i + 1}`} className="scroll-mt-24">
                 {i === 2 && <GuideLeadForm category={guide.category} placement="mid" />}
                 <h2 className="mb-4 text-2xl md:text-3xl font-bold tracking-tight">{section.heading}</h2>
-                <div className="space-y-4 text-white/75 leading-relaxed">
+                <div className="space-y-4 text-fg/85 leading-relaxed">
                   {section.paragraphs.map((p, j) => (
                     <p key={j}><GuideText text={p} /></p>
                   ))}
                   {section.list && (
-                    <ul className="list-disc space-y-2 pr-6 marker:text-[#c8a951]">
+                    <ul className="list-disc space-y-2 pr-6 marker:text-mark">
                       {section.list.map((item, j) => (
                         <li key={j}><GuideText text={item} /></li>
                       ))}
@@ -344,9 +344,9 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
           {guide.howToSteps && (
             <section
               id="howto"
-              className="mt-14 scroll-mt-24 rounded-2xl border border-white/8 bg-white/[0.02] p-7"
+              className="mt-14 scroll-mt-24 rounded-sm border border-fg/15 bg-fg/[0.03] p-7"
             >
-              <p className="text-[#c8a951] text-xs font-bold uppercase tracking-[0.22em] mb-3">
+              <p className="text-mark text-xs font-bold mb-3">
                 Step by step
               </p>
               <h2 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">שלבים מעשיים</h2>
@@ -355,13 +355,13 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
                   <li key={i} className="flex gap-4">
                     <div
                       aria-hidden="true"
-                      className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#c8a951] to-[#e8d48b] font-bold text-[#070b1e] shadow-lg shadow-[#c8a951]/20"
+                      className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent font-bold text-ink shadow-lg shadow-transparent"
                     >
                       {i + 1}
                     </div>
                     <div className="flex-1">
-                      <h3 className="mb-1 text-lg font-semibold text-white">{step.name}</h3>
-                      <p className="text-white/65 leading-relaxed">{step.text}</p>
+                      <h3 className="mb-1 text-lg font-semibold text-fg">{step.name}</h3>
+                      <p className="text-fg/85 leading-relaxed">{step.text}</p>
                     </div>
                   </li>
                 ))}
@@ -371,7 +371,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
 
           {/* FAQ */}
           <section id="faq" className="mt-14 scroll-mt-24">
-            <p className="text-[#c8a951] text-xs font-bold uppercase tracking-[0.22em] mb-3">
+            <p className="text-mark text-xs font-bold mb-3">
               FAQ
             </p>
             <h2 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">שאלות נפוצות</h2>
@@ -379,18 +379,18 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
               {guide.faqs.map((faq, i) => (
                 <details
                   key={i}
-                  className="group rounded-2xl border border-white/8 bg-white/[0.02] p-5 open:border-[#c8a951]/30 open:bg-[#c8a951]/[0.04] transition-colors"
+                  className="group rounded-sm border border-fg/15 bg-fg/[0.03] p-5 open:border-mark/30 open:bg-accent/12 transition-colors"
                 >
-                  <summary className="flex cursor-pointer items-start justify-between gap-3 text-lg font-semibold text-white [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-start justify-between gap-3 text-lg font-semibold text-fg [&::-webkit-details-marker]:hidden">
                     <span>{faq.q}</span>
                     <span
                       aria-hidden="true"
-                      className="flex-shrink-0 text-[#c8a951] transition group-open:rotate-180"
+                      className="flex-shrink-0 text-mark transition group-open:rotate-180"
                     >
                       ⌄
                     </span>
                   </summary>
-                  <div className="mt-3 leading-relaxed text-white/70"><GuideText text={faq.a} /></div>
+                  <div className="mt-3 leading-relaxed text-fg/85"><GuideText text={faq.a} /></div>
                 </details>
               ))}
             </div>
@@ -411,7 +411,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
           {/* Related guides */}
           {relatedGuides.length > 0 && (
             <section className="mt-14">
-              <p className="text-[#c8a951] text-xs font-bold uppercase tracking-[0.22em] mb-3">
+              <p className="text-mark text-xs font-bold mb-3">
                 Related reads
               </p>
               <h2 className="mb-5 text-2xl md:text-3xl font-bold tracking-tight">מדריכים קשורים</h2>
@@ -420,12 +420,12 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
                   <Link
                     key={g.slug}
                     href={`/guides/${g.slug}`}
-                    className="group rounded-2xl border border-white/8 bg-white/[0.02] p-5 hover:border-[#c8a951]/30 hover:bg-[#c8a951]/[0.04] transition-all"
+                    className="group rounded-sm border border-fg/15 bg-fg/[0.03] p-5 hover:border-mark/30 hover:bg-accent/12 transition-all"
                   >
-                    <div className="mb-1 text-xs text-[#c8a951] uppercase tracking-wider font-semibold">
+                    <div className="mb-1 text-xs text-mark font-semibold">
                       {GUIDE_CATEGORIES[g.category].he}
                     </div>
-                    <div className="font-semibold text-white group-hover:text-[#e8d48b] transition-colors">
+                    <div className="font-semibold text-fg group-hover:text-fg transition-colors">
                       {g.h1}
                     </div>
                   </Link>

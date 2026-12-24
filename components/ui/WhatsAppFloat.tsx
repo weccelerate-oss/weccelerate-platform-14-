@@ -33,10 +33,10 @@ import {
 const initialState: FormState = { success: false, message: '' };
 
 const fieldBase =
-  'flex items-center gap-2 rounded-xl bg-white/[0.05] border px-3 py-2.5 sm:py-3 min-h-[44px] ' +
-  'focus-within:ring-2 focus-within:ring-[#c8a951]/40 focus-within:border-transparent';
+  'flex items-center gap-2 rounded-sm bg-fg/[0.04] border px-3 py-2.5 sm:py-3 min-h-[44px] ' +
+  'focus-within:ring-2 focus-within:ring-mark/40 focus-within:border-transparent';
 const inputBase =
-  'w-full min-w-0 bg-transparent text-white placeholder-white/35 text-base sm:text-[15px] focus:outline-none disabled:opacity-50';
+  'w-full min-w-0 bg-transparent text-fg placeholder-fg/65 text-base sm:text-[15px] focus:outline-none disabled:opacity-50';
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -155,9 +155,9 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
         aria-label={t('chrome.whatsapp.aria')}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="fixed bottom-6 left-6 z-[9998] w-14 h-14 rounded-full [body[data-sticky-bar]_&]:hidden md:[body[data-sticky-bar]_&]:flex bg-[#25D366] hover:bg-[#1ebe5b] text-white shadow-lg shadow-black/25 hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40"
+        className="fixed bottom-6 left-6 z-[9998] w-14 h-14 rounded-full [body[data-sticky-bar]_&]:hidden md:[body[data-sticky-bar]_&]:flex bg-[#25D366] hover:bg-[#1ebe5b] text-white shadow-lg shadow-ink/10 hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40"
       >
-        <WhatsAppIcon className="w-7 h-7 fill-white" />
+        <WhatsAppIcon className="w-7 h-7 fill-fg" />
       </button>
 
       {open && (
@@ -167,22 +167,22 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
           onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
         >
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" aria-hidden="true" />
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(360px_300px_at_50%_30%,rgba(200,169,81,0.12),transparent_70%)]" aria-hidden="true" />
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(360px_300px_at_50%_30%,rgba(255,196,46,0.12),transparent_70%)]" aria-hidden="true" />
 
           {/* Gold → green hairline frame around the card */}
-          <div className="relative w-full sm:max-w-[400px] p-px sm:rounded-[20px] bg-gradient-to-br from-[#e8d48b] via-[#c8a951]/20 to-[#25D366]/50 shadow-2xl">
+          <div className="relative w-full sm:max-w-[400px] p-px sm:rounded-sm bg-gradient-to-br from-accent via-fg/15 to-[#25D366]/50 shadow-2xl">
             <div
               ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="wa-gate-title"
-              className="relative bg-[#0d1321] sm:rounded-[19px] p-5 sm:p-6 max-h-[94dvh] overflow-y-auto overflow-x-hidden overscroll-contain"
+              className="relative bg-panel sm:rounded-sm p-5 sm:p-6 max-h-[94dvh] overflow-y-auto overflow-x-hidden overscroll-contain"
             >
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t('wa.gate.close')}
-                className="absolute top-3 end-3 w-9 h-9 flex items-center justify-center text-white/50 hover:text-white rounded-full hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="absolute top-3 end-3 w-9 h-9 flex items-center justify-center text-fg/75 hover:text-fg rounded-full hover:bg-fg/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-fg/40"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -190,15 +190,15 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
               {/* Header: eyebrow + headline, WhatsApp badge at the far end */}
               <div className="flex items-start justify-between gap-3 pe-8">
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[#c8a951] text-xs font-semibold tracking-[0.12em]">{t('wa.gate.eyebrow')}</span>
-                  <h2 id="wa-gate-title" className="text-white text-[22px] sm:text-[26px] font-black leading-[1.15] whitespace-pre-line text-balance">
+                  <span className="text-mark text-xs font-semibold">{t('wa.gate.eyebrow')}</span>
+                  <h2 id="wa-gate-title" className="text-fg text-[22px] sm:text-[26px] font-black leading-[1.15] whitespace-pre-line text-balance">
                     {state.success ? t('wa.gate.successTitle') : t('wa.gate.headline')}
                   </h2>
-                  <p className="text-white/55 text-sm leading-relaxed">
+                  <p className="text-fg/75 text-sm leading-relaxed">
                     {state.success ? (state.delivered ? t('wa.gate.success') : state.message) : t('wa.gate.sub')}
                   </p>
                 </div>
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-sm bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center flex-shrink-0">
                   <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 fill-[#25D366]" />
                 </div>
               </div>
@@ -211,7 +211,7 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackClick('click.whatsapp', { location: opts.location, gate: 'manual-open' })}
-                      className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#25D366] to-[#1ebe5b] hover:opacity-90 text-white font-extrabold py-[15px] px-6 rounded-xl transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/50"
+                      className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#25D366] to-[#1ebe5b] hover:opacity-90 text-white font-extrabold py-[15px] px-6 rounded-sm transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/50"
                     >
                       <MessageCircle className="w-5 h-5" aria-hidden="true" />
                       {t('wa.gate.open')}
@@ -224,24 +224,24 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                   <input type="hidden" name="message" value={needLabel ? `${t('wa.gate.need')} ${needLabel}` : ''} />
 
                   {!state.success && (hiddenError || (state.message && !state.errors)) && (
-                    <p className="text-red-300 text-sm flex items-center gap-2" role="alert">
+                    <p className="text-bad text-sm flex items-center gap-2" role="alert">
                       <AlertCircle className="w-4 h-4" aria-hidden="true" />{hiddenError || state.message}
                     </p>
                   )}
 
                   {/* What do you need: 2×2 icon tiles + "something else" */}
                   <fieldset className="flex flex-col gap-2">
-                    <legend className="text-white/70 text-[13px] font-medium mb-1.5 sm:mb-2">{t('wa.gate.need')}</legend>
+                    <legend className="text-fg/85 text-[13px] font-medium mb-1.5 sm:mb-2">{t('wa.gate.need')}</legend>
                     <div className="grid grid-cols-2 gap-2">
                       {tiles.map((n) => {
                         const selected = need === n.value;
                         return (
                           <label
                             key={n.value}
-                            className={`flex flex-row sm:flex-col items-center sm:items-start gap-2 px-3 py-2.5 sm:p-3 min-h-[44px] rounded-xl border cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-[#c8a951]/50 ${
+                            className={`flex flex-row sm:flex-col items-center sm:items-start gap-2 px-3 py-2.5 sm:p-3 min-h-[44px] rounded-sm border cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-mark/50 ${
                               selected
-                                ? 'border-[#c8a951] bg-[#c8a951]/10 text-white'
-                                : 'border-white/10 bg-white/[0.03] text-white/85 hover:bg-white/[0.06]'
+                                ? 'border-mark bg-accent/22 text-fg'
+                                : 'border-fg/15 bg-fg/[0.03] text-fg/85 hover:bg-fg/[0.05]'
                             }`}
                           >
                             <input
@@ -253,7 +253,7 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                               disabled={isPending}
                               className="sr-only"
                             />
-                            <NeedIcon need={n.value} className={`w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 ${selected ? 'text-[#e8d48b]' : 'text-white/70'}`} />
+                            <NeedIcon need={n.value} className={`w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 ${selected ? 'text-mark' : 'text-fg/85'}`} />
                             <span className={`text-[13px] sm:text-sm leading-tight ${selected ? 'font-semibold' : 'font-medium'}`}>{isEn ? n.en : n.he}</span>
                           </label>
                         );
@@ -261,8 +261,8 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                     </div>
                     {other && (
                       <label
-                        className={`flex items-center gap-2 px-3 py-2 sm:py-2.5 min-h-[40px] rounded-xl border border-dashed cursor-pointer text-[13px] transition-colors focus-within:ring-2 focus-within:ring-[#c8a951]/50 ${
-                          need === 'other' ? 'border-[#c8a951] bg-[#c8a951]/10 text-white' : 'border-white/15 text-white/60 hover:bg-white/[0.04]'
+                        className={`flex items-center gap-2 px-3 py-2 sm:py-2.5 min-h-[40px] rounded-sm border border-dashed cursor-pointer text-[13px] transition-colors focus-within:ring-2 focus-within:ring-mark/50 ${
+                          need === 'other' ? 'border-mark bg-accent/22 text-fg' : 'border-fg/30 text-fg/75 hover:bg-fg/[0.03]'
                         }`}
                       >
                         <input
@@ -284,8 +284,8 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label htmlFor="wa-name" className="sr-only">{t('contact.form.name')}</label>
-                      <div className={`${fieldBase} ${err('name') ? 'border-red-500' : 'border-white/[0.08]'}`}>
-                        <User className="w-4 h-4 text-white/40 flex-shrink-0" aria-hidden="true" />
+                      <div className={`${fieldBase} ${err('name') ? 'border-red-500' : 'border-fg/15'}`}>
+                        <User className="w-4 h-4 text-fg/65 flex-shrink-0" aria-hidden="true" />
                         <input
                           ref={firstFieldRef}
                           id="wa-name"
@@ -301,12 +301,12 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                           className={inputBase}
                         />
                       </div>
-                      {err('name') && <p className="mt-1 text-xs text-red-400" role="alert">{err('name')}</p>}
+                      {err('name') && <p className="mt-1 text-xs text-bad" role="alert">{err('name')}</p>}
                     </div>
                     <div>
                       <label htmlFor="wa-phone" className="sr-only">{t('contact.form.phone')}</label>
-                      <div className={`${fieldBase} ${err('phone') ? 'border-red-500' : 'border-white/[0.08]'}`}>
-                        <Phone className="w-4 h-4 text-white/40 flex-shrink-0" aria-hidden="true" />
+                      <div className={`${fieldBase} ${err('phone') ? 'border-red-500' : 'border-fg/15'}`}>
+                        <Phone className="w-4 h-4 text-fg/65 flex-shrink-0" aria-hidden="true" />
                         <input
                           id="wa-phone"
                           name="phone"
@@ -321,12 +321,12 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                           className={`${inputBase} text-start`}
                         />
                       </div>
-                      {err('phone') && <p className="mt-1 text-xs text-red-400" role="alert">{err('phone')}</p>}
+                      {err('phone') && <p className="mt-1 text-xs text-bad" role="alert">{err('phone')}</p>}
                     </div>
                     <div className="col-span-2">
                       <label htmlFor="wa-email" className="sr-only">{t('contact.form.email')}</label>
-                      <div className={`${fieldBase} py-2.5 ${err('email') ? 'border-red-500' : 'border-white/[0.08]'}`}>
-                        <Mail className="w-4 h-4 text-white/40 flex-shrink-0" aria-hidden="true" />
+                      <div className={`${fieldBase} py-2.5 ${err('email') ? 'border-red-500' : 'border-fg/15'}`}>
+                        <Mail className="w-4 h-4 text-fg/65 flex-shrink-0" aria-hidden="true" />
                         <input
                           id="wa-email"
                           name="email"
@@ -339,7 +339,7 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                           className={`${inputBase} text-start sm:text-sm`}
                         />
                       </div>
-                      {err('email') && <p className="mt-1 text-xs text-red-400" role="alert">{err('email')}</p>}
+                      {err('email') && <p className="mt-1 text-xs text-bad" role="alert">{err('email')}</p>}
                     </div>
                   </div>
 
@@ -347,7 +347,7 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                     <button
                       type="submit"
                       disabled={isPending}
-                      className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#25D366] to-[#1ebe5b] hover:opacity-90 text-white font-extrabold text-base py-3.5 sm:py-[15px] px-6 rounded-xl transition-opacity disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/50"
+                      className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#25D366] to-[#1ebe5b] hover:opacity-90 text-white font-extrabold text-base py-3.5 sm:py-[15px] px-6 rounded-sm transition-opacity disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/50"
                     >
                       {isPending ? (
                         <><Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />{t('contact.form.sending')}</>
@@ -355,7 +355,7 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
                         <>{t('wa.gate.submit')}<ArrowLeft className={`w-[18px] h-[18px] ${dir === 'rtl' ? '' : 'rotate-180'}`} aria-hidden="true" /></>
                       )}
                     </button>
-                    <p className="text-center text-[12px] text-white/40 leading-relaxed">{t('wa.gate.privacy')}</p>
+                    <p className="text-center text-[12px] text-fg/65 leading-relaxed">{t('wa.gate.privacy')}</p>
                   </div>
                 </form>
               )}

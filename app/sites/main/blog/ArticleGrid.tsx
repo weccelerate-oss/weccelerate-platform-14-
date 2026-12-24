@@ -34,11 +34,11 @@ function useCategoryFilters() {
 }
 
 const categoryAccent: Record<string, { bg: string; text: string; border: string; bar: string }> = {
-  press: { bg: 'bg-[#c8a951]/15', text: 'text-[#c8a951]', border: 'border-[#c8a951]/25', bar: 'bg-[#c8a951]' },
-  announcement: { bg: 'bg-blue-500/15', text: 'text-blue-400', border: 'border-blue-500/25', bar: 'bg-blue-500' },
-  partnership: { bg: 'bg-emerald-500/15', text: 'text-emerald-400', border: 'border-emerald-500/25', bar: 'bg-emerald-500' },
-  opinion: { bg: 'bg-purple-500/15', text: 'text-purple-400', border: 'border-purple-500/25', bar: 'bg-purple-500' },
-  profile: { bg: 'bg-white/[0.05]', text: 'text-white/50', border: 'border-white/[0.08]', bar: 'bg-white/20' },
+  press: { bg: 'bg-accent/33', text: 'text-mark', border: 'border-mark/30', bar: 'bg-accent' },
+  announcement: { bg: 'bg-blue-500/15', text: 'text-mark', border: 'border-blue-500/25', bar: 'bg-blue-500' },
+  partnership: { bg: 'bg-emerald-500/15', text: 'text-good', border: 'border-emerald-500/25', bar: 'bg-emerald-500' },
+  opinion: { bg: 'bg-purple-500/15', text: 'text-mark', border: 'border-purple-500/25', bar: 'bg-purple-500' },
+  profile: { bg: 'bg-fg/[0.04]', text: 'text-fg/75', border: 'border-fg/15', bar: 'bg-fg/20' },
 };
 
 function useFormatDate() {
@@ -92,13 +92,13 @@ export function ArticleGrid({ articles }: { articles: ArticleItem[] }) {
               onClick={() => setActiveFilter(key)}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                 activeFilter === key
-                  ? 'bg-[#c8a951] text-[#070b1e]'
-                  : 'bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white border border-white/[0.06]'
+                  ? 'bg-accent text-ink'
+                  : 'bg-fg/[0.04] text-fg/75 hover:bg-fg/10 hover:text-fg border border-fg/15'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
               {label}
-              <span className={`text-xs ${activeFilter === key ? 'text-[#070b1e]/60' : 'text-white/30'}`}>
+              <span className={`text-xs ${activeFilter === key ? 'text-ink/75' : 'text-fg/65'}`}>
                 {count}
               </span>
             </button>
@@ -108,7 +108,7 @@ export function ArticleGrid({ articles }: { articles: ArticleItem[] }) {
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <p className="text-center text-white/40 py-20">{t('blog.empty')}</p>
+        <p className="text-center text-fg/65 py-20">{t('blog.empty')}</p>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((article) => (
@@ -141,21 +141,20 @@ function ArticleCard({ article }: { article: ArticleItem }) {
   return (
     <Wrapper
       {...wrapperProps}
-      className={`group block bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300 ${
+      className={`group block bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300 ${
         article.link ? 'cursor-pointer' : ''
       }`}
     >
       {/* Article Image */}
       {article.imageUrl ? (
-        <div className="relative aspect-[16/9] overflow-hidden bg-[#0a0f1e]">
+        <div className="relative aspect-[16/9] overflow-hidden bg-page">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={article.imageUrl}
             alt={article.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-transparent to-transparent opacity-50" />
+          />
 
           {/* Source badge on image */}
           {article.source && (
@@ -175,7 +174,7 @@ function ArticleCard({ article }: { article: ArticleItem }) {
         {/* Header: category badge + pinned */}
         <div className="flex items-center gap-2 mb-4">
           <span
-            className={`inline-flex items-center gap-1.5 ${accent.bg} ${accent.text} ${accent.border} border text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full`}
+            className={`inline-flex items-center gap-1.5 ${accent.bg} ${accent.text} ${accent.border} border text-[10px] font-bold px-2.5 py-1 rounded-full`}
           >
             <CatIcon className="w-3 h-3" />
             {catInfo.label}
@@ -183,13 +182,13 @@ function ArticleCard({ article }: { article: ArticleItem }) {
 
           {/* Source badge (when no image) */}
           {!article.imageUrl && article.source && (
-            <span className="inline-flex items-center gap-1 text-white/30 text-[10px] font-bold">
+            <span className="inline-flex items-center gap-1 text-fg/65 text-[10px] font-bold">
               {article.source}
             </span>
           )}
 
           {article.isPinned && (
-            <span className="inline-flex items-center gap-1 text-[#c8a951] text-[10px] font-bold">
+            <span className="inline-flex items-center gap-1 text-mark text-[10px] font-bold">
               <Pin className="w-3 h-3" />
               {t('blog.pinned')}
             </span>
@@ -197,24 +196,24 @@ function ArticleCard({ article }: { article: ArticleItem }) {
         </div>
 
         {/* Title */}
-        <h3 className="text-white font-semibold text-base mb-3 line-clamp-3 group-hover:text-[#c8a951] transition-colors">
+        <h3 className="text-fg font-semibold text-base mb-3 line-clamp-3 group-hover:text-mark transition-colors">
           {article.title}
         </h3>
 
         {/* Excerpt */}
         {article.excerpt && (
-          <p className="text-white/40 text-sm line-clamp-3 mb-4 leading-relaxed">
+          <p className="text-fg/65 text-sm line-clamp-3 mb-4 leading-relaxed">
             {article.excerpt}
           </p>
         )}
 
         {/* Footer */}
-        <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/[0.06]">
-          <time className="text-white/25 text-xs" dateTime={new Date(article.publishAt).toISOString()}>
+        <div className="flex items-center justify-between mt-auto pt-4 border-t border-fg/15">
+          <time className="text-fg/65 text-xs" dateTime={new Date(article.publishAt).toISOString()}>
             {formatDate(article.publishAt)}
           </time>
           {article.link && (
-            <span className="flex items-center gap-1.5 text-[#c8a951] text-xs font-medium group-hover:gap-2 transition-all">
+            <span className="flex items-center gap-1.5 text-mark text-xs font-medium group-hover:gap-2 transition-all">
               {t('blog.readMore')}
               <ExternalLink className="w-3.5 h-3.5" />
             </span>

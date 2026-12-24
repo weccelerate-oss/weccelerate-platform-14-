@@ -118,9 +118,9 @@ export default function TrackerScreen({
   return (
     <div>
       {readOnly && (
-        <div className="mb-5 flex items-center gap-2.5 rounded-2xl border border-[#c8a951]/25 bg-[#c8a951]/[0.06] px-4 py-3 print:hidden">
-          <Eye className="w-4 h-4 text-[#c8a951]" />
-          <span className="text-[13px] text-white/75">
+        <div className="mb-5 flex items-center gap-2.5 rounded-sm border border-mark/30 bg-accent/13 px-4 py-3 print:hidden">
+          <Eye className="w-4 h-4 text-mark" />
+          <span className="text-[13px] text-fg/85">
             צפייה בלבד — הנתונים של {ownerName || 'היזם'}
           </span>
         </div>
@@ -148,14 +148,14 @@ export default function TrackerScreen({
       />
 
       {state.rows.length === 0 ? (
-        <div className="rounded-3xl border border-white/[0.08] bg-white/[0.02] py-16 text-center">
-          <p className="text-white/50 mb-5">{definition.emptyHint}</p>
+        <div className="rounded-sm border border-fg/15 bg-fg/[0.03] py-16 text-center">
+          <p className="text-fg/75 mb-5">{definition.emptyHint}</p>
           {!readOnly && (
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handleAdd}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#c8a951] to-[#e8d48b] px-5 py-2.5 text-[13px] font-bold text-[#1d1704] hover:brightness-105 transition"
+                className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-l from-accent to-accent px-5 py-2.5 text-[13px] font-bold text-ink hover:brightness-105 transition"
               >
                 <Plus className="w-4 h-4" />
                 {definition.addLabel}
@@ -163,7 +163,7 @@ export default function TrackerScreen({
               <button
                 type="button"
                 onClick={() => setImportOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] px-5 py-2.5 text-[13px] font-semibold text-white/70 hover:border-[#c8a951]/40 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-sm border border-fg/15 px-5 py-2.5 text-[13px] font-semibold text-fg/85 hover:border-mark/40 hover:text-fg transition-colors"
               >
                 <Upload className="w-4 h-4" />
                 ייבוא מאקסל
@@ -184,7 +184,7 @@ export default function TrackerScreen({
       )}
 
       {search && visibleRows.length === 0 && state.rows.length > 0 && (
-        <p className="mt-5 text-center text-[13px] text-white/40">לא נמצאו תוצאות ל&quot;{search}&quot;</p>
+        <p className="mt-5 text-center text-[13px] text-fg/65">לא נמצאו תוצאות ל&quot;{search}&quot;</p>
       )}
 
       {/* Undo strip — what makes the soft delete visible to the founder. */}
@@ -194,15 +194,15 @@ export default function TrackerScreen({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-3 rounded-xl border border-white/[0.12] bg-[#0b1024] px-4 py-3 shadow-2xl print:hidden"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-3 rounded-sm border border-fg/15 bg-page px-4 py-3 shadow-2xl print:hidden"
           >
-            <span className="text-[13px] text-white/70">
+            <span className="text-[13px] text-fg/85">
               „{state.pendingUndo.label}” נמחקה
             </span>
             <button
               type="button"
               onClick={state.undoDelete}
-              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#e8d48b] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-mark hover:underline"
             >
               <Undo2 className="w-3.5 h-3.5" />
               בטל

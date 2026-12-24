@@ -165,8 +165,8 @@ const COLOR_HEX: Record<string, string> = {
 const COLOR_MAP: Record<string, { bg: string; glassChip: string; text: string; border: string; light: string; progress: string; ring: string; gradient: string }> = {
   blue: {
     bg: 'bg-blue-500',
-    glassChip: 'bg-blue-400/15 border border-blue-300/35 text-blue-300 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_4px_14px_-4px_rgba(96,165,250,.5)]',
-    text: 'text-blue-400',
+    glassChip: 'bg-blue-400/15 border border-blue-300/35 text-blue-700 backdrop-blur-md',
+    text: 'text-mark',
     border: 'border-blue-200',
     light: 'bg-blue-500/10',
     progress: 'bg-blue-500',
@@ -175,8 +175,8 @@ const COLOR_MAP: Record<string, { bg: string; glassChip: string; text: string; b
   },
   emerald: {
     bg: 'bg-emerald-500',
-    glassChip: 'bg-emerald-400/15 border border-emerald-300/35 text-emerald-300 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_4px_14px_-4px_rgba(52,211,153,.5)]',
-    text: 'text-emerald-400',
+    glassChip: 'bg-emerald-400/15 border border-emerald-300/35 text-good backdrop-blur-md',
+    text: 'text-good',
     border: 'border-emerald-200',
     light: 'bg-emerald-500/10',
     progress: 'bg-emerald-500',
@@ -185,8 +185,8 @@ const COLOR_MAP: Record<string, { bg: string; glassChip: string; text: string; b
   },
   violet: {
     bg: 'bg-violet-500',
-    glassChip: 'bg-violet-400/15 border border-violet-300/35 text-violet-300 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_4px_14px_-4px_rgba(167,139,250,.5)]',
-    text: 'text-violet-400',
+    glassChip: 'bg-violet-400/15 border border-violet-300/35 text-violet-700 backdrop-blur-md',
+    text: 'text-violet-700',
     border: 'border-violet-200',
     light: 'bg-violet-500/10',
     progress: 'bg-violet-500',
@@ -195,8 +195,8 @@ const COLOR_MAP: Record<string, { bg: string; glassChip: string; text: string; b
   },
   amber: {
     bg: 'bg-amber-500',
-    glassChip: 'bg-amber-400/15 border border-amber-300/35 text-amber-300 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_4px_14px_-4px_rgba(251,191,36,.5)]',
-    text: 'text-amber-400',
+    glassChip: 'bg-amber-400/15 border border-amber-300/35 text-amber-700 backdrop-blur-md',
+    text: 'text-amber-700',
     border: 'border-amber-200',
     light: 'bg-amber-500/10',
     progress: 'bg-amber-500',
@@ -593,11 +593,7 @@ export function LearningContent({ user, catalog, initialProgress }: LearningCont
   return (
     <div>
       {/* Header — personalized greeting, decorative orbs, headline stats */}
-      <div className="relative border-b border-white/[0.04] overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="/images/portal/learning-hero.png" alt="" className="w-full h-full object-cover opacity-40" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070b1e]/55 to-[#070b1e]" />
-        </div>
+      <div className="relative border-b-[1.5px] border-ink bg-accent overflow-hidden">
 
         {/* Slow drifting orbs — premium ambient motion. Each orb circles its
             origin on its own period so they never sync up and feel mechanical. */}
@@ -610,7 +606,7 @@ export function LearningContent({ user, catalog, initialProgress }: LearningCont
             x: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
             y: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
           }}
-          className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-[#c8a951]/25 blur-3xl pointer-events-none"
+          className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-accent/55 blur-3xl pointer-events-none"
         />
         <motion.div
           aria-hidden
@@ -645,16 +641,16 @@ export function LearningContent({ user, catalog, initialProgress }: LearningCont
           >
             <div className="relative flex-shrink-0">
               {/* Halo */}
-              <div className="absolute inset-0 bg-[#c8a951]/40 blur-xl rounded-2xl" aria-hidden />
-              <div className="relative p-3 bg-gradient-to-br from-[#e8d48b] to-[#c8a951] rounded-2xl text-[#070b1e] shadow-lg">
+              <div className="absolute inset-0 bg-accent/88 blur-xl rounded-sm" aria-hidden />
+              <div className="relative p-3 bg-gradient-to-br from-accent to-accent rounded-sm text-ink shadow-lg">
                 <GraduationCap className="w-7 h-7" />
               </div>
             </div>
             <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-medium text-[#c8a951] uppercase tracking-wider">
+              <p className="text-xs sm:text-sm font-medium text-mark">
                 {hebrewGreeting()}, {user.name}
               </p>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5">
+              <h1 className="text-2xl sm:text-3xl font-bold text-fg leading-tight mt-0.5">
                 {completedCount === 0
                   ? 'מסע הלמידה שלך מתחיל כאן'
                   : completedCount === totalLessons
@@ -778,7 +774,7 @@ export function LearningContent({ user, catalog, initialProgress }: LearningCont
             exit={{ opacity: 0, y: 20 }}
             role="alert"
             onClick={() => setSchemaHint(null)}
-            className="fixed bottom-4 right-4 z-50 max-w-sm p-4 rounded-xl bg-red-900/90 text-white text-sm shadow-2xl border border-red-500/40 cursor-pointer"
+            className="fixed bottom-4 right-4 z-50 max-w-sm p-4 rounded-sm bg-red-900/90 text-fg text-sm shadow-2xl border border-red-500/40 cursor-pointer"
           >
             <div className="flex items-start gap-2">
               <X className="w-4 h-4 flex-shrink-0 mt-0.5" />
@@ -796,9 +792,9 @@ export function LearningContent({ user, catalog, initialProgress }: LearningCont
 // =============================================================================
 
 const STAT_ACCENTS: Record<string, { ring: string; text: string; iconBg: string }> = {
-  emerald: { ring: 'ring-emerald-400/20', text: 'text-emerald-300', iconBg: 'bg-emerald-500/15' },
-  blue: { ring: 'ring-blue-400/20', text: 'text-blue-300', iconBg: 'bg-blue-500/15' },
-  amber: { ring: 'ring-amber-400/20', text: 'text-amber-300', iconBg: 'bg-amber-500/15' },
+  emerald: { ring: 'ring-emerald-400/20', text: 'text-good', iconBg: 'bg-emerald-500/15' },
+  blue: { ring: 'ring-blue-400/20', text: 'text-blue-700', iconBg: 'bg-blue-500/15' },
+  amber: { ring: 'ring-amber-400/20', text: 'text-amber-700', iconBg: 'bg-amber-500/15' },
 };
 
 /**
@@ -840,19 +836,19 @@ function StatChip({
   return (
     <div
       className={cn(
-        'flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl',
-        'bg-white/[0.03] backdrop-blur-md ring-1',
+        'flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-sm',
+        'bg-fg/[0.03] backdrop-blur-md ring-1',
         a.ring,
       )}
     >
-      <div className={cn('p-1.5 sm:p-2 rounded-lg flex-shrink-0', a.iconBg, a.text)}>
+      <div className={cn('p-1.5 sm:p-2 rounded-sm flex-shrink-0', a.iconBg, a.text)}>
         {icon}
       </div>
       <div className="min-w-0">
         <p className={cn('text-sm sm:text-base font-bold leading-none truncate', a.text)}>
           {numericValue !== undefined ? <AnimatedNumber value={numericValue} /> : value}
         </p>
-        <p className="text-[10px] sm:text-xs text-white/50 mt-0.5 truncate">{label}</p>
+        <p className="text-[10px] sm:text-xs text-fg/75 mt-0.5 truncate">{label}</p>
       </div>
     </div>
   );
@@ -872,28 +868,28 @@ function OverallProgress({
   progressPercent: number;
 }) {
   return (
-    <div className="bg-white/[0.03] backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/[0.08]">
+    <div className="bg-fg/[0.03] backdrop-blur-md rounded-sm p-4 sm:p-5 border border-fg/15">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-[#c8a951]" />
-          <span className="font-semibold text-white/90">ההתקדמות שלך</span>
+          <Trophy className="w-5 h-5 text-mark" />
+          <span className="font-semibold text-fg">ההתקדמות שלך</span>
         </div>
-        <span className="text-sm font-medium text-white/50">
+        <span className="text-sm font-medium text-fg/75">
           {completedCount} מתוך {totalLessons} שיעורים
         </span>
       </div>
-      <div className="w-full h-3 bg-white/[0.06] rounded-full overflow-hidden">
+      <div className="w-full h-3 bg-fg/[0.05] rounded-full overflow-hidden">
         <motion.div
-          className="h-full bg-gradient-to-l from-[#e8d48b] to-[#c8a951] rounded-full"
+          className="h-full bg-gradient-to-l from-accent to-accent rounded-full"
           initial={{ width: 0 }}
           animate={{ width: `${progressPercent}%` }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
         />
       </div>
       <div className="flex items-center justify-between mt-2">
-        <span className="text-xs text-white/40">
+        <span className="text-xs text-fg/65">
           {progressPercent === 100 ? (
-            <span className="flex items-center gap-1 text-emerald-400 font-medium">
+            <span className="flex items-center gap-1 text-good font-medium">
               <Sparkles className="w-3.5 h-3.5" />
               כל הכבוד! סיימת את כל השיעורים
             </span>
@@ -903,7 +899,7 @@ function OverallProgress({
             'בוא נתחיל ללמוד'
           )}
         </span>
-        <span className="text-sm font-bold text-[#c8a951]">{progressPercent}%</span>
+        <span className="text-sm font-bold text-mark">{progressPercent}%</span>
       </div>
     </div>
   );
@@ -929,7 +925,7 @@ function ContinueCard({
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="relative overflow-hidden rounded-3xl border border-white/[0.08] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)]"
+      className="relative overflow-hidden rounded-sm border border-fg/15"
     >
       {/* Cinematic background: blurred lesson thumbnail + heavy gradient */}
       <div className="absolute inset-0">
@@ -948,7 +944,7 @@ function ContinueCard({
           className="w-full h-full object-cover scale-110 blur-md opacity-60"
         />
         {/* Dark wash so text is always readable */}
-        <div className="absolute inset-0 bg-gradient-to-l from-[#0a0f24] via-[#0a0f24]/85 to-[#0a0f24]/40" />
+        <div className="absolute inset-0 bg-gradient-to-l from-page via-page/85 to-page/40" />
         <div className={cn('absolute inset-0 bg-gradient-to-tr opacity-50', colors.gradient)} />
       </div>
 
@@ -958,14 +954,14 @@ function ContinueCard({
         initial={{ opacity: 0 }}
         animate={{ opacity: [0.3, 0.6, 0.3] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[#c8a951]/20 blur-3xl pointer-events-none"
+        className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-accent/44 blur-3xl pointer-events-none"
       />
 
       <div className="relative flex flex-col sm:flex-row-reverse gap-5 sm:gap-7 p-5 sm:p-7 min-h-[200px] sm:min-h-[260px]">
         {/* Sharp foreground thumbnail */}
         <button
           onClick={onResume}
-          className="group relative flex-shrink-0 w-full sm:w-72 aspect-video rounded-2xl overflow-hidden bg-black/40 ring-1 ring-white/15 hover:ring-white/40 shadow-2xl transition-all hover:scale-[1.02]"
+          className="group relative flex-shrink-0 w-full sm:w-72 aspect-video rounded-sm overflow-hidden bg-black/40 ring-1 ring-white/15 hover:ring-white/40 shadow-2xl transition-all hover:scale-[1.02]"
           aria-label={`המשך לצפות: ${entry.lesson.title}`}
         >
           <img
@@ -987,7 +983,7 @@ function ContinueCard({
               initial={{ scale: 0.95, opacity: 0.85 }}
               animate={{ scale: [0.95, 1.05, 0.95], opacity: [0.85, 1, 0.85] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-              className="grid place-items-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-[#070b1e] shadow-2xl"
+              className="grid place-items-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-ink shadow-2xl"
             >
               <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ms-1" />
             </motion.span>
@@ -1000,10 +996,10 @@ function ContinueCard({
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-[#c8a951]/15 border border-[#c8a951]/30 mb-3"
+            className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-accent/33 border border-mark/30 mb-3"
           >
-            <RotateCcw className="w-3 h-3 text-[#e8d48b]" />
-            <span className="text-[11px] font-semibold text-[#e8d48b] uppercase tracking-wider">
+            <RotateCcw className="w-3 h-3 text-mark" />
+            <span className="text-[11px] font-semibold text-mark">
               המשך מהמקום שעצרת
             </span>
           </motion.div>
@@ -1012,7 +1008,7 @@ function ContinueCard({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18, duration: 0.5 }}
-            className="text-2xl sm:text-3xl font-bold text-white leading-tight line-clamp-2"
+            className="text-2xl sm:text-3xl font-bold text-fg leading-tight line-clamp-2"
           >
             {entry.lesson.title}
           </motion.h2>
@@ -1021,7 +1017,7 @@ function ContinueCard({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.24, duration: 0.5 }}
-            className="text-sm text-white/60 mt-2 line-clamp-2"
+            className="text-sm text-fg/75 mt-2 line-clamp-2"
           >
             {entry.lesson.description}
           </motion.p>
@@ -1035,17 +1031,17 @@ function ContinueCard({
             <button
               onClick={onResume}
               className={cn(
-                'flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-bold transition-all',
-                'bg-gradient-to-l from-[#e8d48b] to-[#c8a951] text-[#070b1e]',
-                'shadow-[0_8px_24px_rgba(200,169,81,0.35)]',
-                'hover:brightness-110 hover:shadow-[0_8px_28px_rgba(200,169,81,0.5)] hover:-translate-y-0.5',
+                'flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-sm text-sm sm:text-base font-bold transition-all',
+                'bg-gradient-to-l from-accent to-accent text-ink',
+                '',
+                'hover:brightness-110 hover:-translate-y-0.5',
                 'active:translate-y-0',
               )}
             >
               <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
               המשך לצפות
             </button>
-            <span className="text-xs text-white/40 truncate">
+            <span className="text-xs text-fg/65 truncate">
               {entry.category.name} · {entry.subcategory.name}
             </span>
           </motion.div>
@@ -1069,8 +1065,8 @@ function RecentlyWatchedStrip({
   return (
     <div>
       <div className="flex items-center gap-2 mb-2 px-1">
-        <History className="w-4 h-4 text-white/40" />
-        <span className="text-xs font-medium text-white/50 uppercase tracking-wider">
+        <History className="w-4 h-4 text-fg/65" />
+        <span className="text-xs font-medium text-fg/75">
           צפית לאחרונה
         </span>
       </div>
@@ -1082,25 +1078,25 @@ function RecentlyWatchedStrip({
             onClick={() => onOpen(entry.lesson.slug)}
             className={cn(
               'group flex-shrink-0 flex items-center gap-2 max-w-[240px] sm:max-w-none',
-              'px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] hover:border-white/[0.12] transition',
+              'px-3 py-2 rounded-sm bg-fg/[0.03] hover:bg-fg/[0.05] border border-fg/15 hover:border-fg/15 transition',
             )}
           >
-            <div className="relative flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden bg-black/40">
+            <div className="relative flex-shrink-0 w-10 h-10 rounded-sm overflow-hidden bg-black/40">
               <img
                 src={`https://i.ytimg.com/vi/${entry.lesson.youtubeId}/default.jpg`}
                 alt=""
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-black/30 grid place-items-center opacity-0 group-hover:opacity-100 transition">
-                <Play className="w-3.5 h-3.5 text-white fill-current" />
+                <Play className="w-3.5 h-3.5 text-fg fill-current" />
               </div>
             </div>
             <div className="min-w-0 text-right">
-              <p className="text-xs font-medium text-white/80 truncate max-w-[150px] sm:max-w-[200px]">
+              <p className="text-xs font-medium text-fg/85 truncate max-w-[150px] sm:max-w-[200px]">
                 {entry.lesson.title}
               </p>
               {progress.completed && (
-                <p className="text-[10px] text-emerald-400 font-medium">הושלם</p>
+                <p className="text-[10px] text-good font-medium">הושלם</p>
               )}
             </div>
           </button>
@@ -1131,10 +1127,10 @@ function CategoryQuickJump({
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
       <div className="flex items-center gap-2 mb-2.5 px-1">
-        <span className="text-[10px] font-semibold text-white/40 uppercase tracking-wider">
+        <span className="text-[10px] font-semibold text-fg/65">
           ניווט מהיר
         </span>
-        <div className="flex-1 h-px bg-gradient-to-l from-white/10 to-transparent" />
+        <div className="flex-1 h-px bg-gradient-to-l from-fg/10 to-transparent" />
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
         {categories.map((cat, i) => {
@@ -1151,19 +1147,19 @@ function CategoryQuickJump({
               transition={{ delay: 0.04 * i, duration: 0.4 }}
               onClick={() => handleJump(cat.slug)}
               className={cn(
-                'group flex-shrink-0 flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl',
-                'bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/[0.15]',
+                'group flex-shrink-0 flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-sm',
+                'bg-fg/[0.03] hover:bg-fg/[0.06] border border-fg/15 hover:border-fg/30',
                 'transition-all',
               )}
             >
-              <div className={cn('p-1.5 rounded-lg', colors.glassChip)}>
+              <div className={cn('p-1.5 rounded-sm', colors.glassChip)}>
                 {ICON_MAP[cat.icon] ?? <BookOpen className="w-4 h-4" />}
               </div>
               <div className="text-right">
-                <p className="text-xs font-semibold text-white/90 leading-tight whitespace-nowrap">
+                <p className="text-xs font-semibold text-fg leading-tight whitespace-nowrap">
                   {cat.name}
                 </p>
-                <p className="text-[10px] text-white/40 leading-tight mt-0.5 tabular-nums">
+                <p className="text-[10px] text-fg/65 leading-tight mt-0.5 tabular-nums">
                   {completed}/{total} · {percent}%
                 </p>
               </div>
@@ -1183,7 +1179,7 @@ function CircularProgress({
   percent,
   size = 64,
   stroke = 3,
-  color = '#c8a951',
+  color = '#ffc42e',
   className,
 }: {
   percent: number;
@@ -1209,7 +1205,7 @@ function CircularProgress({
         cy={size / 2}
         r={radius}
         fill="none"
-        stroke="rgba(255,255,255,0.08)"
+        stroke="rgba(16,24,43,0.18)"
         strokeWidth={stroke}
       />
       <motion.circle
@@ -1269,19 +1265,19 @@ function CategoryCard({
       transition={{ delay: index * 0.1 }}
       whileHover={{ y: -2 }}
       className={cn(
-        'bg-white/[0.03] backdrop-blur-md rounded-2xl border border-white/[0.08] overflow-hidden',
-        'shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-300',
-        'hover:border-white/[0.16] hover:shadow-[0_12px_40px_rgba(0,0,0,0.45)] scroll-mt-20',
+        'bg-fg/[0.03] backdrop-blur-md rounded-sm border border-fg/15 overflow-hidden',
+        ' transition-all duration-300',
+        'hover:border-fg/30 scroll-mt-20',
       )}
     >
       <button
         onClick={() => onToggleCategory(category.slug)}
-        className="w-full flex items-center gap-4 p-5 sm:p-6 hover:bg-white/[0.02] transition-colors text-right relative overflow-hidden"
+        className="w-full flex items-center gap-4 p-5 sm:p-6 hover:bg-fg/[0.03] transition-colors text-right relative overflow-hidden"
       >
         {category.image && (
           <div className="absolute inset-0 pointer-events-none">
             <img src={category.image} alt="" className="w-full h-full object-cover opacity-[0.06]" />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent to-[#0d1321]/80" />
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent to-panel/80" />
           </div>
         )}
         {/* Icon framed by an animated circular progress ring + soft glow halo */}
@@ -1290,44 +1286,44 @@ function CategoryCard({
             percent={categoryPercent}
             size={68}
             stroke={3}
-            color={COLOR_HEX[category.color] ?? '#c8a951'}
+            color={COLOR_HEX[category.color] ?? '#ffc42e'}
             className="absolute inset-0 hidden sm:block"
           />
           <CircularProgress
             percent={categoryPercent}
             size={64}
             stroke={3}
-            color={COLOR_HEX[category.color] ?? '#c8a951'}
+            color={COLOR_HEX[category.color] ?? '#ffc42e'}
             className="absolute inset-0 sm:hidden"
           />
           <div className={cn('absolute inset-2 rounded-full blur-md opacity-50', colors.light)} aria-hidden />
-          <div className={cn('relative p-2.5 rounded-xl', colors.glassChip)}>
+          <div className={cn('relative p-2.5 rounded-sm', colors.glassChip)}>
             {ICON_MAP[category.icon] || <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />}
           </div>
         </div>
 
         <div className="flex-1 min-w-0 relative z-10">
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-lg sm:text-xl font-bold text-white">{category.name}</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-fg">{category.name}</h2>
             {categoryPercent === 100 && (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-good border border-emerald-500/30">
                 ✓ הושלם
               </span>
             )}
           </div>
-          <p className="text-sm text-white/50 mt-0.5 line-clamp-1">{category.description}</p>
-          <div className="mt-1.5 flex items-center gap-2 text-xs text-white/40">
+          <p className="text-sm text-fg/75 mt-0.5 line-clamp-1">{category.description}</p>
+          <div className="mt-1.5 flex items-center gap-2 text-xs text-fg/65">
             <span className="font-medium tabular-nums">
               {categoryCompleted}/{categoryTotal} שיעורים
             </span>
-            <span className="text-white/20">·</span>
+            <span className="text-fg/50">·</span>
             <span className="tabular-nums">{categoryPercent}%</span>
           </div>
         </div>
         <div className="flex items-center gap-3 flex-shrink-0 relative z-10">
           <ChevronDown
             className={cn(
-              'w-5 h-5 text-white/40 transition-transform duration-300',
+              'w-5 h-5 text-fg/65 transition-transform duration-300',
               isExpanded && 'rotate-180',
             )}
           />
@@ -1391,39 +1387,39 @@ function SubcategorySection({
   const allDone = completedCount === totalCount && totalCount > 0;
 
   return (
-    <div className={cn('rounded-xl border transition-colors', isExpanded ? 'border-white/[0.12]' : 'border-white/[0.04]')}>
+    <div className={cn('rounded-sm border transition-colors', isExpanded ? 'border-fg/15' : 'border-fg/15')}>
       <button
         onClick={() => onToggle(subcategory.slug)}
-        className="w-full flex items-center gap-3 p-4 hover:bg-white/[0.02] transition-colors text-right rounded-xl"
+        className="w-full flex items-center gap-3 p-4 hover:bg-fg/[0.03] transition-colors text-right rounded-sm"
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="font-semibold text-white/90">{subcategory.name}</h3>
+            <h3 className="font-semibold text-fg">{subcategory.name}</h3>
             {allDone && (
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-good flex-shrink-0" />
             )}
             {!allDone && inProgressCount > 0 && (
-              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#c8a951]/15 text-[#e8d48b] border border-[#c8a951]/20">
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-accent/33 text-mark border border-mark/30">
                 {inProgressCount} פעיל{inProgressCount === 1 ? '' : 'ים'}
               </span>
             )}
           </div>
-          <span className="text-xs text-white/40">{totalCount} שיעורים</span>
+          <span className="text-xs text-fg/65">{totalCount} שיעורים</span>
         </div>
         <div className="flex items-center gap-2">
           <span
             className={cn(
               'text-xs font-medium px-2 py-0.5 rounded-full',
               allDone
-                ? 'bg-emerald-500/10 text-emerald-400'
-                : 'bg-white/[0.06] text-white/60',
+                ? 'bg-emerald-500/10 text-good'
+                : 'bg-fg/[0.05] text-fg/75',
             )}
           >
             {completedCount}/{totalCount}
           </span>
           <ChevronDown
             className={cn(
-              'w-4 h-4 text-white/40 transition-transform duration-200',
+              'w-4 h-4 text-fg/65 transition-transform duration-200',
               isExpanded && 'rotate-180',
             )}
           />
@@ -1440,7 +1436,7 @@ function SubcategorySection({
             className="overflow-hidden"
           >
             <div className="px-4 pb-3">
-              <p className="text-sm text-white/50 leading-relaxed">{subcategory.description}</p>
+              <p className="text-sm text-fg/75 leading-relaxed">{subcategory.description}</p>
             </div>
             <div className="px-3 pb-4 space-y-1">
               {subcategory.lessons.map((lesson, idx) => (
@@ -1494,10 +1490,10 @@ function LessonRow({
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.04 }}
       className={cn(
-        'group flex items-center gap-3 p-2 sm:p-2.5 rounded-xl transition-all cursor-pointer',
-        'hover:bg-white/[0.04]',
-        isCompleted && 'bg-white/[0.02]',
-        inProgress && 'bg-white/[0.025] ring-1 ring-[#c8a951]/15',
+        'group flex items-center gap-3 p-2 sm:p-2.5 rounded-sm transition-all cursor-pointer',
+        'hover:bg-fg/[0.03]',
+        isCompleted && 'bg-fg/[0.03]',
+        inProgress && 'bg-fg/[0.03] ring-1 ring-mark/30',
       )}
       onClick={onOpen}
     >
@@ -1513,17 +1509,17 @@ function LessonRow({
         aria-label={isCompleted ? 'בטל סימון כהושלם' : 'סמן כהושלם'}
       >
         {isCompleted ? (
-          <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+          <CheckCircle2 className="w-5 h-5 text-good" />
         ) : (
-          <Circle className="w-5 h-5 text-white/25 group-hover:text-white/50" />
+          <Circle className="w-5 h-5 text-fg/65 group-hover:text-fg/75" />
         )}
       </button>
 
       {/* Thumbnail — gives every lesson real visual weight. Falls back
           gracefully on slow connections; YouTube's CDN is fast and cached. */}
       <div className={cn(
-        'relative flex-shrink-0 w-14 h-10 sm:w-16 sm:h-12 rounded-lg overflow-hidden bg-black/40 ring-1 transition',
-        isCompleted ? 'ring-emerald-500/15' : 'ring-white/[0.06] group-hover:ring-white/15',
+        'relative flex-shrink-0 w-14 h-10 sm:w-16 sm:h-12 rounded-sm overflow-hidden bg-black/40 ring-1 transition',
+        isCompleted ? 'ring-emerald-500/15' : 'ring-fg/15 group-hover:ring-fg/30',
       )}>
         <img
           src={`https://i.ytimg.com/vi/${lesson.youtubeId}/mqdefault.jpg`}
@@ -1540,7 +1536,7 @@ function LessonRow({
           'opacity-0 group-hover:opacity-100',
           'bg-black/30',
         )}>
-          <Play className="w-4 h-4 text-white fill-current" />
+          <Play className="w-4 h-4 text-fg fill-current" />
         </div>
       </div>
 
@@ -1550,18 +1546,18 @@ function LessonRow({
           <span
             className={cn(
               'text-sm font-medium transition-colors truncate',
-              isCompleted ? 'text-white/40 line-through' : 'text-white/85 group-hover:text-white',
+              isCompleted ? 'text-fg/65 line-through' : 'text-fg/85 group-hover:text-fg',
             )}
           >
             {lesson.title}
           </span>
           {inProgress && (
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#c8a951]/15 text-[#e8d48b] border border-[#c8a951]/20 flex-shrink-0">
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-accent/33 text-mark border border-mark/30 flex-shrink-0">
               ממשיך
             </span>
           )}
         </div>
-        <p className="text-[11px] text-white/40 mt-0.5 truncate">
+        <p className="text-[11px] text-fg/65 mt-0.5 truncate">
           {isCompleted ? '✓ צפית בשיעור' : inProgress ? 'בהמשך צפייה' : 'לחץ להתחיל'}
         </p>
       </div>
@@ -1569,7 +1565,7 @@ function LessonRow({
       {/* Play affordance on the side — always visible for "ממשיך", hover for the rest */}
       <div
         className={cn(
-          'flex-shrink-0 p-1.5 rounded-lg transition-all',
+          'flex-shrink-0 p-1.5 rounded-sm transition-all',
           inProgress ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
           colors.light,
         )}
@@ -1963,7 +1959,7 @@ function VideoModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-[#0d1321] rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden max-h-[90vh] overflow-y-auto border border-white/[0.08]"
+        className="bg-panel rounded-sm shadow-2xl w-full max-w-3xl overflow-hidden max-h-[90vh] overflow-y-auto border border-fg/15"
       >
         {/* Video Player */}
         <div className="relative aspect-video bg-black">
@@ -1974,14 +1970,14 @@ function VideoModal({
               instead of staring at a black box. (LC-6) */}
           {ytLoadError && (
             <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 p-6 text-center bg-black/90">
-              <p className="text-white/90 text-sm">
+              <p className="text-fg text-sm">
                 נכשלה טעינת הנגן. ייתכן שחוסם פרסומות חוסם את YouTube.
               </p>
               <a
                 href={`https://www.youtube.com/watch?v=${lesson.youtubeId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-l from-[#e8d48b] to-[#c8a951] text-[#070b1e] text-sm font-semibold hover:brightness-110 transition"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-gradient-to-l from-accent to-accent text-ink text-sm font-semibold hover:brightness-110 transition"
               >
                 <Play className="w-4 h-4 fill-current" />
                 פתח ב-YouTube
@@ -1996,7 +1992,7 @@ function VideoModal({
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="absolute top-3 right-3 px-3 py-1.5 bg-[#c8a951] text-[#070b1e] rounded-lg text-xs font-semibold shadow-lg flex items-center gap-1.5 pointer-events-none"
+                className="absolute top-3 right-3 px-3 py-1.5 bg-accent text-ink rounded-sm text-xs font-semibold shadow-lg flex items-center gap-1.5 pointer-events-none"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 ממשיך מ-{formatTime(showResumeToast)}
@@ -2031,29 +2027,29 @@ function VideoModal({
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  className="w-full max-w-md bg-[#0d1321] rounded-2xl border border-white/[0.08] shadow-2xl overflow-hidden"
+                  className="w-full max-w-md bg-panel rounded-sm border border-fg/15 shadow-2xl overflow-hidden"
                 >
                   <div className="p-4 sm:p-5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#c8a951] uppercase tracking-wider mb-2">
+                    <div className="flex items-center gap-2 text-xs font-medium text-mark mb-2">
                       <Sparkles className="w-3.5 h-3.5" />
                       השיעור הבא · מתחיל בעוד {nextCountdown}
                     </div>
                     <div className="flex gap-3">
-                      <div className="relative flex-shrink-0 w-24 sm:w-28 aspect-video rounded-lg overflow-hidden bg-black/40">
+                      <div className="relative flex-shrink-0 w-24 sm:w-28 aspect-video rounded-sm overflow-hidden bg-black/40">
                         <img
                           src={`https://i.ytimg.com/vi/${nextLesson.lesson.youtubeId}/hqdefault.jpg`}
                           alt=""
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-black/30 grid place-items-center">
-                          <Play className="w-5 h-5 text-white fill-current" />
+                          <Play className="w-5 h-5 text-fg fill-current" />
                         </div>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-sm sm:text-base font-bold text-white leading-snug line-clamp-2">
+                        <h4 className="text-sm sm:text-base font-bold text-fg leading-snug line-clamp-2">
                           {nextLesson.lesson.title}
                         </h4>
-                        <p className="text-xs text-white/50 mt-1 line-clamp-1">
+                        <p className="text-xs text-fg/75 mt-1 line-clamp-1">
                           {nextLesson.category.name} · {nextLesson.subcategory.name}
                         </p>
                       </div>
@@ -2061,13 +2057,13 @@ function VideoModal({
                     <div className="mt-4 flex items-center gap-2">
                       <button
                         onClick={() => setNextCountdown(-1)}
-                        className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-white/[0.12] text-white/70 hover:bg-white/[0.05] transition"
+                        className="flex-1 py-2.5 rounded-sm text-sm font-medium border border-fg/15 text-fg/85 hover:bg-fg/[0.04] transition"
                       >
                         ביטול
                       </button>
                       <button
                         onClick={onPlayNext}
-                        className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-l from-[#e8d48b] to-[#c8a951] text-[#070b1e] hover:brightness-105 transition flex items-center justify-center gap-2"
+                        className="flex-1 py-2.5 rounded-sm text-sm font-semibold bg-gradient-to-l from-accent to-accent text-ink hover:brightness-105 transition flex items-center justify-center gap-2"
                       >
                         <Play className="w-4 h-4 fill-current" />
                         התחל עכשיו
@@ -2083,14 +2079,14 @@ function VideoModal({
         {/* Lesson Info */}
         <div className="p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4 mb-4">
-            <h3 className="text-xl font-bold text-white">{lesson.title}</h3>
+            <h3 className="text-xl font-bold text-fg">{lesson.title}</h3>
             {isCompleted ? (
               // Static pill — completion is a state, not an action. The
               // older toggle button made it too easy to unmark by reflex,
               // which is exactly what the user hit. Unmarking now lives
               // in a small secondary link below.
               <div
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border bg-emerald-500/10 text-emerald-400 border-emerald-500/20 flex-shrink-0"
+                className="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-medium border bg-emerald-500/10 text-good border-emerald-500/20 flex-shrink-0"
                 role="status"
               >
                 <CheckCircle2 className="w-4 h-4" />
@@ -2099,7 +2095,7 @@ function VideoModal({
             ) : (
               <button
                 onClick={onToggleComplete}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all flex-shrink-0 bg-[#c8a951]/10 text-[#c8a951] hover:bg-[#c8a951]/15 border border-[#c8a951]/20"
+                className="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-medium transition-all flex-shrink-0 bg-accent/22 text-mark hover:bg-accent/33 border border-mark/30"
                 title="סמן את השיעור כהושלם"
               >
                 <Circle className="w-4 h-4" />
@@ -2117,19 +2113,19 @@ function VideoModal({
                   onToggleComplete();
                 }
               }}
-              className="mb-4 text-xs text-white/40 hover:text-white/70 underline-offset-2 hover:underline transition"
+              className="mb-4 text-xs text-fg/65 hover:text-fg/85 underline-offset-2 hover:underline transition"
             >
               סמן כלא הושלם
             </button>
           )}
 
-          <p className="text-white/60 leading-relaxed text-sm sm:text-base">
+          <p className="text-fg/75 leading-relaxed text-sm sm:text-base">
             {lesson.description}
           </p>
 
           {/* Rich body (admin-authored notes/transcript) */}
           {lesson.content && (
-            <div className="mt-4 text-white/55 leading-relaxed text-sm whitespace-pre-wrap">
+            <div className="mt-4 text-fg/75 leading-relaxed text-sm whitespace-pre-wrap">
               {lesson.content}
             </div>
           )}
@@ -2153,30 +2149,30 @@ function VideoModal({
                 saveNow({ force: true });
                 onPlayNext();
               }}
-              className="mt-5 group w-full flex items-center gap-3 p-3 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/[0.15] transition text-right"
+              className="mt-5 group w-full flex items-center gap-3 p-3 rounded-sm border border-fg/15 bg-fg/[0.03] hover:bg-fg/[0.04] hover:border-fg/30 transition text-right"
             >
-              <div className="relative flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-black/40">
+              <div className="relative flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-sm overflow-hidden bg-black/40">
                 <img
                   src={`https://i.ytimg.com/vi/${nextLesson.lesson.youtubeId}/hqdefault.jpg`}
                   alt=""
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/30 grid place-items-center opacity-0 group-hover:opacity-100 transition">
-                  <Play className="w-4 h-4 text-white fill-current" />
+                  <Play className="w-4 h-4 text-fg fill-current" />
                 </div>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-semibold text-[#c8a951] uppercase tracking-wider">
+                <p className="text-[10px] font-semibold text-mark">
                   השיעור הבא
                 </p>
-                <p className="text-sm font-semibold text-white truncate mt-0.5">
+                <p className="text-sm font-semibold text-fg truncate mt-0.5">
                   {nextLesson.lesson.title}
                 </p>
-                <p className="text-xs text-white/40 truncate">
+                <p className="text-xs text-fg/65 truncate">
                   {nextLesson.subcategory.name}
                 </p>
               </div>
-              <div className="flex-shrink-0 grid place-items-center w-9 h-9 rounded-lg bg-[#c8a951]/15 text-[#c8a951] group-hover:bg-[#c8a951]/25 transition">
+              <div className="flex-shrink-0 grid place-items-center w-9 h-9 rounded-sm bg-accent/33 text-mark group-hover:bg-accent/55 transition">
                 <ChevronLeft className="w-5 h-5" />
               </div>
             </button>
@@ -2211,8 +2207,8 @@ function LessonAttachments({
   return (
     <div className="mt-5">
       <div className="flex items-center gap-2 mb-2">
-        <Paperclip className="w-4 h-4 text-white/40" />
-        <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+        <Paperclip className="w-4 h-4 text-fg/65" />
+        <span className="text-xs font-semibold text-fg/75">
           חומרים להורדה
         </span>
       </div>
@@ -2223,17 +2219,17 @@ function LessonAttachments({
             href={a.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 p-3 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/[0.15] transition"
+            className="group flex items-center gap-3 p-3 rounded-sm border border-fg/15 bg-fg/[0.03] hover:bg-fg/[0.04] hover:border-fg/30 transition"
           >
-            <div className="flex-shrink-0 grid place-items-center w-9 h-9 rounded-lg bg-[#c8a951]/15 text-[#c8a951]">
+            <div className="flex-shrink-0 grid place-items-center w-9 h-9 rounded-sm bg-accent/33 text-mark">
               <Download className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-white/85 truncate group-hover:text-white">
+              <p className="text-sm font-medium text-fg/85 truncate group-hover:text-fg">
                 {a.name}
               </p>
               {a.size ? (
-                <p className="text-[11px] text-white/40">{formatBytes(a.size)}</p>
+                <p className="text-[11px] text-fg/65">{formatBytes(a.size)}</p>
               ) : null}
             </div>
           </a>
@@ -2286,21 +2282,21 @@ function LessonQuiz({
   }, [lessonSlug, answers]);
 
   return (
-    <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 sm:p-5">
+    <div className="mt-6 rounded-sm border border-fg/15 bg-fg/[0.03] p-4 sm:p-5">
       <div className="flex items-center gap-2 mb-4">
-        <div className="grid place-items-center w-8 h-8 rounded-lg bg-[#c8a951]/15 text-[#c8a951]">
+        <div className="grid place-items-center w-8 h-8 rounded-sm bg-accent/33 text-mark">
           <HelpCircle className="w-4 h-4" />
         </div>
         <div>
-          <h4 className="text-sm font-bold text-white">{quiz.title || 'בוחן קצר'}</h4>
-          <p className="text-[11px] text-white/40">ציון מעבר: {quiz.passScore}%</p>
+          <h4 className="text-sm font-bold text-fg">{quiz.title || 'בוחן קצר'}</h4>
+          <p className="text-[11px] text-fg/65">ציון מעבר: {quiz.passScore}%</p>
         </div>
       </div>
 
       <div className="space-y-5">
         {quiz.questions.map((q, qi) => (
           <div key={q.id}>
-            <p className="text-sm font-medium text-white/85 mb-2">
+            <p className="text-sm font-medium text-fg/85 mb-2">
               {qi + 1}. {q.prompt}
             </p>
             <div className="space-y-1.5">
@@ -2314,12 +2310,12 @@ function LessonQuiz({
                     disabled={Boolean(result) || submitting}
                     onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt.id }))}
                     className={cn(
-                      'w-full flex items-center gap-2.5 p-2.5 rounded-lg border text-right text-sm transition',
-                      !result && chosen && 'border-[#c8a951]/40 bg-[#c8a951]/10 text-white',
-                      !result && !chosen && 'border-white/[0.08] bg-white/[0.02] text-white/70 hover:bg-white/[0.05]',
-                      result && isCorrect && 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-                      isWrongChoice && 'border-red-500/40 bg-red-500/10 text-red-300',
-                      result && !isCorrect && !isWrongChoice && 'border-white/[0.06] bg-white/[0.01] text-white/40',
+                      'w-full flex items-center gap-2.5 p-2.5 rounded-sm border text-right text-sm transition',
+                      !result && chosen && 'border-mark/40 bg-accent/22 text-fg',
+                      !result && !chosen && 'border-fg/15 bg-fg/[0.03] text-fg/85 hover:bg-fg/[0.04]',
+                      result && isCorrect && 'border-emerald-500/40 bg-emerald-500/10 text-good',
+                      isWrongChoice && 'border-red-500/40 bg-red-500/10 text-bad',
+                      result && !isCorrect && !isWrongChoice && 'border-fg/15 bg-fg/[0.03] text-fg/65',
                     )}
                   >
                     <span className="flex-shrink-0">
@@ -2343,10 +2339,10 @@ function LessonQuiz({
       {result ? (
         <div
           className={cn(
-            'mt-5 flex items-center gap-3 p-3 rounded-xl border',
+            'mt-5 flex items-center gap-3 p-3 rounded-sm border',
             result.passed
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-              : 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+              ? 'border-emerald-500/30 bg-emerald-500/10 text-good'
+              : 'border-amber-500/30 bg-amber-500/10 text-amber-700',
           )}
         >
           <Award className="w-5 h-5 flex-shrink-0" />
@@ -2372,10 +2368,10 @@ function LessonQuiz({
           onClick={submit}
           disabled={!allAnswered || submitting}
           className={cn(
-            'mt-5 w-full py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2',
+            'mt-5 w-full py-2.5 rounded-sm text-sm font-semibold transition flex items-center justify-center gap-2',
             allAnswered && !submitting
-              ? 'bg-gradient-to-l from-[#e8d48b] to-[#c8a951] text-[#070b1e] hover:brightness-105'
-              : 'bg-white/[0.05] text-white/40 cursor-not-allowed',
+              ? 'bg-gradient-to-l from-accent to-accent text-ink hover:brightness-105'
+              : 'bg-fg/[0.04] text-fg/65 cursor-not-allowed',
           )}
         >
           {submitting ? 'בודק...' : 'בדוק תשובות'}

@@ -52,7 +52,7 @@ function PortraitCard({ member, t }: { member: TeamMember; t: (key: string) => s
       itemType="https://schema.org/Person"
     >
       {/* Photo */}
-      <div className="relative aspect-square w-[240px] mx-auto mb-6 overflow-hidden rounded-2xl bg-[#0a0a0a] ring-1 ring-white/[0.06]">
+      <div className="relative aspect-square w-[240px] mx-auto mb-6 overflow-hidden rounded-sm bg-page ring-1 ring-fg/15">
         <Image
           src={member.image}
           alt={name}
@@ -64,11 +64,10 @@ function PortraitCard({ member, t }: { member: TeamMember; t: (key: string) => s
           priority
         />
 
-        {/* Bottom gradient for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070b1e] via-[#070b1e]/20 to-transparent opacity-70 group-hover:opacity-50 transition-opacity duration-500" />
+        {/* Bottom gradient for text readability */}
 
         {/* Gold shimmer on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#c8a951]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-t from-accent/33 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
         {/* LinkedIn overlay */}
         {member.linkedin && (
@@ -77,11 +76,11 @@ function PortraitCard({ member, t }: { member: TeamMember; t: (key: string) => s
               href={member.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 bg-white/20 backdrop-blur-sm hover:bg-white/30 flex items-center justify-center rounded-lg transition-colors mx-auto"
+              className="w-10 h-10 bg-fg/20 backdrop-blur-sm hover:bg-white/30 flex items-center justify-center rounded-sm transition-colors mx-auto"
               aria-label={`LinkedIn — ${name}`}
               itemProp="sameAs"
             >
-              <Linkedin className="w-5 h-5 text-white" />
+              <Linkedin className="w-5 h-5 text-fg" />
             </a>
           </div>
         )}
@@ -89,19 +88,19 @@ function PortraitCard({ member, t }: { member: TeamMember; t: (key: string) => s
 
       {/* Info */}
       <h3
-        className="text-xl font-bold text-white group-hover:text-[#c8a951] transition-colors duration-300"
+        className="text-xl font-bold text-fg group-hover:text-mark transition-colors duration-300"
         itemProp="name"
       >
         {name}
       </h3>
       <p
-        className="text-sm text-[#c8a951] font-medium mb-3 tracking-wide"
+        className="text-sm text-mark font-medium mb-3 tracking-wide"
         itemProp="jobTitle"
       >
         {t(member.roleKey)}
       </p>
       <p
-        className="text-sm text-white/45 leading-relaxed max-w-xs mx-auto"
+        className="text-sm text-fg/65 leading-relaxed max-w-xs mx-auto"
         itemProp="description"
       >
         {t(member.bioKey)}
@@ -124,61 +123,61 @@ export default function AboutContent() {
       {/* HERO                                                               */}
       {/* ================================================================= */}
       <section
-        className="relative py-16 md:py-24 overflow-hidden bg-[#070b1e]"
+        className="relative py-16 md:py-24 overflow-hidden bg-page"
         aria-labelledby="about-hero-heading"
       >
         {/* Background pattern */}
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `radial-gradient(circle at 25% 25%, #c8a951 1px, transparent 1px),
-                              radial-gradient(circle at 75% 75%, #c8a951 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(circle at 25% 25%, #ffc42e 1px, transparent 1px),
+                              radial-gradient(circle at 75% 75%, #ffc42e 1px, transparent 1px)`,
             backgroundSize: '60px 60px',
           }}
         />
 
         {/* Ambient glows */}
-        <div className="absolute top-1/4 right-1/4 w-[600px] h-[400px] bg-[#c8a951]/[0.04] rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-[400px] h-[300px] bg-[#c8a951]/[0.03] rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/4 right-1/4 w-[600px] h-[400px] bg-accent/12 rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 w-[400px] h-[300px] bg-accent/12 rounded-full blur-[120px] pointer-events-none" />
 
         {/* Gold accent line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c8a951]/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
 
         <div className="container-corporate relative z-10">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-10">
-            <ol className="flex items-center gap-2 text-sm text-white/40">
+            <ol className="flex items-center gap-2 text-sm text-fg/65">
               <li>
-                <Link href="/" className="hover:text-white/70 transition-colors">
+                <Link href="/" className="hover:text-fg/85 transition-colors">
                   {t('about.breadcrumb.home')}
                 </Link>
               </li>
               <li><span className="mx-2">/</span></li>
-              <li className="text-[#c8a951]">{t('about.breadcrumb.current')}</li>
+              <li className="text-mark">{t('about.breadcrumb.current')}</li>
             </ol>
           </nav>
 
           <div className="max-w-3xl">
-            <span className="inline-block text-[#c8a951] text-sm font-semibold tracking-[0.2em] uppercase mb-4">
+            <span className="inline-block text-mark text-sm font-semibold mb-4">
               {t('about.hero.tag')}
             </span>
 
             <h1
               id="about-hero-heading"
               data-speakable
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-fg mb-6 leading-tight"
             >
-              <span className="bg-gradient-to-r from-[#c8a951] to-[#e8d48b] bg-clip-text text-transparent">
+              <span className="text-mark">
                 {t('about.hero.title1')}
               </span>
             </h1>
 
-            <h2 data-speakable className="text-xl md:text-2xl text-white/60 font-light mb-8 leading-relaxed max-w-2xl">
-              <strong className="text-white font-medium">WeCcelerate</strong>{' '}
+            <h2 data-speakable className="text-xl md:text-2xl text-fg/75 font-light mb-8 leading-relaxed max-w-2xl">
+              <strong className="text-fg font-medium">WeCcelerate</strong>{' '}
               {t('about.hero.subtitle')}
             </h2>
 
-            <p data-speakable className="text-lg text-white/40 leading-relaxed max-w-2xl">
+            <p data-speakable className="text-lg text-fg/65 leading-relaxed max-w-2xl">
               {t('about.hero.description')}
             </p>
           </div>
@@ -189,21 +188,21 @@ export default function AboutContent() {
       {/* FOUNDERS (3-col)                                                   */}
       {/* ================================================================= */}
       <section
-        className="section-padding bg-[#070b1e]"
+        className="section-padding bg-page"
         aria-labelledby="founders-heading"
       >
         <div className="container-corporate">
           <header className="max-w-2xl mb-16">
-            <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-[0.2em]">
+            <span className="text-sm font-semibold text-mark">
               {t('about.founders.tag')}
             </span>
             <h2
               id="founders-heading"
-              className="text-3xl md:text-4xl font-bold text-white mt-3 mb-4"
+              className="text-3xl md:text-4xl font-bold text-fg mt-3 mb-4"
             >
               {t('about.founders.title')}
             </h2>
-            <p className="text-lg text-white/50 leading-relaxed">
+            <p className="text-lg text-fg/75 leading-relaxed">
               {t('about.founders.text')}
             </p>
           </header>
@@ -220,24 +219,24 @@ export default function AboutContent() {
       {/* MANAGEMENT (2-col centered)                                        */}
       {/* ================================================================= */}
       <section
-        className="section-padding bg-[#0d1321]"
+        className="section-padding bg-panel"
         aria-labelledby="management-heading"
       >
         {/* Top border */}
-        <div className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/[0.05] to-transparent" />
 
         <div className="container-corporate">
           <header className="max-w-2xl mb-16">
-            <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-[0.2em]">
+            <span className="text-sm font-semibold text-mark">
               {t('about.management.tag')}
             </span>
             <h2
               id="management-heading"
-              className="text-3xl md:text-4xl font-bold text-white mt-3 mb-4"
+              className="text-3xl md:text-4xl font-bold text-fg mt-3 mb-4"
             >
               {t('about.management.title')}
             </h2>
-            <p className="text-lg text-white/50 leading-relaxed">
+            <p className="text-lg text-fg/75 leading-relaxed">
               {t('about.management.text')}
             </p>
           </header>
@@ -254,7 +253,7 @@ export default function AboutContent() {
       {/* GROUP PHOTO                                                        */}
       {/* ================================================================= */}
       <motion.section
-        className="section-padding bg-[#070b1e] relative overflow-hidden"
+        className="section-padding bg-page relative overflow-hidden"
         aria-labelledby="group-photo-heading"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -262,24 +261,24 @@ export default function AboutContent() {
         transition={{ duration: 0.7, ease: 'easeOut' }}
       >
         {/* Top accent */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c8a951]/20 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
 
         {/* Ambient glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#c8a951]/[0.03] rounded-full blur-[180px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-accent/12 rounded-full blur-[180px] pointer-events-none" />
 
         <div className="container-corporate relative z-10 text-center">
-          <span className="text-sm font-semibold text-[#c8a951] uppercase tracking-[0.2em]">
+          <span className="text-sm font-semibold text-mark">
             {t('about.group.tag')}
           </span>
           <h2
             id="group-photo-heading"
-            className="text-3xl md:text-4xl font-bold text-white mt-3 mb-12"
+            className="text-3xl md:text-4xl font-bold text-fg mt-3 mb-12"
           >
             {t('about.group.title')}
           </h2>
 
           {/* Group Photo */}
-          <div className="relative max-w-5xl mx-auto mb-12 rounded-2xl overflow-hidden ring-1 ring-white/[0.08] shadow-2xl shadow-black/40">
+          <div className="relative max-w-5xl mx-auto mb-12 rounded-sm overflow-hidden ring-1 ring-fg/15 shadow-2xl shadow-ink/10">
             <Image
               src="/images/team/weccelerate_group.jpg"
               alt={t('about.group.alt')}
@@ -291,7 +290,7 @@ export default function AboutContent() {
           </div>
 
           {/* Description */}
-          <p className="text-lg text-white/50 leading-relaxed max-w-3xl mx-auto">
+          <p className="text-lg text-fg/75 leading-relaxed max-w-3xl mx-auto">
             {t('about.group.text')}
           </p>
         </div>
@@ -300,26 +299,26 @@ export default function AboutContent() {
       {/* ================================================================= */}
       {/* CTA                                                                */}
       {/* ================================================================= */}
-      <section className="section-padding bg-[#050810]">
+      <section className="section-padding bg-page">
         <div className="container-corporate text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
+          <h2 className="text-3xl md:text-4xl font-bold text-fg mb-5">
             {t('about.cta.title')}
           </h2>
-          <p className="text-lg text-white/40 max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-lg text-fg/65 max-w-xl mx-auto mb-10 leading-relaxed">
             {t('about.cta.text')}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/services"
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] px-10 py-4 text-lg font-bold hover:scale-[1.03] transition-all duration-300 rounded-sm"
+              className="inline-flex items-center gap-3 bg-gradient-to-r from-accent to-accent text-ink px-10 py-4 text-lg font-bold hover:scale-[1.03] transition-all duration-300 rounded-sm"
             >
               {t('about.cta.apply')}
               <DirArrow className="w-5 h-5" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 border border-white/[0.12] text-white/70 px-10 py-4 text-lg font-medium hover:bg-white/[0.05] hover:text-white hover:border-white/[0.2] transition-all duration-300 rounded-sm"
+              className="inline-flex items-center gap-2 border border-fg/15 text-fg/85 px-10 py-4 text-lg font-medium hover:bg-fg/[0.04] hover:text-fg hover:border-fg/30 transition-all duration-300 rounded-sm"
             >
               {t('about.cta.contact')}
             </Link>

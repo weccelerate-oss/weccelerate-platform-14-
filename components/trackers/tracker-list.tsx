@@ -87,7 +87,7 @@ export default function TrackerList({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, height: 0, marginBottom: 0 }}
               transition={{ duration: 0.18 }}
-              className="group relative rounded-2xl border border-white/[0.08] bg-white/[0.03] hover:border-[#c8a951]/30 transition-colors"
+              className="group relative rounded-sm border border-fg/15 bg-fg/[0.03] hover:border-mark/30 transition-colors"
             >
               <button
                 type="button"
@@ -96,36 +96,36 @@ export default function TrackerList({
               >
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                   {definition.showRowNumber && (
-                    <span className="text-[12px] text-white/25 tabular-nums shrink-0">
+                    <span className="text-[12px] text-fg/65 tabular-nums shrink-0">
                       {index + 1}
                     </span>
                   )}
                   <span
                     className={cn(
                       'font-bold text-[15px] truncate max-w-full',
-                      title ? 'text-white/90' : 'text-white/30',
+                      title ? 'text-fg' : 'text-fg/65',
                     )}
                   >
                     {title || (definition.slug === 'calls' ? 'ללא שם' : 'ללא שם חברה')}
                   </span>
                   {subtitle && (
-                    <span className="text-[13px] text-white/35 truncate">· {subtitle}</span>
+                    <span className="text-[13px] text-fg/65 truncate">· {subtitle}</span>
                   )}
 
                   <span className="flex-1" />
 
                   {chip && (
-                    <span className="shrink-0 rounded-full border border-[#c8a951]/30 bg-[#c8a951]/10 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#e8d48b]">
+                    <span className="shrink-0 rounded-full border border-mark/30 bg-accent/22 px-2.5 py-0.5 text-[11.5px] font-semibold text-mark">
                       {chip}
                     </span>
                   )}
                   {date && (
-                    <span className="shrink-0 text-[12px] text-white/40 tabular-nums">{date}</span>
+                    <span className="shrink-0 text-[12px] text-fg/65 tabular-nums">{date}</span>
                   )}
                 </div>
 
                 {(phone || email || link) && (
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12px] text-white/40">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12px] text-fg/65">
                     {phone && (
                       <span className="inline-flex items-center gap-1" dir="ltr">
                         <Phone className="w-3 h-3" />
@@ -139,7 +139,7 @@ export default function TrackerList({
                       </span>
                     )}
                     {link && (
-                      <span className="inline-flex items-center gap-1 text-[#c8a951]/70">
+                      <span className="inline-flex items-center gap-1 text-mark">
                         {definition.slug === 'calls' ? (
                           <Headphones className="w-3 h-3" />
                         ) : (
@@ -152,13 +152,13 @@ export default function TrackerList({
                 )}
 
                 {body && (
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/50 line-clamp-2">
+                  <p className="mt-2 text-[13px] leading-relaxed text-fg/75 line-clamp-2">
                     {body}
                   </p>
                 )}
 
                 {warningCount > 0 && (
-                  <p className="mt-2 text-[11.5px] text-amber-300/70">
+                  <p className="mt-2 text-[11.5px] text-amber-700">
                     {warningCount} שדות לבדיקה
                   </p>
                 )}
@@ -171,7 +171,7 @@ export default function TrackerList({
                     onClick={() => onMove(row.clientId, -1)}
                     disabled={index === 0}
                     aria-label="הזז למעלה"
-                    className="p-1.5 rounded-md text-white/30 hover:text-[#e8d48b] hover:bg-white/[0.06] disabled:opacity-20 transition-colors"
+                    className="p-1.5 rounded-md text-fg/65 hover:text-fg hover:bg-fg/[0.05] disabled:opacity-20 transition-colors"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
@@ -180,7 +180,7 @@ export default function TrackerList({
                     onClick={() => onMove(row.clientId, 1)}
                     disabled={index === rows.length - 1}
                     aria-label="הזז למטה"
-                    className="p-1.5 rounded-md text-white/30 hover:text-[#e8d48b] hover:bg-white/[0.06] disabled:opacity-20 transition-colors"
+                    className="p-1.5 rounded-md text-fg/65 hover:text-fg hover:bg-fg/[0.05] disabled:opacity-20 transition-colors"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
@@ -188,7 +188,7 @@ export default function TrackerList({
                     type="button"
                     onClick={() => onDuplicate(row.clientId)}
                     aria-label="שכפל"
-                    className="p-1.5 rounded-md text-white/30 hover:text-[#e8d48b] hover:bg-white/[0.06] transition-colors"
+                    className="p-1.5 rounded-md text-fg/65 hover:text-fg hover:bg-fg/[0.05] transition-colors"
                   >
                     <Copy className="w-3.5 h-3.5" />
                   </button>
@@ -196,7 +196,7 @@ export default function TrackerList({
                     type="button"
                     onClick={() => onDelete(row.clientId)}
                     aria-label="מחק"
-                    className="p-1.5 rounded-md text-white/30 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+                    className="p-1.5 rounded-md text-fg/65 hover:text-bad hover:bg-red-500/10 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

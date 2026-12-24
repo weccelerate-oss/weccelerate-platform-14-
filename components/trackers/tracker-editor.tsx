@@ -96,10 +96,10 @@ export default function TrackerEditor({
             transition={{ type: 'spring', damping: 32, stiffness: 320 }}
             onClick={(e) => e.stopPropagation()}
             dir="rtl"
-            className="w-full sm:w-[460px] max-h-[88dvh] sm:max-h-none sm:h-full overflow-y-auto rounded-t-3xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-white/[0.1] bg-[#0b1024] shadow-2xl"
+            className="w-full sm:w-[460px] max-h-[88dvh] sm:max-h-none sm:h-full overflow-y-auto rounded-t-3xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-fg/15 bg-page shadow-2xl"
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/[0.07] bg-[#0b1024] px-5 py-4">
-              <h3 className="text-[17px] font-bold text-white truncate">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-fg/15 bg-page px-5 py-4">
+              <h3 className="text-[17px] font-bold text-fg truncate">
                 {readOnly ? title : title}
               </h3>
               <button
@@ -109,7 +109,7 @@ export default function TrackerEditor({
                   onClose();
                 }}
                 aria-label="סגור"
-                className="shrink-0 p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/[0.06]"
+                className="shrink-0 p-2 rounded-sm text-fg/65 hover:text-fg hover:bg-fg/[0.05]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -130,7 +130,7 @@ export default function TrackerEditor({
             </div>
 
             {!readOnly && (
-              <div className="sticky bottom-0 border-t border-white/[0.07] bg-[#0b1024] px-5 py-4 space-y-2.5">
+              <div className="sticky bottom-0 border-t border-fg/15 bg-page px-5 py-4 space-y-2.5">
                 <div className="flex gap-2.5">
                   <button
                     type="button"
@@ -138,7 +138,7 @@ export default function TrackerEditor({
                       onCommit();
                       onClose();
                     }}
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#c8a951] to-[#e8d48b] px-4 py-3 text-[14px] font-bold text-[#1d1704] hover:brightness-105 transition"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-sm bg-gradient-to-l from-accent to-accent px-4 py-3 text-[14px] font-bold text-ink hover:brightness-105 transition"
                   >
                     <Check className="w-4 h-4" />
                     שמור וסגור
@@ -149,7 +149,7 @@ export default function TrackerEditor({
                       onCommit();
                       onSaveAndNew();
                     }}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#c8a951]/40 px-4 py-3 text-[14px] font-semibold text-[#e8d48b] hover:bg-[#c8a951]/10 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-mark/40 px-4 py-3 text-[14px] font-semibold text-mark hover:bg-accent/22 transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     שמור והוסף עוד
@@ -164,14 +164,14 @@ export default function TrackerEditor({
                         onDelete(row.clientId);
                         onClose();
                       }}
-                      className="flex-1 rounded-xl bg-red-500/15 border border-red-500/40 py-2.5 text-[13px] font-bold text-red-200 hover:bg-red-500/25 transition-colors"
+                      className="flex-1 rounded-sm bg-red-500/15 border border-red-500/40 py-2.5 text-[13px] font-bold text-bad hover:bg-red-500/25 transition-colors"
                     >
                       כן, מחק
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDelete(false)}
-                      className="flex-1 rounded-xl border border-white/[0.12] py-2.5 text-[13px] font-semibold text-white/60 hover:text-white transition-colors"
+                      className="flex-1 rounded-sm border border-fg/15 py-2.5 text-[13px] font-semibold text-fg/75 hover:text-fg transition-colors"
                     >
                       ביטול
                     </button>
@@ -180,14 +180,14 @@ export default function TrackerEditor({
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(true)}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] py-2.5 text-[13px] font-semibold text-white/45 hover:text-red-300 hover:border-red-500/30 transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-sm border border-fg/15 py-2.5 text-[13px] font-semibold text-fg/65 hover:text-bad hover:border-red-500/30 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     מחיקה
                   </button>
                 )}
 
-                <p className="text-center text-[11px] text-white/25">
+                <p className="text-center text-[11px] text-fg/65">
                   נשמר אוטומטית · Ctrl+Enter לסגירה
                 </p>
               </div>

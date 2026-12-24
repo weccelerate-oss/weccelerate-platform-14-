@@ -79,9 +79,9 @@ export function DashboardContent({
     return (
       <div className="flex items-center justify-center p-12">
         <div className="text-center max-w-md">
-          <h2 className="text-xl font-bold text-white mb-2">שגיאה בטעינת הנתונים</h2>
-          <p className="text-white/50 mb-6">לא הצלחנו לטעון את נתוני הפרויקט שלך. נסה לרענן את הדף.</p>
-          <button onClick={() => window.location.reload()} className="px-6 py-2.5 bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] rounded-sm font-bold">
+          <h2 className="text-xl font-bold text-fg mb-2">שגיאה בטעינת הנתונים</h2>
+          <p className="text-fg/75 mb-6">לא הצלחנו לטעון את נתוני הפרויקט שלך. נסה לרענן את הדף.</p>
+          <button onClick={() => window.location.reload()} className="px-6 py-2.5 bg-gradient-to-r from-accent to-accent text-ink rounded-sm font-bold">
             רענן דף
           </button>
         </div>
@@ -104,13 +104,9 @@ export function DashboardContent({
   return (
     <>
       {/* Greeting */}
-      <div className="relative px-4 sm:px-6 lg:px-8 pt-6 pb-2 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <img src="/images/portal/dashboard-hero.png" alt="" className="w-full h-full object-cover opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070b1e]/45 to-[#070b1e]" />
-        </div>
-        <h1 className="relative z-10 text-lg sm:text-xl font-bold text-white" suppressHydrationWarning>{greeting}, {firstName}</h1>
-        <p className="relative z-10 text-xs text-white/50">הנה סיכום ההתקדמות של הפרויקט שלך</p>
+      <div className="relative px-4 sm:px-6 lg:px-8 py-7 overflow-hidden bg-accent border-b-[1.5px] border-ink">
+        <h1 className="relative z-10 text-lg sm:text-xl font-bold text-fg" suppressHydrationWarning>{greeting}, {firstName}</h1>
+        <p className="relative z-10 text-xs text-fg/75">הנה סיכום ההתקדמות של הפרויקט שלך</p>
       </div>
 
       {/* Dashboard Content */}
@@ -145,13 +141,13 @@ export function DashboardContent({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="wc-glass wc-shine wc-glass-lift block relative overflow-hidden rounded-2xl border border-[#c8a951]/25 bg-gradient-to-br from-[#c8a951]/[0.10] to-white/[0.02] p-5 text-white group hover:border-[#c8a951]/45 transition-all"
+                className="wc-glass wc-shine wc-glass-lift block relative overflow-hidden rounded-sm border border-mark/30 bg-gradient-to-br from-accent/22 to-fg/[0.03] p-5 text-fg group hover:border-mark/45 transition-all"
               >
                 <div className="relative flex flex-wrap items-center gap-5">
                   {/* mini readiness ring */}
                   <div className="relative w-[74px] h-[74px] shrink-0">
                     <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                      <circle cx="50" cy="50" r="42" fill="none" strokeWidth="9" className="stroke-white/[0.08]" />
+                      <circle cx="50" cy="50" r="42" fill="none" strokeWidth="9" className="stroke-fg/15" />
                       <circle
                         cx="50"
                         cy="50"
@@ -159,30 +155,30 @@ export function DashboardContent({
                         fill="none"
                         strokeWidth="9"
                         strokeLinecap="round"
-                        stroke="#c8a951"
+                        stroke="#ffc42e"
                         strokeDasharray={2 * Math.PI * 42}
                         strokeDashoffset={
                           2 * Math.PI * 42 * (1 - (journey.total ? journey.answered / journey.total : 0))
                         }
-                        style={{ filter: 'drop-shadow(0 0 5px rgba(200,169,81,.5))' }}
+                        style={{ filter: 'none' }}
                       />
                     </svg>
-                    <div className="absolute inset-0 grid place-items-center text-sm font-black text-[#e8d48b] tabular-nums">
+                    <div className="absolute inset-0 grid place-items-center text-sm font-black text-mark tabular-nums">
                       {journey.total ? Math.round((journey.answered / journey.total) * 100) : 0}%
                     </div>
                   </div>
 
                   <div className="flex-1 min-w-[180px]">
                     <div className="flex items-center gap-2 mb-1.5">
-                      <Compass className="w-4 h-4 text-[#c8a951]" />
-                      <span className="text-xs font-medium text-[#c8a951]">מסע מרעיון למיזם</span>
+                      <Compass className="w-4 h-4 text-mark" />
+                      <span className="text-xs font-medium text-mark">מסע מרעיון למיזם</span>
                     </div>
                     <h3 className="text-base font-semibold mb-1">
                       {journey.answered === 0
                         ? 'צא למסע — הכנה לפגישת משקיעים'
                         : `ענית על ${journey.answered} מתוך ${journey.total} שאלות משקיעים`}
                     </h3>
-                    <p className="text-sm text-white/50 leading-relaxed mb-0">
+                    <p className="text-sm text-fg/75 leading-relaxed mb-0">
                       {journey.ready > 0
                         ? `${journey.ready} תשובות כבר בתיק המוכנות שלך`
                         : 'ענה על השאלות שמשקיעים באמת שואלים, וקבל חוות דעת במבט של משקיע'}
@@ -192,7 +188,7 @@ export function DashboardContent({
                   <div className="flex flex-col gap-2 shrink-0">
                     <a
                       href="/portal/journey"
-                      className="flex items-center gap-2 text-sm font-medium text-[#c8a951] hover:gap-3 transition-all"
+                      className="flex items-center gap-2 text-sm font-medium text-mark hover:gap-3 transition-all"
                     >
                       <span>{journey.answered === 0 ? 'התחל את המסע' : 'המשך במסע'}</span>
                       <ChevronLeft className="w-4 h-4" />
@@ -200,7 +196,7 @@ export function DashboardContent({
                     {journey.ready > 0 && (
                       <a
                         href="/portal/journey/kit"
-                        className="flex items-center gap-1.5 text-xs text-white/45 hover:text-[#e8d48b] transition-colors"
+                        className="flex items-center gap-1.5 text-xs text-fg/65 hover:text-fg transition-colors"
                       >
                         <FolderOpen className="w-3.5 h-3.5" />
                         לתיק המוכנות ({journey.ready})
@@ -217,21 +213,18 @@ export function DashboardContent({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 }}
-              className="wc-glass wc-shine wc-glass-lift block relative overflow-hidden rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5 text-white group hover:border-[#c8a951]/20 transition-all"
+              className="wc-glass wc-shine wc-glass-lift block relative overflow-hidden rounded-sm bg-fg/[0.03] border border-fg/15 p-5 text-fg group hover:border-mark/30 transition-all"
             >
-              <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-                <img src="/images/portal/learning-hero.png" alt="" className="w-full h-full object-cover opacity-25" />
-              </div>
               <div className="relative">
                 <div className="flex items-center gap-2 mb-3">
-                  <GraduationCap className="w-4 h-4 text-[#c8a951]" />
-                  <span className="text-xs font-medium text-[#c8a951]">מרכז הלמידה</span>
+                  <GraduationCap className="w-4 h-4 text-mark" />
+                  <span className="text-xs font-medium text-mark">מרכז הלמידה</span>
                 </div>
                 <h3 className="text-base font-semibold mb-1.5">קורסים להעשרה ליזם</h3>
-                <p className="text-sm text-white/50 mb-4 leading-relaxed">
+                <p className="text-sm text-fg/75 mb-4 leading-relaxed">
                   דוחות כספיים, הערכת שווי, תוכניות עסקיות, השקעות ופיתוח.
                 </p>
-                <div className="flex items-center gap-2 text-sm font-medium text-[#c8a951] group-hover:gap-3 transition-all">
+                <div className="flex items-center gap-2 text-sm font-medium text-mark group-hover:gap-3 transition-all">
                   <span>התחל ללמוד</span>
                   <ChevronLeft className="w-4 h-4" />
                 </div>
@@ -258,16 +251,16 @@ function DashboardCard({ title, subtitle, badge, action, children }: {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white/[0.03] backdrop-blur-md rounded-2xl border border-white/[0.08] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+      className="bg-fg/[0.03] backdrop-blur-md rounded-sm border border-fg/15 overflow-hidden"
     >
-      <div className="px-4 sm:px-5 py-3 sm:py-4 border-b border-white/[0.06] flex items-center justify-between gap-2">
+      <div className="px-4 sm:px-5 py-3 sm:py-4 border-b border-fg/15 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="text-sm sm:text-[15px] font-semibold text-white/90">{title}</h2>
-          {subtitle && <p className="text-[11px] text-white/40 mt-0.5 truncate">{subtitle}</p>}
+          <h2 className="text-sm sm:text-[15px] font-semibold text-fg">{title}</h2>
+          {subtitle && <p className="text-[11px] text-fg/65 mt-0.5 truncate">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
           {badge && (
-            <span className="px-2 sm:px-2.5 py-1 bg-[#c8a951]/10 text-[#c8a951] text-[11px] sm:text-xs font-semibold rounded-lg border border-[#c8a951]/20">
+            <span className="px-2 sm:px-2.5 py-1 bg-accent/22 text-mark text-[11px] sm:text-xs font-semibold rounded-sm border border-mark/30">
               {badge}
             </span>
           )}

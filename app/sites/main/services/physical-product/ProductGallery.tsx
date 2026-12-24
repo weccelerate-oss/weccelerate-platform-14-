@@ -54,19 +54,19 @@ export default function ProductGallery() {
 
   return (
     <section className="relative py-20 sm:py-28 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0d1321] to-[#070b1e]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-panel to-page" />
 
       <div className="container-corporate relative z-10">
         {/* Heading */}
         <div className="text-center mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-2 font-mono text-[#c8a951]/60 text-xs tracking-[0.25em] uppercase mb-4">
+          <span className="inline-flex items-center gap-2 font-mono text-mark text-xs mb-4">
             <Boxes className="w-3.5 h-3.5" />
             IN_PRODUCTION
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight mb-4">
             {isHe ? 'מוצרים נוספים בתהליך פיתוח' : 'More Products in Development'}
           </h2>
-          <p className="text-lg text-white/45 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-fg/65 max-w-2xl mx-auto leading-relaxed">
             {isHe
               ? 'לאחר איתור מפעלים — מוצרים חדשניים בדרך לשוק.'
               : 'After factory sourcing — innovative products on their way to market.'}
@@ -82,7 +82,7 @@ export default function ProductGallery() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.4, delay: Math.min(index, 11) * 0.04 }}
-              className="group relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]"
+              className="group relative aspect-square overflow-hidden rounded-sm border border-fg/15 bg-fg/[0.03]"
             >
               <Image
                 src={product.image}
@@ -91,8 +91,8 @@ export default function ProductGallery() {
                 sizes="(max-width: 768px) 45vw, (max-width: 1024px) 30vw, 16vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070b1e] via-[#070b1e]/10 to-transparent" />
-              <span className="absolute bottom-2 inset-x-2 text-center text-[11px] font-semibold text-white/80 leading-snug">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+              <span className="absolute bottom-2 inset-x-2 text-center text-[11px] font-semibold text-white leading-snug">
                 {isHe ? product.category : product.categoryEn}
               </span>
             </motion.div>
@@ -102,8 +102,8 @@ export default function ProductGallery() {
         {/* Conferences */}
         <div className="mt-16 sm:mt-20">
           <div className="flex items-center gap-3 mb-6">
-            <Users className="w-5 h-5 text-[#c8a951]" />
-            <h3 className="text-xl sm:text-2xl font-bold text-white">
+            <Users className="w-5 h-5 text-mark" />
+            <h3 className="text-xl sm:text-2xl font-bold text-fg">
               {isHe ? 'הכנסים שלנו' : 'Our Conferences'}
             </h3>
           </div>
@@ -112,16 +112,16 @@ export default function ProductGallery() {
             {conferences.map((conference) => (
               <div
                 key={conference.videoId}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5"
+                className="overflow-hidden rounded-sm border border-fg/15 bg-fg/[0.03] p-4 sm:p-5"
               >
                 <CaseVideo
                   videoId={conference.videoId}
                   title={isHe ? conference.title : conference.titleEn}
                 />
-                <h4 className="mt-4 text-lg font-bold text-white">
+                <h4 className="mt-4 text-lg font-bold text-fg">
                   {isHe ? conference.title : conference.titleEn}
                 </h4>
-                <p className="mt-1 text-sm text-white/45 leading-relaxed">
+                <p className="mt-1 text-sm text-fg/65 leading-relaxed">
                   {isHe ? conference.subtitle : conference.subtitleEn}
                 </p>
               </div>

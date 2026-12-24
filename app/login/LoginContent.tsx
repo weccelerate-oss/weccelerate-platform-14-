@@ -19,18 +19,18 @@ export function LoginContent() {
 
   return (
     <main
-      className="min-h-screen flex items-center justify-center bg-[#050810] px-4 sm:px-6 py-12 relative overflow-hidden"
+      className="min-h-screen flex items-center justify-center bg-page px-4 sm:px-6 py-12 relative overflow-hidden"
       dir={dir}
     >
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e27] via-[#050810] to-[#070b1e]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-page via-page to-page" />
 
       {/* Ambient glow — gold behind card */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#c8a951]/[0.04] rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute top-1/4 right-1/4 w-[300px] h-[300px] bg-cyan-500/[0.02] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/12 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-[300px] h-[300px] bg-mark/[0.02] rounded-full blur-[120px] pointer-events-none" />
 
       {/* Top gold accent line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c8a951]/30 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-md">
@@ -38,7 +38,7 @@ export function LoginContent() {
         <div className="flex justify-center mb-10">
           <Link href="/">
             <Image
-              src="/images/weccelerate-gold-trimmed.png"
+              src="/images/logos/weccelerate-logo-ink.png"
               alt="WeCcelerate"
               width={1391}
               height={291}
@@ -50,9 +50,9 @@ export function LoginContent() {
 
         {/* Password Reset Success Banner */}
         {isPasswordReset && (
-          <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3">
-            <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" />
-            <span className="text-emerald-400 text-sm">
+          <div className="mb-6 p-4 rounded-sm bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3">
+            <CheckCircle className="w-5 h-5 text-good flex-shrink-0" />
+            <span className="text-good text-sm">
               {t('login.resetSuccess')}
             </span>
           </div>
@@ -60,10 +60,10 @@ export function LoginContent() {
 
         {/* Heading */}
         <div className="text-center mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-fg mb-2">
             {t('login.welcome')}
           </h1>
-          <p className="text-white/40 text-sm">
+          <p className="text-fg/65 text-sm">
             {t('login.portalSubtitle')}
           </p>
         </div>
@@ -71,8 +71,8 @@ export function LoginContent() {
         {/* Login Form */}
         <Suspense
           fallback={
-            <div className="flex items-center justify-center p-12 bg-white/[0.03] rounded-2xl border border-white/[0.08]">
-              <Loader2 className="w-8 h-8 text-[#c8a951] animate-spin" />
+            <div className="flex items-center justify-center p-12 bg-fg/[0.03] rounded-sm border border-fg/15">
+              <Loader2 className="w-8 h-8 text-mark animate-spin" />
             </div>
           }
         >
@@ -81,13 +81,13 @@ export function LoginContent() {
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-fg/65">
             {t('login.contactAdmin')}
           </p>
         </div>
 
         {/* Trust Badge */}
-        <div className="mt-10 flex items-center justify-center gap-2 text-white/20">
+        <div className="mt-10 flex items-center justify-center gap-2 text-fg/65">
           <ShieldCheck className="w-4 h-4" />
           <span className="text-xs">{t('login.secure')}</span>
         </div>

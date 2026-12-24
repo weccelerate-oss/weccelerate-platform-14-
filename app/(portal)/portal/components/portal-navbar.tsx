@@ -39,14 +39,14 @@ export function PortalNavbar({ userName, userEmail, notifications = [] }: Portal
   const firstName = userName?.split(' ')[0] || 'יזם';
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0a0e27]/90 backdrop-blur-xl border-b border-white/[0.06]">
+    <header className="sticky top-0 z-40 bg-page/90 backdrop-blur-xl border-b border-fg/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Top row: Logo + User */}
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/portal/dashboard" className="flex items-center gap-2.5">
             <img
-              src="/images/weccelerate-gold-trimmed.png"
+              src="/images/logos/weccelerate-logo-ink.png"
               alt="WeCcelerate"
               className="h-12 w-auto object-contain"
             />
@@ -62,10 +62,10 @@ export function PortalNavbar({ userName, userEmail, notifications = [] }: Portal
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                    'flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-[#c8a951]/10 text-[#c8a951] border border-[#c8a951]/20'
-                      : 'text-white/50 hover:text-white/80 hover:bg-white/[0.04]'
+                      ? 'bg-accent/22 text-mark border border-mark/30'
+                      : 'text-fg/75 hover:text-fg/85 hover:bg-fg/[0.03]'
                   )}
                 >
                   <link.icon className="w-4 h-4" />
@@ -79,15 +79,15 @@ export function PortalNavbar({ userName, userEmail, notifications = [] }: Portal
           <div className="flex items-center gap-3">
             <NotificationBell initial={notifications} />
             <div className="hidden sm:block text-start">
-              <p className="text-xs font-medium text-white/70">{userName}</p>
-              <p className="text-[10px] text-white/30">{userEmail}</p>
+              <p className="text-xs font-medium text-fg/85">{userName}</p>
+              <p className="text-[10px] text-fg/65">{userEmail}</p>
             </div>
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#c8a951] to-[#e8d48b] flex items-center justify-center text-[#070b1e] font-semibold text-sm">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent flex items-center justify-center text-ink font-semibold text-sm">
               {firstName.charAt(0)}
             </div>
             <button
               onClick={() => signOut({ callbackUrl: '/login' })}
-              className="p-2 rounded-lg hover:bg-white/[0.06] transition-colors text-white/40 hover:text-white/70"
+              className="p-2 rounded-sm hover:bg-fg/[0.05] transition-colors text-fg/65 hover:text-fg/85"
               title="התנתק"
             >
               <LogOut className="w-4 h-4" />
@@ -105,10 +105,10 @@ export function PortalNavbar({ userName, userEmail, notifications = [] }: Portal
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors',
+                  'flex items-center gap-1 px-2.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors',
                   isActive
-                    ? 'bg-[#c8a951]/10 text-[#c8a951]'
-                    : 'text-white/40 hover:text-white/60'
+                    ? 'bg-accent/22 text-mark'
+                    : 'text-fg/65 hover:text-fg/75'
                 )}
               >
                 <link.icon className="w-3.5 h-3.5" />

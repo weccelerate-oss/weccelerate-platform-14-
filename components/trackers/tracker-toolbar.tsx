@@ -34,8 +34,8 @@ interface TrackerToolbarProps {
 }
 
 const secondaryBtn =
-  'inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] px-3.5 py-2 ' +
-  'text-[13px] font-semibold text-white/70 hover:border-[#c8a951]/40 hover:text-white ' +
+  'inline-flex items-center gap-1.5 rounded-sm border border-fg/15 px-3.5 py-2 ' +
+  'text-[13px] font-semibold text-fg/85 hover:border-mark/40 hover:text-fg ' +
   'transition-colors disabled:opacity-40';
 
 function SaveStatus({
@@ -50,7 +50,7 @@ function SaveStatus({
 >) {
   if (importProgress) {
     return (
-      <span className="inline-flex items-center gap-2 text-[12px] text-white/50">
+      <span className="inline-flex items-center gap-2 text-[12px] text-fg/75">
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
         מייבא {importProgress.done}/{importProgress.total}
       </span>
@@ -59,7 +59,7 @@ function SaveStatus({
 
   if (saveState === 'saving') {
     return (
-      <span className="inline-flex items-center gap-2 text-[12px] text-white/50">
+      <span className="inline-flex items-center gap-2 text-[12px] text-fg/75">
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
         שומר…
       </span>
@@ -71,7 +71,7 @@ function SaveStatus({
       <button
         type="button"
         onClick={onRefresh}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-[12px] font-semibold text-amber-200"
+        className="inline-flex items-center gap-1.5 rounded-sm border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-[12px] font-semibold text-amber-700"
       >
         <RefreshCw className="w-3.5 h-3.5" />
         עודכן במקום אחר — רענן
@@ -81,7 +81,7 @@ function SaveStatus({
 
   if (saveState === 'error') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12px] text-red-300">
+      <span className="inline-flex items-center gap-1.5 text-[12px] text-bad">
         <AlertTriangle className="w-3.5 h-3.5" />
         {errorMessage ?? 'לא נשמר'}
       </span>
@@ -89,13 +89,13 @@ function SaveStatus({
   }
 
   if (saveState === 'dirty') {
-    return <span className="text-[12px] text-white/35">שינויים לא שמורים…</span>;
+    return <span className="text-[12px] text-fg/65">שינויים לא שמורים…</span>;
   }
 
   if (saveState === 'saved' && savedAt) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12px] text-white/40">
-        <Check className="w-3.5 h-3.5 text-emerald-400/70" />
+      <span className="inline-flex items-center gap-1.5 text-[12px] text-fg/65">
+        <Check className="w-3.5 h-3.5 text-good" />
         נשמר ב-{savedAt}
       </span>
     );
@@ -124,21 +124,21 @@ export default function TrackerToolbar(props: TrackerToolbarProps) {
   return (
     <div className="mb-5 flex flex-wrap items-center gap-3 print:hidden">
       <div className="relative flex-1 min-w-[180px] max-w-sm">
-        <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25" />
+        <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-fg/65" />
         <input
           value={search}
           onChange={(e) => onSearch(e.target.value)}
           placeholder="חיפוש"
-          className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] py-2 pr-9 pl-3 text-[13px] text-white/85 placeholder:text-white/25 outline-none focus:border-[#c8a951]/40"
+          className="w-full rounded-sm border border-fg/15 bg-fg/[0.03] py-2 pr-9 pl-3 text-[13px] text-fg/85 placeholder:text-fg/65 outline-none focus:border-mark/40"
         />
       </div>
 
-      <span className="text-[12px] text-white/35 tabular-nums">
+      <span className="text-[12px] text-fg/65 tabular-nums">
         {rowCount.toLocaleString('he-IL')} {countNoun}
       </span>
 
       {warningCount > 0 && (
-        <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-400/[0.07] px-2.5 py-1 text-[12px] text-amber-200/90">
+        <span className="inline-flex items-center gap-1.5 rounded-sm border border-amber-400/30 bg-amber-400/[0.07] px-2.5 py-1 text-[12px] text-amber-700">
           <AlertTriangle className="w-3.5 h-3.5" />
           {warningCount} שדות לבדיקה
         </span>
@@ -152,7 +152,7 @@ export default function TrackerToolbar(props: TrackerToolbarProps) {
         <button
           type="button"
           onClick={onAdd}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#c8a951] to-[#e8d48b] px-4 py-2 text-[13px] font-bold text-[#1d1704] shadow-[0_8px_26px_-10px_rgba(200,169,81,.6)] hover:brightness-105 transition"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-gradient-to-l from-accent to-accent px-4 py-2 text-[13px] font-bold text-ink hover:brightness-105 transition"
         >
           <Plus className="w-4 h-4" />
           {addLabel}
@@ -177,7 +177,7 @@ export default function TrackerToolbar(props: TrackerToolbarProps) {
             ייצוא לאקסל
           </button>
           <button type="button" onClick={onCopy} className={cn(secondaryBtn, 'hidden sm:inline-flex')}>
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-good" /> : <Copy className="w-3.5 h-3.5" />}
             {copied ? 'הועתק' : 'העתק ללוח'}
           </button>
           <button type="button" onClick={onPrint} className={cn(secondaryBtn, 'hidden lg:inline-flex')}>

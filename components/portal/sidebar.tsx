@@ -127,10 +127,10 @@ export function PortalSidebar({ role }: PortalSidebarProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all',
+                'flex items-center gap-3 px-3 py-2.5 rounded-sm transition-all',
                 'group relative',
                 isActive
-                  ? 'bg-cyan-500/10 text-cyan-400'
+                  ? 'bg-mark/10 text-mark'
                   : 'text-slate-400 hover:bg-slate-800 hover:text-white'
               )}
             >
@@ -138,14 +138,14 @@ export function PortalSidebar({ role }: PortalSidebarProps) {
               {isActive && (
                 <motion.div
                   layoutId="sidebar-indicator"
-                  className="absolute right-0 w-1 h-6 bg-cyan-500 rounded-l-full"
+                  className="absolute right-0 w-1 h-6 bg-mark rounded-l-full"
                 />
               )}
 
               {/* Icon */}
               <span className={cn(
                 'flex-shrink-0',
-                isActive && 'text-cyan-400'
+                isActive && 'text-mark'
               )}>
                 {item.icon}
               </span>
@@ -157,17 +157,17 @@ export function PortalSidebar({ role }: PortalSidebarProps) {
 
               {/* Badge */}
               {!isCollapsed && item.badge && (
-                <span className="px-2 py-0.5 text-xs font-medium bg-cyan-500 text-white rounded-full">
+                <span className="px-2 py-0.5 text-xs font-medium bg-mark text-white rounded-full">
                   {item.badge}
                 </span>
               )}
 
               {/* Tooltip for collapsed state */}
               {isCollapsed && (
-                <div className="absolute right-full mr-2 px-2 py-1 bg-slate-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50">
+                <div className="absolute right-full mr-2 px-2 py-1 bg-slate-800 text-white text-sm rounded-sm opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50">
                   {item.label}
                   {item.badge && (
-                    <span className="mr-2 px-1.5 py-0.5 text-xs bg-cyan-500 rounded-full">
+                    <span className="mr-2 px-1.5 py-0.5 text-xs bg-mark rounded-full">
                       {item.badge}
                     </span>
                   )}
@@ -182,7 +182,7 @@ export function PortalSidebar({ role }: PortalSidebarProps) {
       <div className="p-4 border-t border-slate-800">
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-sm hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
         >
           {isCollapsed ? (
             <ChevronLeft className="w-5 h-5" />

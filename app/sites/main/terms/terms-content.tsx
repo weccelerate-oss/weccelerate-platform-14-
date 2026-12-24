@@ -11,33 +11,33 @@ export function TermsContent() {
   return (
     <div>
       {/* Language Tabs */}
-      <div className="flex border-b border-white/[0.06] mb-10">
+      <div className="flex border-b border-fg/15 mb-10">
         <button
           onClick={() => setLang('he')}
           className={`px-6 py-3 text-sm font-semibold transition-colors relative ${
             lang === 'he'
-              ? 'text-white'
-              : 'text-white/40 hover:text-white/60'
+              ? 'text-fg'
+              : 'text-fg/65 hover:text-fg/75'
           }`}
           aria-pressed={lang === 'he'}
         >
           עברית
           {lang === 'he' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#c8a951]" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent" />
           )}
         </button>
         <button
           onClick={() => setLang('en')}
           className={`px-6 py-3 text-sm font-semibold transition-colors relative ${
             lang === 'en'
-              ? 'text-white'
-              : 'text-white/40 hover:text-white/60'
+              ? 'text-fg'
+              : 'text-fg/65 hover:text-fg/75'
           }`}
           aria-pressed={lang === 'en'}
         >
           English
           {lang === 'en' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#c8a951]" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent" />
           )}
         </button>
       </div>
@@ -53,9 +53,9 @@ export function TermsContent() {
 // =============================================================================
 
 const sectionHeadingClass =
-  'text-xl font-bold text-white mb-4 mt-10 first:mt-0';
-const paragraphClass = 'text-white/60 leading-relaxed mb-4';
-const subHeadingClass = 'font-semibold text-white/80 mb-2 mt-6';
+  'text-xl font-bold text-fg mb-4 mt-10 first:mt-0';
+const paragraphClass = 'text-fg/75 leading-relaxed mb-4';
+const subHeadingClass = 'font-semibold text-fg/85 mb-2 mt-6';
 
 // =============================================================================
 // HEBREW TERMS
@@ -114,7 +114,7 @@ function HebrewTerms() {
       <h2 className={sectionHeadingClass}>5. פרטיות</h2>
       <p className={paragraphClass}>
         אנו מכבדים את פרטיות המשתמשים. השימוש באתר כפוף ל
-        <Link href="/privacy" className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2">
+        <Link href="/privacy" className="text-mark hover:text-fg underline underline-offset-2">
           מדיניות הפרטיות
         </Link>{' '}
         שלנו, המפרטת כיצד נאסף ומעובד המידע (כולל Cookies וטפסי לידים).
@@ -130,12 +130,12 @@ function HebrewTerms() {
       <p className={paragraphClass}>
         לשאלות בנוגע לתנאי השימוש, ניתן לפנות אלינו:
       </p>
-      <ul className="text-white/60 leading-relaxed mb-4 list-none space-y-1">
+      <ul className="text-fg/75 leading-relaxed mb-4 list-none space-y-1">
         <li>
           אימייל:{' '}
           <a
             href="mailto:info@weccelerate.co.il"
-            className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2"
+            className="text-mark hover:text-fg underline underline-offset-2"
           >
             info@weccelerate.co.il
           </a>
@@ -144,7 +144,7 @@ function HebrewTerms() {
           טלפון:{' '}
           <a
             href="tel:+972555647538"
-            className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2"
+            className="text-mark hover:text-fg underline underline-offset-2"
           >
             055-564-7538
           </a>
@@ -215,7 +215,7 @@ function EnglishTerms() {
       <h2 className={sectionHeadingClass}>5. Privacy</h2>
       <p className={paragraphClass}>
         We respect your privacy. Use of the Site is subject to our{' '}
-        <Link href="/privacy" className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2">
+        <Link href="/privacy" className="text-mark hover:text-fg underline underline-offset-2">
           Privacy Policy
         </Link>
         , which details how data is collected and processed (including
@@ -233,12 +233,12 @@ function EnglishTerms() {
       <p className={paragraphClass}>
         For questions regarding these Terms, please contact us at:
       </p>
-      <ul className="text-white/60 leading-relaxed mb-4 list-none space-y-1">
+      <ul className="text-fg/75 leading-relaxed mb-4 list-none space-y-1">
         <li>
           Email:{' '}
           <a
             href="mailto:info@weccelerate.co.il"
-            className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2"
+            className="text-mark hover:text-fg underline underline-offset-2"
           >
             info@weccelerate.co.il
           </a>
@@ -247,7 +247,7 @@ function EnglishTerms() {
           Phone:{' '}
           <a
             href="tel:+972555647538"
-            className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2"
+            className="text-mark hover:text-fg underline underline-offset-2"
           >
             +972-55-564-7538
           </a>

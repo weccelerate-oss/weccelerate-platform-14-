@@ -141,29 +141,29 @@ export function renderGeneratedGuide(g: GeneratedGuide) {
       ))}
 
       <article
-        className="min-h-screen bg-[#070b1e] text-white font-heebo"
+        className="min-h-screen bg-page text-fg font-heebo"
         id="main-content"
         dir="rtl"
       >
-        <header className="relative overflow-hidden border-b border-white/5 pt-28 pb-12 md:pt-36 md:pb-16">
+        <header className="relative overflow-hidden border-b border-fg/15 pt-28 pb-12 md:pt-36 md:pb-16">
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(200,169,81,0.10) 0%, transparent 70%)',
+                'none',
             }}
           />
           <div className="container mx-auto px-4 relative z-10 max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/40">
-              <Link href="/" className="hover:text-white/80 transition-colors">בית</Link>
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/65">
+              <Link href="/" className="hover:text-fg/85 transition-colors">בית</Link>
               <span className="mx-2">›</span>
-              <Link href="/guides" className="hover:text-white/80 transition-colors">מדריכים</Link>
+              <Link href="/guides" className="hover:text-fg/85 transition-colors">מדריכים</Link>
               <span className="mx-2">›</span>
-              <span aria-current="page" className="text-white/80">{g.titleHe}</span>
+              <span aria-current="page" className="text-fg/85">{g.titleHe}</span>
             </nav>
 
-            <div className="mb-3 flex items-center gap-3 text-xs text-white/40">
-              <span className="rounded-full border border-[#c8a951]/30 bg-[#c8a951]/10 px-3 py-1 font-semibold text-[#e8d48b] uppercase tracking-wider">
+            <div className="mb-3 flex items-center gap-3 text-xs text-fg/65">
+              <span className="rounded-full border border-mark/30 bg-accent/22 px-3 py-1 font-semibold text-mark">
                 {g.category}
               </span>
               {g.wordCount && <span>{Math.ceil(g.wordCount / 220)} דק׳ קריאה</span>}
@@ -173,11 +173,11 @@ export function renderGeneratedGuide(g: GeneratedGuide) {
             <h1 className="mb-6 text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-tight">
               {g.titleHe}
             </h1>
-            <div className="rounded-2xl border border-[#c8a951]/25 bg-gradient-to-br from-[#c8a951]/[0.08] via-transparent to-[#c8a951]/[0.04] p-5">
-              <div className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[#c8a951]">
+            <div className="rounded-sm border border-mark/30 bg-gradient-to-br from-accent/18 via-transparent to-accent/12 p-5">
+              <div className="mb-2 text-xs font-bold text-mark">
                 תקציר
               </div>
-              <p data-speakable className="text-lg leading-relaxed text-white">
+              <p data-speakable className="text-lg leading-relaxed text-fg">
                 {g.metaDescription}
               </p>
             </div>
@@ -185,7 +185,7 @@ export function renderGeneratedGuide(g: GeneratedGuide) {
         </header>
 
         <div className="container mx-auto px-4 py-10 md:py-14 max-w-3xl">
-          <div className="space-y-1 text-white/75 leading-relaxed">{blocks}</div>
+          <div className="space-y-1 text-fg/85 leading-relaxed">{blocks}</div>
           <GuideLeadForm category={g.category} placement="end" />
           <NewsletterBox />
         </div>
@@ -240,7 +240,7 @@ function parseMarkdown(md: string, midInsert?: React.ReactNode): React.ReactNode
   const flushList = () => {
     if (listBuffer.length > 0) {
       out.push(
-        <ul key={`l${out.length}`} className="my-4 list-disc space-y-1.5 pr-6 marker:text-[#c8a951]">
+        <ul key={`l${out.length}`} className="my-4 list-disc space-y-1.5 pr-6 marker:text-mark">
           {listBuffer.map((item, i) => (
             <li key={i}>{renderInline(item)}</li>
           ))}
@@ -253,7 +253,7 @@ function parseMarkdown(md: string, midInsert?: React.ReactNode): React.ReactNode
   const flushParagraph = () => {
     if (buffer.length > 0) {
       out.push(
-        <p key={`p${out.length}`} className="my-4 leading-relaxed text-white/75">
+        <p key={`p${out.length}`} className="my-4 leading-relaxed text-fg/85">
           {renderInline(buffer.join(' '))}
         </p>,
       );
@@ -269,12 +269,12 @@ function parseMarkdown(md: string, midInsert?: React.ReactNode): React.ReactNode
       flushParagraph(); flushList();
       h2Count += 1;
       if (h2Count === 3 && midInsert) out.push(midInsert);
-      out.push(<h2 key={`h${out.length}`} className="mt-10 mb-4 text-2xl md:text-3xl font-bold tracking-tight text-white">{renderInline(line.slice(3))}</h2>);
+      out.push(<h2 key={`h${out.length}`} className="mt-10 mb-4 text-2xl md:text-3xl font-bold tracking-tight text-fg">{renderInline(line.slice(3))}</h2>);
       continue;
     }
     if (line.startsWith('### ')) {
       flushParagraph(); flushList();
-      out.push(<h3 key={`h${out.length}`} className="mt-6 mb-3 text-xl font-semibold text-[#e8d48b]">{renderInline(line.slice(4))}</h3>);
+      out.push(<h3 key={`h${out.length}`} className="mt-6 mb-3 text-xl font-semibold text-mark">{renderInline(line.slice(4))}</h3>);
       continue;
     }
     if (/^\s*[-*]\s+/.test(line)) {
@@ -305,7 +305,7 @@ function renderInline(text: string): React.ReactNode {
   while ((m = re.exec(text)) !== null) {
     if (m.index > lastIndex) parts.push(text.slice(lastIndex, m.index));
     if (m[1]) {
-      parts.push(<a key={key++} href={m[3]} className="text-[#e8d48b] hover:text-[#c8a951] hover:underline">{m[2]}</a>);
+      parts.push(<a key={key++} href={m[3]} className="text-mark hover:text-mark hover:underline">{m[2]}</a>);
     } else if (m[4]) {
       // Recurse so links nested inside bold — David's favorite CTA pattern
       // **[text](url)** — render as links instead of raw markdown.

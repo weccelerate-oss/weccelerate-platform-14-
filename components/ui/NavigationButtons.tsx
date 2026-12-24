@@ -87,7 +87,7 @@ export function NavigationButtons({
         aria-label={t('chrome.nav.googleMaps')}
         className={`${btnClass} ${
           variant === 'dark'
-            ? 'bg-white/10 hover:bg-white/20'
+            ? 'bg-fg/10 hover:bg-fg/20'
             : 'bg-white hover:bg-gray-50'
         }`}
       >
@@ -102,7 +102,7 @@ export function NavigationButtons({
         aria-label={t('chrome.nav.waze')}
         className={`${btnClass} ${
           variant === 'dark'
-            ? 'bg-white/10 hover:bg-white/20'
+            ? 'bg-fg/10 hover:bg-fg/20'
             : 'bg-white hover:bg-gray-50'
         }`}
       >
@@ -130,8 +130,8 @@ export function LocationMap({
   const { t } = useLanguage();
   return (
     <div
-      className={`relative rounded-xl overflow-hidden ${
-        variant === 'dark' ? 'border border-white/10' : 'border border-gray-200 shadow-sm'
+      className={`relative rounded-sm overflow-hidden ${
+        variant === 'dark' ? 'border border-fg/15' : 'border border-gray-200 shadow-sm'
       } ${className}`}
       style={{ height }}
     >

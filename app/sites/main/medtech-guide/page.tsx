@@ -133,29 +133,29 @@ export default function MedTechGuidePillar() {
  dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPillarSchema()) }}
  />
 
- <main className="min-h-screen bg-[#070b1e]" id="main-content">
+ <main className="min-h-screen bg-page" id="main-content">
  <div className="mx-auto max-w-5xl px-4 py-12 md:py-16" dir="rtl">
- <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/50">
- <Link href="/" className="hover:text-[#c8a951]">
+ <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
+ <Link href="/" className="hover:text-mark">
  בית
  </Link>
  <span className="mx-2">›</span>
- <span aria-current="page" className="text-white">
+ <span aria-current="page" className="text-fg">
  מדריך MedTech
  </span>
  </nav>
 
  {/* Hero */}
  <header className="mb-12">
- <div className="mb-3 inline-block rounded-full bg-[#c8a951]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#c8a951]">
+ <div className="mb-3 inline-block rounded-full bg-accent/22 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-mark">
  שותפות בלעדית עם לאומית שירותי בריאות
  </div>
- <h1 className="mb-4 text-3xl font-bold text-white md:text-5xl">
+ <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
  מדריך MedTech / סטארטאפ רפואי בישראל
  </h1>
  <p
  data-speakable
- className="max-w-3xl text-lg leading-relaxed text-white/70"
+ className="max-w-3xl text-lg leading-relaxed text-fg/85"
  >
  WeCcelerate היא Venture Builder ומאיץ סטארטאפים בישראל למיזמים רפואיים, בזכות שותפות בלעדית עם לאומית
  שירותי בריאות שמספקת גישה למאגר נתונים קליני אנונימי ולפעילות קלינית רחבת היקף.
@@ -165,21 +165,21 @@ export default function MedTechGuidePillar() {
 
  {/* Value propositions — what entrepreneurs gain */}
  <div className="mt-8 grid gap-4 md:grid-cols-3">
- <div className="border border-[#c8a951]/30 bg-[#c8a951]/10 p-5">
- <div className="mb-2 text-base font-bold text-[#e8d48b]">גישה לעולם הקליני</div>
- <div className="text-sm text-[#e8d48b]">
+ <div className="border border-mark/30 bg-accent/22 p-5">
+ <div className="mb-2 text-base font-bold text-mark">גישה לעולם הקליני</div>
+ <div className="text-sm text-mark">
  השותפות עם לאומית פותחת ערוץ נגישות לעולם הרפואה — דאטה אנונימית באישור ועדת הלסינקי, רופאים מומחים ופיילוטים קליניים.
  </div>
  </div>
- <div className="border border-[#c8a951]/30 bg-[#c8a951]/10 p-5">
- <div className="mb-2 text-base font-bold text-[#e8d48b]">ליווי רגולטורי</div>
- <div className="text-sm text-[#e8d48b]">
+ <div className="border border-mark/30 bg-accent/22 p-5">
+ <div className="mb-2 text-base font-bold text-mark">ליווי רגולטורי</div>
+ <div className="text-sm text-mark">
  הכוונה מקצועית בכל שלבי הרגולציה — ועדת הלסינקי, FDA 510(k), CE Marking, אישור משרד הבריאות הישראלי.
  </div>
  </div>
- <div className="border border-[#c8a951]/30 bg-[#c8a951]/10 p-5">
- <div className="mb-2 text-base font-bold text-[#e8d48b]">ייעוץ קליני-עסקי</div>
- <div className="text-sm text-[#e8d48b]">
+ <div className="border border-mark/30 bg-accent/22 p-5">
+ <div className="mb-2 text-base font-bold text-mark">ייעוץ קליני-עסקי</div>
+ <div className="text-sm text-mark">
  ליווי עסקי מותאם לעולם ה-MedTech — ולידציה קלינית, מודלים עסקיים, הכנה למשקיעים מתמחים.
  </div>
  </div>
@@ -189,15 +189,15 @@ export default function MedTechGuidePillar() {
  {/* Quick TOC */}
  <nav
  aria-label="תוכן עניינים"
- className="mb-12 border border-white/[0.06] bg-white/[0.05] p-5"
+ className="mb-12 border border-fg/15 bg-fg/[0.04] p-5"
  >
- <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white/50">
+ <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/75">
  קפצו לסעיף
  </h2>
- <ol className="grid list-decimal gap-1.5 pr-5 text-white/70">
+ <ol className="grid list-decimal gap-1.5 pr-5 text-fg/85">
  {sections.map((s) => (
  <li key={s.id}>
- <a href={`#${s.id}`} className="hover:text-[#c8a951] hover:underline">
+ <a href={`#${s.id}`} className="hover:text-mark hover:underline">
  {s.title}
  </a>
  </li>
@@ -209,10 +209,10 @@ export default function MedTechGuidePillar() {
  <div className="space-y-14">
  {sections.map((section) => (
  <section key={section.id} id={section.id} className="scroll-mt-24">
- <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">
+ <h2 className="mb-3 text-2xl font-bold text-fg md:text-3xl">
  {section.title}
  </h2>
- <p className="mb-6 max-w-3xl text-white/70">{section.summary}</p>
+ <p className="mb-6 max-w-3xl text-fg/85">{section.summary}</p>
 
  <div className="grid gap-4 md:grid-cols-2">
  {section.slugs.map((slug) => {
@@ -222,16 +222,16 @@ export default function MedTechGuidePillar() {
  <Link
  key={slug}
  href={`/guides/${slug}`}
- className="group flex flex-col border border-white/[0.06] bg-white/[0.03] p-5 transition hover:border-[#c8a951]/50 hover:"
+ className="group flex flex-col border border-fg/15 bg-fg/[0.03] p-5 transition hover:border-mark/50 hover:"
  >
- <h3 className="mb-2 text-lg font-semibold text-white group-hover:text-[#c8a951]">
+ <h3 className="mb-2 text-lg font-semibold text-fg group-hover:text-mark">
  {g.h1}
  </h3>
- <p className="mb-3 flex-1 text-sm leading-relaxed text-white/60">
+ <p className="mb-3 flex-1 text-sm leading-relaxed text-fg/75">
  {g.metaDescription}
  </p>
- <div className="flex items-center justify-between text-xs text-white/50">
- <span className="rounded-full bg-[#c8a951]/10 px-2 py-1 font-medium text-[#c8a951]">
+ <div className="flex items-center justify-between text-xs text-fg/75">
+ <span className="rounded-full bg-accent/22 px-2 py-1 font-medium text-mark">
  {g.targetKeyword}
  </span>
  <span>{g.readingTimeMinutes} דק׳</span>
@@ -245,11 +245,11 @@ export default function MedTechGuidePillar() {
  </div>
 
  {/* Speakable answer — Leumit partnership benefits */}
- <section className="mt-16 border border-[#c8a951]/30 bg-[#c8a951]/10 p-8">
- <h2 className="mb-3 text-xl font-bold text-white">
+ <section className="mt-16 border border-mark/30 bg-accent/22 p-8">
+ <h2 className="mb-3 text-xl font-bold text-fg">
  למה לבחור ב-WeCcelerate למיזם רפואי
  </h2>
- <p data-speakable className="text-white leading-relaxed">
+ <p data-speakable className="text-fg leading-relaxed">
  WeCcelerate היא Venture Builder עם שותפות אסטרטגית בלעדית עם לאומית שירותי בריאות —
  שילוב שמעניק ללקוחותינו יתרונות שקשה למצוא במקום אחר: גישה למאגר נתונים קליני אנונימי
  לאימון מודלי AI, פיילוטים קליניים במרפאות לאומית עם מטופלים אמיתיים, ייעוץ של רופאי-מומחים
@@ -259,23 +259,23 @@ export default function MedTechGuidePillar() {
  </section>
 
  {/* External link to Leumit subdomain */}
- <section className="mt-8 border border-white/[0.12] bg-white/[0.05] p-6 text-center">
- <h2 className="mb-2 text-xl font-bold text-white">
+ <section className="mt-8 border border-fg/15 bg-fg/[0.04] p-6 text-center">
+ <h2 className="mb-2 text-xl font-bold text-fg">
  למידע מפורט על מסלול MedTech של Leumit × WeCcelerate
  </h2>
- <p className="mb-4 text-white/70">
+ <p className="mb-4 text-fg/85">
  דף ייעודי לתוכנית — ששת המסלולים, האיש הקבוע מ-FDA, וטופס פנייה מהיר.
  </p>
  <a
  href="https://weccelerate.co.il/services/medtech-leumit"
- className="inline-block bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-semibold text-[#070b1e] transition hover:opacity-90"
+ className="inline-block bg-gradient-to-r from-accent to-accent px-6 py-3 font-semibold text-ink transition hover:opacity-90"
  >
  עוד על מסלול MedTech של לאומית →
  </a>
  </section>
 
  {/* CTA */}
- <section className="mt-12 border border-white/[0.06] bg-[#0d1321] p-10 text-center text-white">
+ <section className="mt-12 border border-fg/15 bg-panel p-10 text-center text-fg">
  <h2 className="mb-3 text-2xl font-bold md:text-3xl">בונים סטארטאפ רפואי?</h2>
  <p className="mb-6 text-lg opacity-90">
  בשיחת הכרות נבחן את הרעיון ונבדוק התאמה לתוכנית Leumit × WeCcelerate.
@@ -283,13 +283,13 @@ export default function MedTechGuidePillar() {
  <div className="flex flex-wrap justify-center gap-3">
  <Link
  href="/contact"
- className="bg-gradient-to-r from-[#c8a951] to-[#e8d48b] px-6 py-3 font-bold text-[#070b1e] transition hover:opacity-90"
+ className="bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink transition hover:opacity-90"
  >
  שיחת הכרות →
  </Link>
  <Link
  href="/services/medtech-leumit"
- className="border border-white/20 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+ className="border border-fg/30 px-6 py-3 font-semibold text-fg transition hover:bg-fg/10"
  >
  עוד על השירות
  </Link>

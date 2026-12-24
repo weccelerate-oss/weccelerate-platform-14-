@@ -82,8 +82,8 @@ export function VideoGrid({ videos }: { videos: VideoItem[] }) {
             onClick={() => setActiveCategory(cat)}
             className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
               activeCategory === cat
-                ? 'bg-[#c8a951] text-[#070b1e]'
-                : 'bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white border border-white/[0.06]'
+                ? 'bg-accent text-ink'
+                : 'bg-fg/[0.04] text-fg/75 hover:bg-fg/10 hover:text-fg border border-fg/15'
             }`}
           >
             {categoryLabel(cat)}
@@ -93,7 +93,7 @@ export function VideoGrid({ videos }: { videos: VideoItem[] }) {
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <p className="text-center text-white/40 py-20">{t('videos.grid.empty')}</p>
+        <p className="text-center text-fg/65 py-20">{t('videos.grid.empty')}</p>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((video) => (
@@ -119,7 +119,7 @@ function VideoCard({ video }: { video: VideoItem }) {
 
   return (
     <div
-      className="group block bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300"
+      className="group block bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300"
     >
       {/* Thumbnail / Inline Player */}
       <div className="relative aspect-video overflow-hidden">
@@ -144,8 +144,8 @@ function VideoCard({ video }: { video: VideoItem }) {
               className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/40 transition-colors duration-300 cursor-pointer"
               aria-label={t('videos.grid.playAria').replace('{title}', video.title)}
             >
-              <div className="w-14 h-14 rounded-full bg-[#c8a951] flex items-center justify-center shadow-lg opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
-                <Play className="w-6 h-6 text-[#070b1e] fill-[#070b1e] mr-[-2px]" />
+              <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center shadow-lg opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+                <Play className="w-6 h-6 text-ink fill-ink mr-[-2px]" />
               </div>
             </button>
             {/* Duration Badge */}
@@ -158,7 +158,7 @@ function VideoCard({ video }: { video: VideoItem }) {
         )}
         {/* Category Badge */}
         {!playing && (
-          <span className="absolute top-3 start-3 bg-[#c8a951]/20 text-[#c8a951] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#c8a951]/30 backdrop-blur-sm">
+          <span className="absolute top-3 start-3 bg-accent/44 text-mark text-[10px] font-bold px-2.5 py-1 rounded-full border border-mark/30 backdrop-blur-sm">
             {categoryLabel(video.category)}
           </span>
         )}
@@ -166,15 +166,15 @@ function VideoCard({ video }: { video: VideoItem }) {
 
       {/* Info */}
       <div className="p-5">
-        <h3 className="text-white font-semibold text-base mb-2 line-clamp-2 group-hover:text-[#c8a951] transition-colors">
+        <h3 className="text-fg font-semibold text-base mb-2 line-clamp-2 group-hover:text-mark transition-colors">
           {video.title}
         </h3>
         {video.description && (
-          <p className="text-white/40 text-sm line-clamp-2 mb-4">
+          <p className="text-fg/65 text-sm line-clamp-2 mb-4">
             {video.description}
           </p>
         )}
-        <div className="flex items-center gap-4 text-white/30 text-xs">
+        <div className="flex items-center gap-4 text-fg/65 text-xs">
           {video.speaker && (
             <span className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />

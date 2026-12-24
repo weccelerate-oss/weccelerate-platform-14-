@@ -33,8 +33,8 @@ export default async function LeadsTrackerPage() {
   return (
     <>
       <header className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-black text-white/95">{definition.title}</h1>
-        <p className="mt-1.5 text-sm text-white/45">{definition.subtitle}</p>
+        <h1 className="text-2xl sm:text-3xl font-black text-fg">{definition.title}</h1>
+        <p className="mt-1.5 text-sm text-fg/65">{definition.subtitle}</p>
       </header>
 
       <TrackerScreen slug={SLUG} initialRows={rows} initialVersion={version} />

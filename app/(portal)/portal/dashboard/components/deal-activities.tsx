@@ -56,11 +56,11 @@ const ACTIVITY_ICONS: Record<string, React.ReactNode> = {
 };
 
 const ACTIVITY_COLORS: Record<string, { icon: string; bg: string }> = {
-  call: { icon: 'text-blue-400', bg: 'bg-blue-500/10' },
-  meeting: { icon: 'text-violet-400', bg: 'bg-violet-500/10' },
-  task: { icon: 'text-amber-400', bg: 'bg-amber-500/10' },
-  email: { icon: 'text-cyan-400', bg: 'bg-cyan-500/10' },
-  deadline: { icon: 'text-red-400', bg: 'bg-red-500/10' },
+  call: { icon: 'text-mark', bg: 'bg-blue-500/10' },
+  meeting: { icon: 'text-violet-700', bg: 'bg-violet-500/10' },
+  task: { icon: 'text-amber-700', bg: 'bg-amber-500/10' },
+  email: { icon: 'text-mark', bg: 'bg-mark/10' },
+  deadline: { icon: 'text-bad', bg: 'bg-red-500/10' },
 };
 
 const ACTIVITY_LABELS: Record<string, string> = {
@@ -103,18 +103,18 @@ export function DealActivities({ activities }: DealActivitiesProps) {
   const totalCount = activities.length;
 
   return (
-    <div className="bg-white/[0.03] backdrop-blur-md rounded-2xl border border-white/[0.08] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+    <div className="bg-fg/[0.03] backdrop-blur-md rounded-sm border border-fg/15 overflow-hidden">
       {/* Header */}
-      <div className="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
+      <div className="px-5 py-4 border-b border-fg/15 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h2 className="text-[15px] font-semibold text-white/90">התקדמות בתהליך</h2>
+          <h2 className="text-[15px] font-semibold text-fg">התקדמות בתהליך</h2>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-white/50">
+          <span className="text-xs font-medium text-fg/75">
             {doneCount}/{totalCount}
           </span>
-          <div className="p-1.5 bg-[#c8a951]/10 rounded-lg">
-            <Activity className="w-3.5 h-3.5 text-[#c8a951]" />
+          <div className="p-1.5 bg-accent/22 rounded-sm">
+            <Activity className="w-3.5 h-3.5 text-mark" />
           </div>
         </div>
       </div>
@@ -123,7 +123,7 @@ export function DealActivities({ activities }: DealActivitiesProps) {
       <div className="px-3 py-2 space-y-0.5 max-h-[400px] overflow-y-auto">
         {activities.map((activity, index) => {
           const icon = ACTIVITY_ICONS[activity.type] || <Circle className="w-3.5 h-3.5" />;
-          const colors = ACTIVITY_COLORS[activity.type] || { icon: 'text-white/40', bg: 'bg-white/[0.04]' };
+          const colors = ACTIVITY_COLORS[activity.type] || { icon: 'text-fg/65', bg: 'bg-fg/[0.03]' };
           const label = ACTIVITY_LABELS[activity.type] || activity.type;
 
           return (
@@ -133,18 +133,18 @@ export function DealActivities({ activities }: DealActivitiesProps) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 + index * 0.03 }}
               className={cn(
-                'flex items-start gap-3 p-2.5 rounded-xl transition-colors',
-                activity.done ? 'opacity-60' : 'hover:bg-white/[0.02]'
+                'flex items-start gap-3 p-2.5 rounded-sm transition-colors',
+                activity.done ? 'opacity-60' : 'hover:bg-fg/[0.03]'
               )}
             >
               {/* Status + Icon */}
               <div className="flex items-center gap-2 flex-shrink-0 mt-0.5">
                 {activity.done ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-good" />
                 ) : (
-                  <Circle className="w-4 h-4 text-white/20" />
+                  <Circle className="w-4 h-4 text-fg/50" />
                 )}
-                <div className={cn('w-7 h-7 rounded-lg flex items-center justify-center', colors.bg, colors.icon)}>
+                <div className={cn('w-7 h-7 rounded-sm flex items-center justify-center', colors.bg, colors.icon)}>
                   {icon}
                 </div>
               </div>
@@ -154,14 +154,14 @@ export function DealActivities({ activities }: DealActivitiesProps) {
                 <div className="flex items-center gap-2">
                   <span className={cn(
                     'text-xs font-medium px-1.5 py-0.5 rounded',
-                    activity.done ? 'bg-emerald-500/10 text-emerald-400' : 'bg-white/[0.04] text-white/50'
+                    activity.done ? 'bg-emerald-500/10 text-good' : 'bg-fg/[0.03] text-fg/75'
                   )}>
                     {label}
                   </span>
                   {activity.dueDate && (
                     <span className={cn(
                       'text-[10px]',
-                      activity.done ? 'text-white/30' : 'text-white/40'
+                      activity.done ? 'text-fg/65' : 'text-fg/65'
                     )}>
                       {formatDate(activity.dueDate)}
                       {activity.dueTime && ` · ${formatTime(activity.dueTime)}`}
@@ -170,12 +170,12 @@ export function DealActivities({ activities }: DealActivitiesProps) {
                 </div>
                 <p className={cn(
                   'text-sm mt-1',
-                  activity.done ? 'text-white/30 line-through' : 'text-white/80'
+                  activity.done ? 'text-fg/65 line-through' : 'text-fg/85'
                 )}>
                   {activity.subject}
                 </p>
                 {activity.location && !activity.done && (
-                  <p className="text-[11px] text-white/30 mt-0.5 flex items-center gap-1">
+                  <p className="text-[11px] text-fg/65 mt-0.5 flex items-center gap-1">
                     <MapPin className="w-3 h-3" />
                     {activity.location}
                   </p>

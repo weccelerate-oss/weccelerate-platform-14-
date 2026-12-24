@@ -46,11 +46,11 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
 
   // Role badge colors
   const roleBadgeColors: Record<UserRole, string> = {
-    ADMIN: 'bg-red-500/20 text-red-400',
-    ENTREPRENEUR: 'bg-cyan-500/20 text-cyan-400',
-    MENTOR: 'bg-purple-500/20 text-purple-400',
-    INVESTOR: 'bg-amber-500/20 text-amber-400',
-    PARTNER: 'bg-emerald-500/20 text-emerald-400',
+    ADMIN: 'bg-red-500/20 text-bad',
+    ENTREPRENEUR: 'bg-mark/20 text-mark',
+    MENTOR: 'bg-purple-500/20 text-mark',
+    INVESTOR: 'bg-amber-500/20 text-amber-700',
+    PARTNER: 'bg-emerald-500/20 text-good',
   };
 
   const roleLabels: Record<UserRole, string> = {
@@ -69,7 +69,7 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
           <div className="flex items-center gap-4">
             <a href="/portal" className="flex items-center gap-3">
               <Image
-                src="/images/logos/weccelerate-logo.jpeg"
+                src="/images/logos/weccelerate-logo-ink.png"
                 alt="WeCcelerate"
                 width={140}
                 height={35}
@@ -84,15 +84,15 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-4">
             {/* Notifications */}
-            <button className="relative p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
+            <button className="relative p-2 rounded-sm hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
               <Bell className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-cyan-500 rounded-full" />
+              <span className="absolute top-1 right-1 w-2 h-2 bg-mark rounded-full" />
             </button>
 
             {/* Settings */}
             <a 
               href="/portal/settings" 
-              className="p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+              className="p-2 rounded-sm hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
             >
               <Settings className="w-5 h-5" />
             </a>
@@ -101,10 +101,10 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
             <div className="relative">
               <button
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                className="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-800 transition-colors"
+                className="flex items-center gap-3 p-2 rounded-sm hover:bg-slate-800 transition-colors"
               >
                 {/* Avatar */}
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center overflow-hidden">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent text-ink flex items-center justify-center overflow-hidden">
                   {user.image ? (
                     <img 
                       src={user.image} 
@@ -112,14 +112,14 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
                       className="w-full h-full object-cover" 
                     />
                   ) : (
-                    <span className="text-sm font-medium text-white">
+                    <span className="text-sm font-medium text-fg">
                       {user.name.charAt(0).toUpperCase()}
                     </span>
                   )}
                 </div>
                 
                 <div className="text-right hidden lg:block">
-                  <div className="text-sm font-medium text-white">{user.name}</div>
+                  <div className="text-sm font-medium text-fg">{user.name}</div>
                   <div className="text-xs text-slate-400">{user.company || user.email}</div>
                 </div>
                 
@@ -137,12 +137,12 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -10, scale: 0.95 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute left-0 mt-2 w-64 rounded-xl bg-slate-800 border border-slate-700 shadow-xl overflow-hidden"
+                    className="absolute left-0 mt-2 w-64 rounded-sm bg-slate-800 border border-slate-700 shadow-xl overflow-hidden"
                   >
                     {/* User Info */}
                     <div className="p-4 border-b border-slate-700">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-accent text-ink flex items-center justify-center">
                           {user.image ? (
                             <img 
                               src={user.image} 
@@ -150,19 +150,19 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
                               className="w-full h-full object-cover rounded-full" 
                             />
                           ) : (
-                            <span className="text-lg font-medium text-white">
+                            <span className="text-lg font-medium text-fg">
                               {user.name.charAt(0).toUpperCase()}
                             </span>
                           )}
                         </div>
                         <div>
-                          <div className="font-medium text-white">{user.name}</div>
+                          <div className="font-medium text-fg">{user.name}</div>
                           <div className="text-sm text-slate-400">{user.email}</div>
                         </div>
                       </div>
                       <div className="mt-3">
                         <span className={cn(
-                          'inline-flex px-2 py-1 rounded-lg text-xs font-medium',
+                          'inline-flex px-2 py-1 rounded-sm text-xs font-medium',
                           roleBadgeColors[user.role]
                         )}>
                           {roleLabels[user.role]}
@@ -174,21 +174,21 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
                     <div className="p-2">
                       <a
                         href="/portal/profile"
-                        className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-700/50 text-slate-300 hover:text-white transition-colors"
+                        className="flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-slate-700/50 text-slate-300 hover:text-fg transition-colors"
                       >
                         <User className="w-4 h-4" />
                         <span>הפרופיל שלי</span>
                       </a>
                       <a
                         href="/portal/settings"
-                        className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-700/50 text-slate-300 hover:text-white transition-colors"
+                        className="flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-slate-700/50 text-slate-300 hover:text-fg transition-colors"
                       >
                         <Settings className="w-4 h-4" />
                         <span>הגדרות</span>
                       </a>
                       <button
                         onClick={handleSignOut}
-                        className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-red-500/10 text-red-400 transition-colors"
+                        className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-red-500/10 text-bad transition-colors"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>התנתק</span>
@@ -203,7 +203,7 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl hover:bg-slate-800 text-slate-400"
+            className="md:hidden p-2 rounded-sm hover:bg-slate-800 text-slate-400"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -221,14 +221,14 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
           >
             <div className="p-4 space-y-2">
               {/* User Info */}
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-800">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
-                  <span className="text-sm font-medium text-white">
+              <div className="flex items-center gap-3 p-3 rounded-sm bg-slate-800">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent text-ink flex items-center justify-center">
+                  <span className="text-sm font-medium text-fg">
                     {user.name.charAt(0).toUpperCase()}
                   </span>
                 </div>
                 <div>
-                  <div className="font-medium text-white">{user.name}</div>
+                  <div className="font-medium text-fg">{user.name}</div>
                   <span className={cn(
                     'inline-flex px-2 py-0.5 rounded text-xs font-medium',
                     roleBadgeColors[user.role]
@@ -239,17 +239,17 @@ export function PortalNavigation({ user }: PortalNavigationProps) {
               </div>
 
               {/* Menu Items */}
-              <a href="/portal/profile" className="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 text-slate-300">
+              <a href="/portal/profile" className="flex items-center gap-3 p-3 rounded-sm hover:bg-slate-800 text-slate-300">
                 <User className="w-5 h-5" />
                 <span>הפרופיל שלי</span>
               </a>
-              <a href="/portal/settings" className="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 text-slate-300">
+              <a href="/portal/settings" className="flex items-center gap-3 p-3 rounded-sm hover:bg-slate-800 text-slate-300">
                 <Settings className="w-5 h-5" />
                 <span>הגדרות</span>
               </a>
               <button
                 onClick={handleSignOut}
-                className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-red-500/10 text-red-400"
+                className="w-full flex items-center gap-3 p-3 rounded-sm hover:bg-red-500/10 text-bad"
               >
                 <LogOut className="w-5 h-5" />
                 <span>התנתק</span>

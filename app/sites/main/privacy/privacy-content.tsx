@@ -10,33 +10,33 @@ export function PrivacyBody() {
   return (
     <div>
       {/* Language Tabs */}
-      <div className="flex border-b border-white/[0.06] mb-10">
+      <div className="flex border-b border-fg/15 mb-10">
         <button
           onClick={() => setLang('he')}
           className={`px-6 py-3 text-sm font-semibold transition-colors relative cursor-pointer ${
             lang === 'he'
-              ? 'text-white'
-              : 'text-white/40 hover:text-white/60'
+              ? 'text-fg'
+              : 'text-fg/65 hover:text-fg/75'
           }`}
           aria-pressed={lang === 'he'}
         >
           עברית
           {lang === 'he' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#c8a951]" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent" />
           )}
         </button>
         <button
           onClick={() => setLang('en')}
           className={`px-6 py-3 text-sm font-semibold transition-colors relative cursor-pointer ${
             lang === 'en'
-              ? 'text-white'
-              : 'text-white/40 hover:text-white/60'
+              ? 'text-fg'
+              : 'text-fg/65 hover:text-fg/75'
           }`}
           aria-pressed={lang === 'en'}
         >
           English
           {lang === 'en' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#c8a951]" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent" />
           )}
         </button>
       </div>
@@ -52,10 +52,10 @@ export function PrivacyBody() {
 // =============================================================================
 
 const sectionHeadingClass =
-  'text-xl font-bold text-white mb-4 mt-10 first:mt-0';
-const paragraphClass = 'text-white/60 leading-relaxed mb-4';
-const listClass = 'text-white/60 leading-relaxed mb-4 list-disc pr-6 space-y-2';
-const listClassLtr = 'text-white/60 leading-relaxed mb-4 list-disc pl-6 space-y-2';
+  'text-xl font-bold text-fg mb-4 mt-10 first:mt-0';
+const paragraphClass = 'text-fg/75 leading-relaxed mb-4';
+const listClass = 'text-fg/75 leading-relaxed mb-4 list-disc pr-6 space-y-2';
+const listClassLtr = 'text-fg/75 leading-relaxed mb-4 list-disc pl-6 space-y-2';
 
 // =============================================================================
 // HEBREW PRIVACY POLICY
@@ -64,7 +64,7 @@ const listClassLtr = 'text-white/60 leading-relaxed mb-4 list-disc pl-6 space-y-
 function HebrewPrivacy() {
   return (
     <article dir="rtl" lang="he" className="prose-terms">
-      <p className="text-white/40 text-sm mb-8">עדכון אחרון: פברואר 2026</p>
+      <p className="text-fg/65 text-sm mb-8">עדכון אחרון: פברואר 2026</p>
 
       <h2 className={sectionHeadingClass}>1. כללי</h2>
       <p className={paragraphClass}>
@@ -76,12 +76,12 @@ function HebrewPrivacy() {
 
       <h2 className={sectionHeadingClass}>2. איזה מידע אנו אוספים?</h2>
       <p className={paragraphClass}>
-        <strong className="text-white/80">מידע שאתה מוסר לנו באופן יזום:</strong>{' '}
+        <strong className="text-fg/85">מידע שאתה מוסר לנו באופן יזום:</strong>{' '}
         שם מלא, כתובת דוא&quot;ל, מספר טלפון, פרטים על המיזם שלך (תקציר מנהלים,
         מצגות) וכל מידע אחר שיוזן בטפסי יצירת הקשר או בפורטל היזמים.
       </p>
       <p className={paragraphClass}>
-        <strong className="text-white/80">מידע שנאסף באופן אוטומטי:</strong> בעת
+        <strong className="text-fg/85">מידע שנאסף באופן אוטומטי:</strong> בעת
         הגלישה באתר, ייתכן וייאסף מידע טכני כגון כתובת ה-IP שלך, סוג הדפדפן,
         דפים בהם ביקרת, וזמן השהות באתר (באמצעות Cookies וטכנולוגיות דומות).
       </p>
@@ -120,7 +120,7 @@ function HebrewPrivacy() {
       <p className={paragraphClass}>
         החברה מפעילה מסלול האצה בתחום הטכנולוגיה הרפואית (MedTech) בשיתוף פעולה עם
         לאומית שירותי בריאות. יובהר כי{' '}
-        <strong className="text-white/80">
+        <strong className="text-fg/85">
           אתר זה אינו מאחסן רשומות רפואיות רגישות של מטופלים.
         </strong>{' '}
         כל טיפול בנתונים קליניים מתבצע בערוצים מאובטחים ונפרדים, בכפוף לרגולציה
@@ -154,12 +154,12 @@ function HebrewPrivacy() {
       <p className={paragraphClass}>
         בכל בקשה הקשורה לפרטיות, ניתן לפנות אלינו בכתובת:
       </p>
-      <ul className="text-white/60 leading-relaxed mb-4 list-none space-y-1">
+      <ul className="text-fg/75 leading-relaxed mb-4 list-none space-y-1">
         <li>
           דוא&quot;ל:{' '}
           <a
             href="mailto:info@weccelerate.co.il"
-            className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2"
+            className="text-mark hover:text-fg underline underline-offset-2"
           >
             info@weccelerate.co.il
           </a>
@@ -176,7 +176,7 @@ function HebrewPrivacy() {
 function EnglishPrivacy() {
   return (
     <article dir="ltr" lang="en" className="prose-terms">
-      <p className="text-white/40 text-sm mb-8">Last Updated: February 2026</p>
+      <p className="text-fg/65 text-sm mb-8">Last Updated: February 2026</p>
 
       <h2 className={sectionHeadingClass}>1. General</h2>
       <p className={paragraphClass}>
@@ -188,7 +188,7 @@ function EnglishPrivacy() {
 
       <h2 className={sectionHeadingClass}>2. Information We Collect</h2>
       <p className={paragraphClass}>
-        <strong className="text-white/80">
+        <strong className="text-fg/85">
           Information you actively provide:
         </strong>{' '}
         Full name, email address, phone number, details about your venture
@@ -196,7 +196,7 @@ function EnglishPrivacy() {
         into contact forms or the Entrepreneur Portal.
       </p>
       <p className={paragraphClass}>
-        <strong className="text-white/80">
+        <strong className="text-fg/85">
           Information collected automatically:
         </strong>{' '}
         When browsing the Site, technical information such as your IP address,
@@ -249,7 +249,7 @@ function EnglishPrivacy() {
       <p className={paragraphClass}>
         The Company operates a MedTech acceleration track in partnership with
         Leumit Health Services. It is hereby clarified that{' '}
-        <strong className="text-white/80">
+        <strong className="text-fg/85">
           this website itself does not store sensitive patient medical records.
         </strong>{' '}
         Any handling of clinical data is conducted through secured, separate
@@ -287,12 +287,12 @@ function EnglishPrivacy() {
       <p className={paragraphClass}>
         For any privacy-related requests, please contact us at:
       </p>
-      <ul className="text-white/60 leading-relaxed mb-4 list-none space-y-1">
+      <ul className="text-fg/75 leading-relaxed mb-4 list-none space-y-1">
         <li>
           Email:{' '}
           <a
             href="mailto:info@weccelerate.co.il"
-            className="text-[#c8a951] hover:text-[#e8d48b] underline underline-offset-2"
+            className="text-mark hover:text-fg underline underline-offset-2"
           >
             info@weccelerate.co.il
           </a>

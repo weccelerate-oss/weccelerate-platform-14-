@@ -103,20 +103,20 @@ export function GuideLeadForm({ category, placement, ctaLabel, ctaServicePath }:
     return (
       <aside
         aria-label="דברו עם יועץ"
-        className="my-12 rounded-2xl border border-[#c8a951]/25 bg-[#c8a951]/[0.05] p-6 md:p-7"
+        className="my-12 rounded-sm border border-mark/30 bg-accent/12 p-6 md:p-7"
       >
-        <p className="text-lg font-bold text-white mb-2">{cta.midHeading}</p>
-        <p className="text-white/60 leading-relaxed mb-5">{cta.sub}</p>
+        <p className="text-lg font-bold text-fg mb-2">{cta.midHeading}</p>
+        <p className="text-fg/75 leading-relaxed mb-5">{cta.sub}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <button
             type="button"
             onClick={() => openWhatsAppGate({ location: 'guide-mid', need: cta.need, service: cta.service })}
-            className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-l from-[#c8a951] to-[#e6cf8a] px-6 py-3 font-bold text-[#0a0e27] transition hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-l from-accent to-accent px-6 py-3 font-bold text-ink transition hover:brightness-110"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
             דברו עם יועץ בוואטסאפ
           </button>
-          <a href="#lead-form" className="text-sm font-semibold text-white/60 underline-offset-4 hover:text-white hover:underline">
+          <a href="#lead-form" className="text-sm font-semibold text-fg/75 underline-offset-4 hover:text-fg hover:underline">
             או השאירו פרטים ונחזור אליכם
           </a>
         </div>
@@ -127,11 +127,11 @@ export function GuideLeadForm({ category, placement, ctaLabel, ctaServicePath }:
   return (
     <section
       id="lead-form"
-      className="mt-14 relative overflow-hidden rounded-2xl border border-[#c8a951]/30 bg-gradient-to-br from-[#c8a951]/[0.10] via-transparent to-[#c8a951]/[0.04] p-7 md:p-8 scroll-mt-24"
+      className="mt-14 relative overflow-hidden rounded-sm border border-mark/30 bg-gradient-to-br from-accent/22 via-transparent to-accent/12 p-7 md:p-8 scroll-mt-24"
     >
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at center, rgba(200,169,81,0.10) 0%, transparent 70%)' }}
+        style={{ background: 'none' }}
       />
       <div className="relative z-10 flex flex-col gap-6">
         <LeadForm
@@ -142,7 +142,7 @@ export function GuideLeadForm({ category, placement, ctaLabel, ctaServicePath }:
         />
         <Link
           href={servicePath}
-          className="inline-flex items-center gap-2 self-start text-sm font-semibold text-white/70 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 self-start text-sm font-semibold text-fg/85 hover:text-fg transition-colors"
         >
           עוד על השירות
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />

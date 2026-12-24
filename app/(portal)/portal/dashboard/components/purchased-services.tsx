@@ -61,35 +61,35 @@ export function PurchasedServices({ products }: PurchasedServicesProps) {
   const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   return (
-    <div className="bg-white/[0.03] backdrop-blur-md rounded-2xl border border-white/[0.08] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+    <div className="bg-fg/[0.03] backdrop-blur-md rounded-sm border border-fg/15 overflow-hidden">
       {/* Header */}
-      <div className="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
+      <div className="px-5 py-4 border-b border-fg/15 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h2 className="text-[15px] font-semibold text-white/90">השירותים שרכשת</h2>
+          <h2 className="text-[15px] font-semibold text-fg">השירותים שרכשת</h2>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-white/50">
+          <span className="text-xs font-medium text-fg/75">
             {completedCount}/{totalCount} הושלמו
           </span>
-          <div className="p-1.5 bg-violet-50 rounded-lg">
-            <ShoppingBag className="w-3.5 h-3.5 text-violet-500" />
+          <div className="p-1.5 bg-violet-50 rounded-sm">
+            <ShoppingBag className="w-3.5 h-3.5 text-violet-700" />
           </div>
         </div>
       </div>
 
       {/* Progress bar */}
       <div className="px-5 pt-3">
-        <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+        <div className="h-1.5 bg-fg/[0.05] rounded-full overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="h-full bg-gradient-to-l from-[#e8d48b] to-[#c8a951] rounded-full"
+            className="h-full bg-gradient-to-l from-accent to-accent rounded-full"
           />
         </div>
         <div className="flex items-center justify-between mt-1.5 mb-2">
-          <span className="text-[11px] text-white/40">התקדמות כללית</span>
-          <span className="text-[11px] font-semibold text-[#c8a951]">{progressPercent}%</span>
+          <span className="text-[11px] text-fg/65">התקדמות כללית</span>
+          <span className="text-[11px] font-semibold text-mark">{progressPercent}%</span>
         </div>
       </div>
 
@@ -102,16 +102,16 @@ export function PurchasedServices({ products }: PurchasedServicesProps) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 + index * 0.04 }}
             className={cn(
-              'flex items-center gap-3 p-3 rounded-xl transition-all',
-              product.completed ? 'bg-emerald-500/5' : 'hover:bg-white/[0.03]'
+              'flex items-center gap-3 p-3 rounded-sm transition-all',
+              product.completed ? 'bg-emerald-500/5' : 'hover:bg-fg/[0.03]'
             )}
           >
             {/* Status icon */}
             <div className="flex-shrink-0">
               {product.completed ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                <CheckCircle2 className="w-5 h-5 text-good" />
               ) : product.active ? (
-                <Clock className="w-5 h-5 text-amber-500" />
+                <Clock className="w-5 h-5 text-amber-700" />
               ) : (
                 <Circle className="w-5 h-5 text-slate-300" />
               )}
@@ -121,12 +121,12 @@ export function PurchasedServices({ products }: PurchasedServicesProps) {
             <div className="flex-1 min-w-0">
               <p className={cn(
                 'text-sm font-medium',
-                product.completed ? 'text-emerald-400' : 'text-white/90'
+                product.completed ? 'text-good' : 'text-fg'
               )}>
                 {product.name}
               </p>
               {product.quantity > 1 && (
-                <p className="text-[11px] text-white/40">
+                <p className="text-[11px] text-fg/65">
                   כמות: {product.quantity}
                 </p>
               )}
@@ -136,7 +136,7 @@ export function PurchasedServices({ products }: PurchasedServicesProps) {
             <div className="flex-shrink-0 text-left">
               <span className={cn(
                 'text-xs font-semibold',
-                product.completed ? 'text-emerald-400' : 'text-white/50'
+                product.completed ? 'text-good' : 'text-fg/75'
               )}>
                 {formatPrice(product.sum, product.currency)}
               </span>
@@ -146,9 +146,9 @@ export function PurchasedServices({ products }: PurchasedServicesProps) {
       </div>
 
       {/* Total */}
-      <div className="px-5 py-3 border-t border-white/[0.06] flex items-center justify-between">
-        <span className="text-xs font-medium text-white/50">סה״כ</span>
-        <span className="text-sm font-bold text-[#c8a951]">
+      <div className="px-5 py-3 border-t border-fg/15 flex items-center justify-between">
+        <span className="text-xs font-medium text-fg/75">סה״כ</span>
+        <span className="text-sm font-bold text-mark">
           {formatPrice(
             products.reduce((sum, p) => sum + p.sum, 0),
             products[0]?.currency || 'ILS'

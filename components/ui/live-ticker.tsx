@@ -109,14 +109,14 @@ export function LiveTicker({
 
   return (
     <div
-      className="relative bg-gradient-to-r from-[#0a0e27] via-[#0f1629] to-[#0a0e27] border-b border-white/[0.06] overflow-hidden"
+      className="relative bg-gradient-to-r from-[#10182b] via-[#10182b] to-[#10182b] border-b border-white/[0.06] overflow-hidden"
       onMouseEnter={() => pauseOnHover && setIsPaused(true)}
       onMouseLeave={() => pauseOnHover && setIsPaused(false)}
       role="region"
       aria-label={t('ticker.label')}
     >
       {/* Left fixed badge */}
-      <div className="absolute right-0 top-0 bottom-0 z-20 flex items-center pe-4 ps-8 bg-gradient-to-l from-transparent via-[#0a0e27] to-[#0a0e27]">
+      <div className="absolute right-0 top-0 bottom-0 z-20 flex items-center pe-4 ps-8 bg-gradient-to-l from-transparent via-[#10182b] to-[#10182b]">
         <div className="flex items-center gap-2 bg-gold-500/15 border border-gold-500/20 rounded-full px-3.5 py-1">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-500 opacity-75" />
@@ -129,7 +129,7 @@ export function LiveTicker({
       </div>
 
       {/* Left fade gradient */}
-      <div className="absolute left-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-r from-[#0a0e27] to-transparent pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-r from-[#10182b] to-transparent pointer-events-none" />
 
       {/* Scrolling content */}
       <div ref={scrollRef} className="overflow-hidden h-11">

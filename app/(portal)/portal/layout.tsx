@@ -65,10 +65,10 @@ export default async function PortalLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#070b1e] relative" dir="rtl">
+    <div className="min-h-screen bg-page relative" dir="rtl">
       {/* Deep-glass ambience: breathing aurora blobs behind every portal page */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="wc-aurora" style={{ width: 520, height: 420, background: 'rgba(200,169,81,.13)', top: '-8%', right: '-6%' }} />
+        <div className="wc-aurora" style={{ width: 520, height: 420, background: 'rgba(255,196,46,.13)', top: '-8%', right: '-6%' }} />
         <div className="wc-aurora" style={{ width: 460, height: 460, background: 'rgba(70,90,220,.14)', top: '34%', left: '-9%', animationDelay: '-8s' }} />
         <div className="wc-aurora" style={{ width: 400, height: 360, background: 'rgba(130,80,220,.10)', bottom: '-8%', right: '24%', animationDelay: '-15s' }} />
       </div>

@@ -196,10 +196,10 @@ export function AccessibilityWidget() {
           role="dialog"
           aria-modal="true"
           aria-label={t('a11y.title')}
-          className="fixed bottom-24 right-6 z-[9998] w-[340px] max-h-[80vh] overflow-y-auto bg-[#0c1130] border border-white/10 rounded-2xl shadow-2xl shadow-black/50"
+          className="fixed bottom-24 right-6 z-[9998] w-[340px] max-h-[80vh] overflow-y-auto bg-[#10182b] border border-white/10 rounded-sm shadow-2xl shadow-black/50"
         >
           {/* Header */}
-          <div className="sticky top-0 bg-[#0c1130] border-b border-white/10 px-5 py-4 flex items-center justify-between rounded-t-2xl">
+          <div className="sticky top-0 bg-[#10182b] border-b border-white/10 px-5 py-4 flex items-center justify-between rounded-t-2xl">
             <div className="flex items-center gap-3">
               <Accessibility className="w-5 h-5 text-gold-400" aria-hidden="true" />
               <h2 className="text-white font-bold text-base">{t('a11y.title')}</h2>
@@ -207,7 +207,7 @@ export function AccessibilityWidget() {
             <button
               onClick={() => setIsOpen(false)}
               aria-label={t('a11y.title')}
-              className="p-1.5 text-white/40 hover:text-white transition-colors rounded-lg"
+              className="p-1.5 text-white/40 hover:text-white transition-colors rounded-sm"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -216,7 +216,7 @@ export function AccessibilityWidget() {
           {/* Controls */}
           <div className="p-5 space-y-3">
             {/* Font Size */}
-            <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-4">
+            <div className="bg-white/[0.04] border border-white/[0.06] rounded-sm p-4">
               <div className="flex items-center gap-3 mb-3">
                 <ALargeSmall className="w-5 h-5 text-gold-400" aria-hidden="true" />
                 <span className="text-white text-sm font-medium">{t('a11y.fontSize')}</span>
@@ -231,7 +231,7 @@ export function AccessibilityWidget() {
                   onClick={() => update('fontSize', Math.max(0, settings.fontSize - 1))}
                   disabled={settings.fontSize === 0}
                   aria-label={t('a11y.decreaseFont')}
-                  className="w-10 h-10 rounded-lg bg-white/5 text-white/60 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+                  className="w-10 h-10 rounded-sm bg-white/5 text-white/60 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                 >
                   <Minus className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -250,7 +250,7 @@ export function AccessibilityWidget() {
                   onClick={() => update('fontSize', Math.min(5, settings.fontSize + 1))}
                   disabled={settings.fontSize === 5}
                   aria-label={t('a11y.increaseFont')}
-                  className="w-10 h-10 rounded-lg bg-white/5 text-white/60 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+                  className="w-10 h-10 rounded-sm bg-white/5 text-white/60 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -299,7 +299,7 @@ export function AccessibilityWidget() {
             {hasActiveSettings && (
               <button
                 onClick={resetAll}
-                className="w-full mt-2 flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl text-white/60 text-sm font-medium hover:bg-white/10 hover:text-white transition-colors"
+                className="w-full mt-2 flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-sm text-white/60 text-sm font-medium hover:bg-white/10 hover:text-white transition-colors"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 {t('a11y.reset')}
@@ -362,7 +362,7 @@ function ToggleButton({
       aria-checked={active}
       aria-label={label}
       className={`
-        w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all text-sm font-medium
+        w-full flex items-center gap-3 px-4 py-3.5 rounded-sm transition-all text-sm font-medium
         ${active
           ? 'bg-gold-500/15 border border-gold-500/30 text-gold-400'
           : 'bg-white/[0.04] border border-white/[0.06] text-white/60 hover:bg-white/[0.08] hover:text-white'}

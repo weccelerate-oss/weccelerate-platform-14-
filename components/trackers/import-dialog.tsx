@@ -297,12 +297,12 @@ export default function ImportDialog({
             exit={{ scale: 0.96, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
             dir="rtl"
-            className="w-full max-w-3xl max-h-[88dvh] overflow-y-auto rounded-3xl border border-white/[0.1] bg-[#0b1024] p-6"
+            className="w-full max-w-3xl max-h-[88dvh] overflow-y-auto rounded-sm border border-fg/15 bg-page p-6"
           >
             <div className="flex items-center justify-between mb-5">
               <div>
-                <h3 className="text-xl font-bold text-white">ייבוא מאקסל</h3>
-                <p className="text-[13px] text-white/45 mt-1">
+                <h3 className="text-xl font-bold text-fg">ייבוא מאקסל</h3>
+                <p className="text-[13px] text-fg/65 mt-1">
                   העלו קובץ אקסל, או סמנו את הטבלה באקסל והדביקו כאן
                 </p>
               </div>
@@ -310,7 +310,7 @@ export default function ImportDialog({
                 type="button"
                 onClick={onClose}
                 aria-label="סגור"
-                className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/[0.06]"
+                className="p-2 rounded-sm text-fg/65 hover:text-fg hover:bg-fg/[0.05]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -323,14 +323,14 @@ export default function ImportDialog({
               rows={grid.length ? 3 : 7}
               dir="ltr"
               placeholder="הדביקו כאן…"
-              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[12px] text-white/80 outline-none focus:border-[#c8a951]/40 font-mono"
+              className="w-full rounded-sm border border-fg/15 bg-fg/[0.03] px-3 py-2.5 text-[12px] text-fg/85 outline-none focus:border-mark/40 font-mono"
             />
 
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => fileInput.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] px-3.5 py-2 text-[13px] font-semibold text-white/70 hover:border-[#c8a951]/40 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-fg/15 px-3.5 py-2 text-[13px] font-semibold text-fg/85 hover:border-mark/40 hover:text-fg transition-colors"
               >
                 <FileUp className="w-3.5 h-3.5" />
                 העלאת קובץ אקסל
@@ -348,12 +348,12 @@ export default function ImportDialog({
               />
 
               {showEncoding && (
-                <label className="flex items-center gap-2 text-[12px] text-amber-200/80">
+                <label className="flex items-center gap-2 text-[12px] text-amber-700">
                   הטקסט נראה משובש? נסו קידוד אחר
                   <select
                     value={encoding}
                     onChange={(e) => setEncoding(e.target.value as DecodedEncoding | 'auto')}
-                    className="rounded-lg border border-white/10 bg-[#0b1024] px-2 py-1 text-[12px] text-white/70"
+                    className="rounded-sm border border-fg/15 bg-page px-2 py-1 text-[12px] text-fg/85"
                   >
                     {ENCODINGS.map((e2) => (
                       <option key={e2.value} value={e2.value}>
@@ -366,11 +366,11 @@ export default function ImportDialog({
             </div>
 
             {sheetNote && (
-              <p className="mt-3 text-[12.5px] text-white/45">{sheetNote}</p>
+              <p className="mt-3 text-[12.5px] text-fg/65">{sheetNote}</p>
             )}
 
             {fileError && (
-              <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-400/[0.07] p-3 text-[13px] text-amber-200/90">
+              <div className="mt-3 flex items-start gap-2 rounded-sm border border-amber-400/30 bg-amber-400/[0.07] p-3 text-[13px] text-amber-700">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 {fileError}
               </div>
@@ -380,13 +380,13 @@ export default function ImportDialog({
               <>
                 {/* Step 2 — mapping */}
                 <div className="mt-6">
-                  <h4 className="text-[13px] font-bold text-[#e8d48b] mb-3">התאמת עמודות</h4>
-                  <label className="mb-3 flex items-center gap-2 text-[12px] text-white/50">
+                  <h4 className="text-[13px] font-bold text-mark mb-3">התאמת עמודות</h4>
+                  <label className="mb-3 flex items-center gap-2 text-[12px] text-fg/75">
                     <input
                       type="checkbox"
                       checked={hasHeader}
                       onChange={(e) => setHasHeader(e.target.checked)}
-                      className="accent-[#c8a951]"
+                      className="accent-mark"
                     />
                     השורה הראשונה היא כותרות
                   </label>
@@ -394,7 +394,7 @@ export default function ImportDialog({
                   <div className="grid sm:grid-cols-2 gap-2">
                     {definition.columns.map((col) => (
                       <div key={col.key} className="flex items-center gap-2">
-                        <span className="w-32 shrink-0 text-[12px] text-white/60 truncate">
+                        <span className="w-32 shrink-0 text-[12px] text-fg/75 truncate">
                           {col.label}
                         </span>
                         <select
@@ -402,7 +402,7 @@ export default function ImportDialog({
                           onChange={(e) =>
                             setMapping((m) => ({ ...m, [col.key]: Number(e.target.value) }))
                           }
-                          className="flex-1 min-w-0 rounded-lg border border-white/10 bg-[#0b1024] px-2 py-1.5 text-[12px] text-white/75"
+                          className="flex-1 min-w-0 rounded-sm border border-fg/15 bg-page px-2 py-1.5 text-[12px] text-fg/85"
                         >
                           <option value={-1}>— התעלם —</option>
                           {sourceHeaders.map((h, i) => (
@@ -422,7 +422,7 @@ export default function ImportDialog({
                     {mapped.warnings.map((w) => (
                       <li
                         key={w}
-                        className="flex items-start gap-2 text-[12px] text-amber-200/80"
+                        className="flex items-start gap-2 text-[12px] text-amber-700"
                       >
                         <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                         {w}
@@ -433,8 +433,8 @@ export default function ImportDialog({
 
                 {/* Duplicates */}
                 {mapped.dupes.length > 0 && (
-                  <div className="mt-5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-                    <p className="text-[13px] font-semibold text-white/75 mb-2.5">
+                  <div className="mt-5 rounded-sm border border-fg/15 bg-fg/[0.03] p-4">
+                    <p className="text-[13px] font-semibold text-fg/85 mb-2.5">
                       נמצאו {mapped.dupes.length} שורות שכבר קיימות
                     </p>
                     <div className="space-y-2">
@@ -445,12 +445,12 @@ export default function ImportDialog({
                           ['add', 'הוסף הכל בכל זאת'],
                         ] as Array<[DuplicateMode, string]>
                       ).map(([mode, label]) => (
-                        <label key={mode} className="flex items-center gap-2 text-[12px] text-white/60">
+                        <label key={mode} className="flex items-center gap-2 text-[12px] text-fg/75">
                           <input
                             type="radio"
                             checked={duplicateMode === mode}
                             onChange={() => setDuplicateMode(mode)}
-                            className="accent-[#c8a951]"
+                            className="accent-mark"
                           />
                           {label}
                         </label>
@@ -461,30 +461,30 @@ export default function ImportDialog({
 
                 {/* Step 3 — preview */}
                 <div className="mt-6">
-                  <h4 className="text-[13px] font-bold text-[#e8d48b] mb-3">
+                  <h4 className="text-[13px] font-bold text-mark mb-3">
                     תצוגה מקדימה (10 ראשונות)
                   </h4>
-                  <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
+                  <div className="overflow-x-auto rounded-sm border border-fg/15">
                     <table className="w-full text-[12px]">
                       <thead>
-                        <tr className="border-b border-white/[0.08] bg-white/[0.02]">
+                        <tr className="border-b border-fg/15 bg-fg/[0.03]">
                           {definition.columns.map((c) => (
                             <th
                               key={c.key}
-                              className="px-2.5 py-2 text-right font-semibold text-white/50 whitespace-nowrap"
+                              className="px-2.5 py-2 text-right font-semibold text-fg/75 whitespace-nowrap"
                             >
                               {c.label}
                             </th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/[0.05]">
+                      <tbody className="divide-y divide-fg/15">
                         {mapped.rows.slice(0, 10).map((row, i) => (
                           <tr key={i}>
                             {definition.columns.map((c) => (
                               <td
                                 key={c.key}
-                                className="px-2.5 py-1.5 text-white/70 max-w-[160px] truncate"
+                                className="px-2.5 py-1.5 text-fg/85 max-w-[160px] truncate"
                               >
                                 {c.kind === 'date'
                                   ? formatHebrewDate(row[c.key])
@@ -499,14 +499,14 @@ export default function ImportDialog({
                 </div>
 
                 <div className="mt-6 flex items-center justify-between gap-3">
-                  <span className="text-[12px] text-white/40">
+                  <span className="text-[12px] text-fg/65">
                     {mapped.rows.length} שורות זוהו
                   </span>
                   <button
                     type="button"
                     onClick={apply}
                     disabled={busy || willAdd === 0}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#c8a951] to-[#e8d48b] px-5 py-2.5 text-[13px] font-bold text-[#1d1704] hover:brightness-105 transition disabled:opacity-40"
+                    className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-l from-accent to-accent px-5 py-2.5 text-[13px] font-bold text-ink hover:brightness-105 transition disabled:opacity-40"
                   >
                     {busy ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

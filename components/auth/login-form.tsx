@@ -156,7 +156,7 @@ export function LoginForm() {
   };
 
   return (
-    <div className="bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/[0.08] shadow-2xl overflow-hidden">
+    <div className="bg-fg/[0.03] backdrop-blur-xl rounded-sm border border-fg/15 shadow-2xl overflow-hidden">
       {/* Form */}
       <form onSubmit={handleSubmit} className="p-8 space-y-6">
         {/* Password Reset Success Banner */}
@@ -164,11 +164,11 @@ export function LoginForm() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3"
+            className="p-4 rounded-sm bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3"
             role="status"
           >
-            <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" aria-hidden="true" />
-            <span className="text-emerald-400 text-sm">
+            <CheckCircle className="w-5 h-5 text-good flex-shrink-0" aria-hidden="true" />
+            <span className="text-good text-sm">
               {t('login.form.resetSuccess')}
             </span>
           </motion.div>
@@ -181,11 +181,11 @@ export function LoginForm() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-3"
+              className="p-4 rounded-sm bg-red-500/10 border border-red-500/30 flex items-center gap-3"
               role="alert"
             >
-              <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0" aria-hidden="true" />
-              <span className="text-red-400 text-sm">
+              <AlertCircle className="w-5 h-5 text-bad flex-shrink-0" aria-hidden="true" />
+              <span className="text-bad text-sm">
                 {errors.general || getInitialError()}
               </span>
             </motion.div>
@@ -198,11 +198,11 @@ export function LoginForm() {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3"
+              className="p-4 rounded-sm bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3"
               role="status"
             >
-              <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" aria-hidden="true" />
-              <span className="text-emerald-400 text-sm">
+              <CheckCircle className="w-5 h-5 text-good flex-shrink-0" aria-hidden="true" />
+              <span className="text-good text-sm">
                 {t('login.form.redirecting')}
               </span>
             </motion.div>
@@ -211,11 +211,11 @@ export function LoginForm() {
 
         {/* Email Field */}
         <div className="space-y-2">
-          <label htmlFor="email" className="block text-sm font-medium text-white/70">
+          <label htmlFor="email" className="block text-sm font-medium text-fg/85">
             {t('login.form.email')}
           </label>
           <div className="relative">
-            <div className={`absolute ${isRtl ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 text-white/30`}>
+            <div className={`absolute ${isRtl ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 text-fg/65`}>
               <Mail className="w-5 h-5" />
             </div>
             <input
@@ -230,36 +230,36 @@ export function LoginForm() {
               aria-invalid={errors.email ? 'true' : undefined}
               aria-describedby={errors.email ? 'email-error' : undefined}
               className={cn(
-                'w-full py-3 rounded-xl',
+                'w-full py-3 rounded-sm',
                 isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4',
-                'bg-white/[0.05] border text-white placeholder-white/30',
-                'focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50',
+                'bg-fg/[0.04] border text-fg placeholder-fg/65',
+                'focus:outline-none focus:ring-2 focus:ring-mark/50',
                 'disabled:opacity-50 disabled:cursor-not-allowed',
-                errors.email ? 'border-red-500' : 'border-white/[0.08]'
+                errors.email ? 'border-red-500' : 'border-fg/15'
               )}
               placeholder="your@email.com"
             />
           </div>
           {errors.email && (
-            <p id="email-error" className="text-red-400 text-sm" role="alert">{errors.email}</p>
+            <p id="email-error" className="text-bad text-sm" role="alert">{errors.email}</p>
           )}
         </div>
 
         {/* Password Field */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label htmlFor="password" className="block text-sm font-medium text-white/70">
+            <label htmlFor="password" className="block text-sm font-medium text-fg/85">
               {t('login.form.password')}
             </label>
             <a
               href="/forgot-password"
-              className="text-sm text-[#c8a951] hover:text-[#e8d48b] transition-colors"
+              className="text-sm text-mark hover:text-fg transition-colors"
             >
               {t('login.form.forgotPassword')}
             </a>
           </div>
           <div className="relative">
-            <div className={`absolute ${isRtl ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 text-white/30`}>
+            <div className={`absolute ${isRtl ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 text-fg/65`}>
               <Lock className="w-5 h-5" />
             </div>
             <input
@@ -274,19 +274,19 @@ export function LoginForm() {
               aria-invalid={errors.password ? 'true' : undefined}
               aria-describedby={errors.password ? 'password-error' : undefined}
               className={cn(
-                'w-full py-3 rounded-xl',
+                'w-full py-3 rounded-sm',
                 isRtl ? 'pr-10 pl-12' : 'pl-10 pr-12',
-                'bg-white/[0.05] border text-white placeholder-white/30',
-                'focus:outline-none focus:ring-2 focus:ring-[#c8a951]/50',
+                'bg-fg/[0.04] border text-fg placeholder-fg/65',
+                'focus:outline-none focus:ring-2 focus:ring-mark/50',
                 'disabled:opacity-50 disabled:cursor-not-allowed',
-                errors.password ? 'border-red-500' : 'border-white/[0.08]'
+                errors.password ? 'border-red-500' : 'border-fg/15'
               )}
               placeholder="••••••••"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className={`absolute ${isRtl ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors`}
+              className={`absolute ${isRtl ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-fg/65 hover:text-fg/75 transition-colors`}
               aria-label={showPassword ? t('login.form.hidePassword') : t('login.form.showPassword')}
             >
               {showPassword ? (
@@ -297,7 +297,7 @@ export function LoginForm() {
             </button>
           </div>
           {errors.password && (
-            <p id="password-error" className="text-red-400 text-sm" role="alert">{errors.password}</p>
+            <p id="password-error" className="text-bad text-sm" role="alert">{errors.password}</p>
           )}
         </div>
 
@@ -310,12 +310,12 @@ export function LoginForm() {
           whileHover={{ scale: isPending || isSuccess ? 1 : 1.02 }}
           whileTap={{ scale: isPending || isSuccess ? 1 : 0.98 }}
           className={cn(
-            'w-full py-4 rounded-xl font-bold',
+            'w-full py-4 rounded-sm font-bold',
             'flex items-center justify-center gap-2',
             'transition-all duration-300',
             isSuccess
               ? 'bg-emerald-600 text-white'
-              : 'bg-gradient-to-r from-[#c8a951] to-[#e8d48b] text-[#070b1e] shadow-lg shadow-[#c8a951]/25',
+              : 'bg-gradient-to-r from-accent to-accent text-ink shadow-lg shadow-transparent',
             'disabled:opacity-70 disabled:cursor-not-allowed'
           )}
         >
@@ -339,8 +339,8 @@ export function LoginForm() {
       </form>
 
       {/* Security Notice */}
-      <div className="px-8 py-6 border-t border-white/[0.06]">
-        <p className="text-xs text-white/30 text-center">
+      <div className="px-8 py-6 border-t border-fg/15">
+        <p className="text-xs text-fg/65 text-center">
           {t('login.form.security1')}{' '}
           <br />
           {t('login.form.security2')}
