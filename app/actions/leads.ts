@@ -73,8 +73,8 @@ const ContactFormSchema = z.object({
     .optional(),
 });
 
-/** The WhatsApp gate asks for name + phone only; email is welcome but optional. */
-const WhatsAppGateSchema = ContactFormSchema.extend({
+/** Lead forms and the WhatsApp gate need name + phone only; email is welcome but optional (Maor, 2026-12-24). */
+const PhoneFirstSchema = ContactFormSchema.extend({
   email: z.union([z.literal(''), z.string().email('כתובת אימייל לא תקינה')]).optional(),
 });
 
@@ -451,9 +451,8 @@ export async function submitContactForm(
   const sourceUrl = str(formData, 'sourceUrl', 2048);
   const site = str(formData, 'site', 50);
   const formType = str(formData, 'formType', 40) || 'contact';
-  const isWhatsAppGate = formType === 'whatsapp_gate';
 
-  const validationResult = (isWhatsAppGate ? WhatsAppGateSchema : ContactFormSchema).safeParse(rawData);
+  const validationResult = PhoneFirstSchema.safeParse(rawData);
 
   if (!validationResult.success) {
     return {

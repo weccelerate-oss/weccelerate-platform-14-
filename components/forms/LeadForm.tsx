@@ -154,11 +154,10 @@ export function LeadForm({
             id={`${formType}-email`}
             name="email"
             type="email"
-            required
             autoComplete="email"
             dir="ltr"
             disabled={busy}
-            placeholder="email@example.com *"
+            placeholder={`email@example.com (${lang === 'en' ? 'optional' : 'לא חובה'})`}
             aria-invalid={err('email') ? 'true' : undefined}
             className={`${inputBase} text-start ${err('email') ? 'border-red-500' : 'border-fg/15'}`}
           />
