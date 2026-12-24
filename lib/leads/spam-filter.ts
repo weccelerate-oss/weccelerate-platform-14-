@@ -63,6 +63,20 @@ export const SPAM_THRESHOLDS = {
 
 const MIN_TIME_TO_SUBMIT_MS = 3000; // < 3s on the form is bot territory
 
+/**
+ * An Israeli mobile is the best sign of a real founder here: every spam bot so
+ * far used a foreign number. A lead who left one must not be held only because
+ * of an English name or a sparse form (2 real leads were, Nov-Dec 2026).
+ * Without the leading 0 (504115649) it may be a random number, so it counts
+ * only when there is no English message and no link.
+ */
+function hasTrustedIsraeliMobile(phone: string, message: string): boolean {
+  const digits = phone.replace(/\D/g, '');
+  if (/https?:\/\/|www\./i.test(message)) return false;
+  if (/^(?:972|00972)0?5\d{8}$/.test(digits) || /^05\d{8}$/.test(digits)) return true;
+  return /^5\d{8}$/.test(digits) && !(/[A-Za-z]/.test(message) && !/[\u0590-\u05FF]/.test(message));
+}
+
 export function runSpamFilter(input: SpamFilterInput): SpamFilterResult {
   const reasons: string[] = [];
   const codes: string[] = [];
@@ -73,6 +87,8 @@ export function runSpamFilter(input: SpamFilterInput): SpamFilterResult {
     reasons.push(reason);
     codes.push(code);
   };
+
+  const trustedMobile = hasTrustedIsraeliMobile(input.phone ?? '', input.message ?? '');
 
   // ---------------- HARD KILLERS (single signal → drop) ----------------
   // Honeypot — only bots see this field.
@@ -86,8 +102,9 @@ export function runSpamFilter(input: SpamFilterInput): SpamFilterResult {
   if (input.renderedAtMs && input.renderedAtMs > 0) {
     const dwellMs = submittedAt - input.renderedAtMs;
     if (dwellMs < MIN_TIME_TO_SUBMIT_MS && dwellMs >= 0) {
+      // Browser autofill plus a two-field form can beat 3s, so a real Israeli mobile is not dropped for speed alone.
       add(
-        70,
+        trustedMobile ? 25 : 70,
         'submitted_too_fast',
         `הטופס נשלח תוך ${(dwellMs / 1000).toFixed(1)} שניות — בלתי אפשרי לאדם`,
       );
@@ -107,7 +124,7 @@ export function runSpamFilter(input: SpamFilterInput): SpamFilterResult {
   }
   // "name + 4+ digits @ free" pattern — classic scraper signal.
   // E.g. staceydavis1506@gmail.com, kenp2025x@yahoo.com.
-  if (FREE_EMAIL_PROVIDERS.has(emailDomain) && /\d{4,}/.test(emailLocal)) {
+  if (!trustedMobile && FREE_EMAIL_PROVIDERS.has(emailDomain) && /\d{4,}/.test(emailLocal)) {
     add(20, 'email_digit_pattern', `Email pattern של scraper: שם+מספר ארוך ב-${emailDomain}`);
   }
   // Email = name+"test" / "demo" / "fake" → likely test data.
@@ -123,7 +140,7 @@ export function runSpamFilter(input: SpamFilterInput): SpamFilterResult {
 
   // English-only name on Hebrew site — strong scraper signal.
   if (isHebrewSite && !hasHebrew && hasLatin) {
-    add(20, 'english_name_he_site', `שם באנגלית בלבד באתר עברי: "${name}"`);
+    add(trustedMobile ? 5 : 20, 'english_name_he_site', `שם באנגלית בלבד באתר עברי: "${name}"`);
   }
 
   // Common test names.
@@ -141,7 +158,7 @@ export function runSpamFilter(input: SpamFilterInput): SpamFilterResult {
     const phone = input.phone.trim();
     const digits = phone.replace(/\D/g, '');
     // Israeli prefix? +972 or 0XX with leading 0.
-    const isIsraeli = /^(\+972|972|0)/.test(digits) || /^\+?972/.test(phone);
+    const isIsraeli = trustedMobile || /^(\+972|972|0)/.test(digits) || /^\+?972/.test(phone);
     if (!isIsraeli) {
       add(15, 'phone_non_israeli', `מספר טלפון לא בפורמט ישראלי: ${phone}`);
     }
@@ -183,7 +200,7 @@ export function runSpamFilter(input: SpamFilterInput): SpamFilterResult {
   const noCompany = !input.company || input.company.trim() === '';
   const noMessage = !message;
   const isFreeMail = FREE_EMAIL_PROVIDERS.has(emailDomain);
-  if (isFreeMail && noCompany && noMessage) {
+  if (!trustedMobile && isFreeMail && noCompany && noMessage) {
     add(10, 'minimal_payload', 'Free email + ללא חברה + ללא הודעה — payload מינימלי');
   }
 
