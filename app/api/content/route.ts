@@ -7,7 +7,7 @@
  * This reduces multiple round trips for the homepage.
  * 
  * Query params:
- * - include: comma-separated list (news,events,videos,stories) - default: all
+ * - include: comma-separated list (news,events,videos) - default: all
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -23,7 +23,6 @@ interface CombinedContentResponse {
     news?: unknown[];
     events?: unknown[];
     videos?: unknown[];
-    stories?: unknown[];
   };
   error?: string;
   meta?: {
@@ -49,7 +48,7 @@ export async function GET(request: NextRequest): Promise<NextResponse<CombinedCo
     const { searchParams } = new URL(request.url);
     
     // Determine what to include
-    const includeParam = searchParams.get('include') || 'news,events,videos,stories';
+    const includeParam = searchParams.get('include') || 'news,events,videos';
     const include = includeParam.split(',').map((s) => s.trim().toLowerCase());
     
     const now = new Date();
@@ -247,68 +246,6 @@ export async function GET(request: NextRequest): Promise<NextResponse<CombinedCo
             publishedAt: v.publishAt.toISOString(),
             tags: v.tags,
           }));
-        })
-      );
-    }
-
-    // Success Stories
-    if (include.includes('stories')) {
-      fetchPromises.push(
-        prisma.successStory.findMany({
-          where: { isActive: true },
-          orderBy: [
-            { displayOrder: 'asc' },
-            { isFeatured: 'desc' },
-          ],
-          take: 6,
-          select: {
-            id: true,
-            companyName: true,
-            slug: true,
-            logoUrl: true,
-            industry: true,
-            quote: true,
-            personName: true,
-            personRole: true,
-            personImage: true,
-            metrics: true,
-            projectLink: true,
-            isFeatured: true,
-            collaborationDate: true,
-          },
-        }).then((stories: Array<{
-          id: string;
-          companyName: string;
-          slug: string;
-          logoUrl: string | null;
-          industry: string | null;
-          quote: string;
-          personName: string | null;
-          personRole: string | null;
-          personImage: string | null;
-          metrics: unknown;
-          projectLink: string | null;
-          isFeatured: boolean;
-          collaborationDate: string | null;
-        }>) => {
-          data.stories = stories.map((s) => {
-            const metricsJson = s.metrics as { items?: { label: string; value: string }[] } | null;
-            return {
-              id: s.id,
-              companyName: s.companyName,
-              slug: s.slug,
-              logoUrl: s.logoUrl,
-              industry: s.industry,
-              quote: s.quote,
-              personName: s.personName,
-              personRole: s.personRole,
-              personImage: s.personImage,
-              metrics: metricsJson?.items || [],
-              projectLink: s.projectLink,
-              isFeatured: s.isFeatured,
-              collaborationDate: s.collaborationDate,
-            };
-          });
         })
       );
     }
