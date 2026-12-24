@@ -161,7 +161,7 @@ export const SketchHome = memo(function SketchHome({ lang, quotes, picker, child
               <blockquote key={q.id} hidden={i > 0}>{q.quote.split(' ').map((w, j) => <span key={j}>{w} </span>)}</blockquote>
             ))}
             <div className="who">
-              {quotes.map((q, i) => <button type="button" key={q.id} className="line" aria-pressed={i === 0}>{q.by}</button>)}
+              {quotes.length === 1 ? <p>{quotes[0].by}</p> : quotes.map((q, i) => <button type="button" key={q.id} className="line" aria-pressed={i === 0}>{q.by}</button>)}
             </div>
           </div></section>
         )}

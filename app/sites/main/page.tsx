@@ -17,7 +17,6 @@ import {
   mockNewsUpdates,
   mockEvents,
   mockVideos,
-  mockSuccessStories,
 } from '@/lib/mock-data';
 
 // SEO
@@ -149,49 +148,6 @@ async function getVideosFromDB() {
   }
 }
 
-async function getSuccessStoriesFromDB() {
-  try {
-    const { prisma } = await import('@/lib/db');
-    const dbStories = await prisma.successStory.findMany({
-      where: { isActive: true },
-      orderBy: { displayOrder: 'asc' },
-      take: 10,
-    });
-
-    if (dbStories.length === 0) return mockSuccessStories;
-
-    return dbStories.map((story: {
-      id: string;
-      companyName: string;
-      logoUrl?: string | null;
-      industry?: string | null;
-      website?: string | null;
-      quote: string;
-      personName: string | null;
-      personRole?: string | null;
-      personImage?: string | null;
-      metrics?: unknown;
-      projectLink?: string | null;
-      isFeatured?: boolean | null;
-    }) => ({
-      id: story.id,
-      companyName: story.companyName,
-      logoUrl: story.logoUrl || undefined,
-      industry: story.industry || undefined,
-      website: story.website || undefined,
-      quote: story.quote,
-      personName: story.personName,
-      personRole: story.personRole || undefined,
-      personImage: story.personImage || undefined,
-      metrics: story.metrics as { items: Array<{ label: string; value: string }> } | undefined,
-      projectLink: story.projectLink || undefined,
-      isFeatured: story.isFeatured,
-    }));
-  } catch {
-    return mockSuccessStories;
-  }
-}
-
 // =============================================================================
 // PAGE METADATA
 // =============================================================================
@@ -277,11 +233,10 @@ export const metadata: Metadata = constructMetadata({
 // =============================================================================
 
 export default async function MainHomePage() {
-  const [events, news, videos, stories] = await Promise.all([
+  const [events, news, videos] = await Promise.all([
     getEventsFromDB(),
     getNewsFromDB(),
     getVideosFromDB(),
-    getSuccessStoriesFromDB(),
   ]);
 
   return (
@@ -289,7 +244,6 @@ export default async function MainHomePage() {
       news={news}
       events={events}
       videos={videos}
-      stories={stories}
     />
   );
 }

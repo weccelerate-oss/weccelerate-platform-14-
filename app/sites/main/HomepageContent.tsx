@@ -1,5 +1,6 @@
 'use client';
 
+import { verifiedReviews } from '@/lib/verified-reviews';
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -58,28 +59,10 @@ interface VideoItem {
   views?: number;
 }
 
-interface StoryItem {
-  id: string;
-  companyName: string;
-  quote: string;
-  quoteEn?: string;
-  personName: string;
-  personNameEn?: string;
-  personRole?: string;
-  personRoleEn?: string;
-  personImage?: string;
-  industry?: string;
-  industryEn?: string;
-  metrics?:
-    | Array<{ label: string; labelEn?: string; value: string; valueEn?: string }>
-    | { items: Array<{ label: string; labelEn?: string; value: string; valueEn?: string }> };
-}
-
 interface HomepageContentProps {
   news: NewsItem[];
   events: EventItem[];
   videos: VideoItem[];
-  stories: StoryItem[];
 }
 
 // =============================================================================
@@ -184,20 +167,19 @@ const alumniCompanies = [
 // =============================================================================
 
 /** Short quotes that talk about the people, not about results. Shown verbatim. */
-function sketchQuotes(stories: StoryItem[], lang: 'he' | 'en') {
-  const en = lang === 'en';
-  return stories
-    .filter((s) => s.quote.length < 260 && !/\d|השקעה|גיוס|לקוחות משלמים/.test(s.quote))
-    .filter((s) => !en || s.quoteEn)
-    .slice(0, 4)
-    .map((s) => ({ id: s.id, quote: ((en && s.quoteEn) || s.quote).trim(), by: (en ? [s.personNameEn ?? s.personName, s.personRoleEn] : [s.personName, s.personRole]).filter(Boolean).join(', ') }));
+function sketchQuotes(lang: 'he' | 'en') {
+  return verifiedReviews.map((r) =>
+    lang === 'en'
+      ? { id: r.id, quote: r.quoteEn, by: `${r.nameEn}, Google review` }
+      : { id: r.id, quote: r.quote, by: `${r.name}, ביקורת בגוגל` },
+  );
 }
 
-export function HomepageContent({ news, events, videos, stories }: HomepageContentProps) {
+export function HomepageContent({ news, events, videos }: HomepageContentProps) {
   const { lang } = useLanguage();
   return (
     <main id="main-content">
-      <SketchHome key={lang} lang={lang} quotes={sketchQuotes(stories, lang)} picker={<StagePicker />}>
+      <SketchHome key={lang} lang={lang} quotes={sketchQuotes(lang)} picker={<StagePicker />}>
         {/* the class names set the order on phones; sk-later sections are for larger screens (sketch-home.css) */}
         <div className="sk-services"><ServiceEcosystem /></div>
         <div className="sk-partners"><PartnersSection /></div>
