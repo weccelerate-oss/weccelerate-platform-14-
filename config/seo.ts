@@ -36,17 +36,12 @@ export const SITE_KEYWORDS: Record<SiteKey, { en: string[]; he: string[] }> = {
     en: [
       ...BRAND_KEYWORDS.english,
       'Venture Builder Israel',
-      'Startup Accelerator',
-      'Medical Accelerator',
       'Innovation Hub Tel Aviv',
-      'startup acceleration',
       'business growth Israel',
     ],
     he: [
       ...BRAND_KEYWORDS.hebrew,
       'Venture Builder ישראל',
-      'מאיץ סטארטאפים',
-      'מאיץ רפואי',
       'מרכז חדשנות תל אביב',
       'סטארטאפ',
       'צמיחה עסקית',
@@ -156,8 +151,8 @@ export const COMPANY_INFO = {
 // =============================================================================
 
 export const SEO_DEFAULTS = {
-  titleTemplate: '%s | WeCcelerate - Venture Builder & Startup Accelerator Israel',
-  defaultTitle: 'WeCcelerate | Venture Builder & Startup Accelerator Israel',
+  titleTemplate: '%s | WeCcelerate - Venture Builder Israel',
+  defaultTitle: 'WeCcelerate | Venture Builder Israel',
   defaultDescription: 'WeCcelerate is a leading Venture Builder in Tel Aviv & Jerusalem, specializing in MedTech, AI, and IP strategy for startups. Partnered with Leumit Health Care.',
   siteName: 'WeCcelerate',
   locale: 'he_IL',

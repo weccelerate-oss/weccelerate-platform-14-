@@ -320,7 +320,13 @@ export function CorporateNavbar() {
         <nav className="container-corporate" aria-label={t('nav.mainNav')}>
           <div className="flex items-center justify-between h-24">
             {/* Logo */}
-            <Link href="/" className="relative flex-shrink-0 group" aria-label={t('nav.backToHome')}>
+            {/* On the homepage itself the link has nowhere to go, so it returns to the top */}
+            <Link
+              href="/"
+              className="relative flex-shrink-0 group"
+              aria-label={t('nav.backToHome')}
+              onClick={() => { if (window.location.pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            >
               <Image
                 src="/images/logos/weccelerate-logo-ink.png"
                 alt="WeCcelerate"
