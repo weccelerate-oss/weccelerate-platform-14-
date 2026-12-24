@@ -757,7 +757,7 @@ export async function createLeadAction(data: {
 // shared secret is verified.
 // =============================================================================
 
-const WebhookLeadSchema = WhatsAppGateSchema.extend({
+const WebhookLeadSchema = PhoneFirstSchema.extend({
   message: z.string().max(2000).optional(),
   sourceUrl: z.string().max(2048).optional(),
   utmSource: z.string().max(200).optional(),
