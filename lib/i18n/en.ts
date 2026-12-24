@@ -78,7 +78,7 @@ const enCore: Record<string, string> = {
   // =========================================================================
   // HERO SECTION
   // =========================================================================
-  'hero.badge': 'Venture Builder & Startup Accelerator',
+  'hero.badge': 'Venture Builder',
   'hero.title1': 'WeCcelerate:',
   'hero.title2': '360° Support',
   'hero.title3': 'From Idea to',
@@ -130,7 +130,7 @@ const enCore: Record<string, string> = {
   // =========================================================================
   // FOOTER
   // =========================================================================
-  'footer.description': 'WeCcelerate is an Israeli venture builder and startup accelerator. We work with founders from idea to fundraising, in Tel Aviv and Jerusalem.',
+  'footer.description': 'WeCcelerate is an Israeli venture builder. We work with founders from the idea to investor preparation, in Tel Aviv and Jerusalem.',
   'footer.company': 'Company',
   'footer.services': 'Services',
   'footer.content': 'Content',

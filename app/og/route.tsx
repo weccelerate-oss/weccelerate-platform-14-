@@ -55,21 +55,21 @@ export async function GET(request: Request) {
 
   if (locale === 'en' && enGuide) {
     title = truncate(enGuide.h1, 120);
-    tagline = "Israel's Leading Venture Builder & Startup Accelerator";
+    tagline = "Israeli Venture Builder";
     isRtl = false;
   } else if (heGuide) {
     title = truncate(heGuide.h1, 110);
-    tagline = 'Venture Builder ומאיץ סטארטאפים מוביל בישראל';
+    tagline = 'Venture Builder ישראלי';
     isRtl = true;
   } else if (enGuide) {
     title = truncate(enGuide.h1, 120);
-    tagline = "Israel's Leading Venture Builder & Startup Accelerator";
+    tagline = "Israeli Venture Builder";
     isRtl = false;
   } else {
     // Generic fallback
     title = locale === 'en'
-      ? 'WeCcelerate — Venture Builder & Startup Accelerator, Israel'
-      : 'WeCcelerate — Venture Builder ומאיץ סטארטאפים מוביל בישראל';
+      ? 'WeCcelerate — Venture Builder, Israel'
+      : 'WeCcelerate — Venture Builder ישראלי';
     tagline = locale === 'en'
       ? 'From idea to successful global startup'
       : 'מרעיון לסטארט-אפ עולמי מצליח';

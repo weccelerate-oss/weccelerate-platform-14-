@@ -272,7 +272,6 @@ function buildOrganizationSchema() {
       'IP Strategy',
       'Patent Registration',
       'Helsinki Committee Approval',
-      'Startup Acceleration',
       'Medical Device Regulation',
       'FDA Approval Process',
       'Israeli Healthcare System',
@@ -345,7 +344,7 @@ function buildLocalBusinessSchema() {
   return {
     '@type': 'LocalBusiness',
     '@id': `${SITE_CONFIG.url}/#localbusiness`,
-    name: 'WeCcelerate - Venture Builder & Startup Accelerator',
+    name: 'WeCcelerate - Venture Builder',
     // Same registrar anchor as the Organization node — see buildOrganizationSchema.
     identifier: {
       '@type': 'PropertyValue',

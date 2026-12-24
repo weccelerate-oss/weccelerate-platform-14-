@@ -149,7 +149,7 @@ export default async function GuidesHubPage() {
               data-speakable
               className="max-w-3xl text-base md:text-lg leading-relaxed text-fg/75"
             >
-              WeCcelerate היא Venture Builder ומאיץ סטארטאפים בישראל. {GUIDES.length} מדריכים מקצועיים
+              WeCcelerate היא Venture Builder ישראלי. {GUIDES.length} מדריכים מקצועיים
               מכסים את כל מה שיזם ישראלי צריך לדעת — מרעיון לסטארטאפ, דרך בניית MVP וגיוס משקיעים,
               ועד אישורי FDA ו-CE למוצרים רפואיים. מעודכן ל-2026.
             </p>

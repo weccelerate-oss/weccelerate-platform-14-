@@ -1,7 +1,7 @@
 /**
  * SEO Configuration & Constants
  *
- * WeCcelerate - Venture Builder & Startup Accelerator Israel
+ * WeCcelerate - Venture Builder Israel
  *
  * Semantic Core:
  * - PRIMARY: "Venture Builder Israel" / "Startup Accelerator"
@@ -25,21 +25,21 @@ export const SITE_CONFIG = {
  defaultDescription: 'WeCcelerate - 360° wrap-around support from idea to successful global startup. Israel\'s leading Venture Builder, specializing in MedTech, AI, and IP strategy. Partnered with Leumit Health Care.',
 
  // Title template for all pages
- titleTemplate: '%s | WeCcelerate - Venture Builder & Startup Accelerator Israel',
+ titleTemplate: '%s | WeCcelerate - Venture Builder Israel',
 
  // Descriptions by length - 360° wrap-around support framing
  description: {
  short: {
  en: 'WeCcelerate - 360° wrap-around support from idea to successful global startup. Israel\'s leading Venture Builder, specializing in MedTech, AI, and IP strategy. Partnered with Leumit Health Care.',
- he: 'וויסלרייט - ליווי מעטפת 360° מרעיון לסטארט-אפ מצליח. - Venture Builder ומאיץ סטארטאפים בישראל, המתמחה ב-MedTech, AI ואסטרטגיית IP. בשותפות עם לאומית שירותי בריאות.',
+ he: 'וויסלרייט - ליווי מעטפת 360° מרעיון לסטארט-אפ מצליח. - Venture Builder ישראלי, המתמחה ב-MedTech, AI ואסטרטגיית IP. בשותפות עם לאומית שירותי בריאות.',
  },
  medium: {
  en: 'WeCcelerate provides 360° wrap-around support for startups - from idea to successful global venture. We help early-stage startups access enterprise-grade resources: business consulting, product development, marketing, investor matching, and an exclusive MedTech track with Leumit Health Care.',
  he: 'וויסלרייט מספקת ליווי מעטפת 360° לסטארטאפים - מרעיון לסטארט-אפ מצליח בכל העולם. עוזרים לסטארט-אפים בתחילת הדרך לקבל מעטפת של סטארט-אפ בשלב בוגר: ייעוץ עסקי, פיתוח מוצר, שיווק, חיבור למשקיעים ומסלול MedTech בלעדי עם לאומית.',
  },
  long: {
- en: 'WeCcelerate is Israel\'s premier Venture Builder and Startup Accelerator, operating from Tel Aviv and Jerusalem. We provide 360° wrap-around support - guiding entrepreneurs from idea to successful global startup. We help early-stage startups access enterprise-grade resources across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates an exclusive Medical Accelerator track with access to anonymized medical data, clinical pilots, Helsinki Committee guidance, and regulatory support. From MVP development and CTO services to IP strategy, patent registration, investor preparation, and investor matching - WeCcelerate is the Innovation Hub where startups become ventures.',
- he: 'וויסלרייט הוא - Venture Builder ומאיץ סטארטאפים בישראל, הפועל מתל אביב וירושלים. אנו מספקים ליווי מעטפת 360° - מרעיון לסטארט-אפ מצליח בכל העולם. עוזרים לסטארט-אפים בתחילת הדרך לקבל מעטפת של סטארט-אפ בשלב בוגר בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator בלעדי עם גישה לדאטה רפואי אנונימי, פיילוטים קליניים, הכוונה לוועדת הלסינקי ותמיכה רגולטורית. מפיתוח MVP ושירותי CTO ועד אסטרטגיית IP, רישום פטנטים, הכנה למשקיעים וחיבור למשקיעים - וויסלרייט הוא מרכז החדשנות שבו סטארטאפים הופכים למיזמים.',
+ en: 'WeCcelerate is an Israeli Venture Builder, operating from Tel Aviv and Jerusalem. We provide 360° wrap-around support - guiding entrepreneurs from idea to successful global startup. We help early-stage startups access enterprise-grade resources across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates an exclusive Medical Accelerator track with access to anonymized medical data, clinical pilots, Helsinki Committee guidance, and regulatory support. From MVP development and CTO services to IP strategy, patent registration, investor preparation, and investor matching - WeCcelerate is the Innovation Hub where startups become ventures.',
+ he: 'וויסלרייט הוא - Venture Builder ישראלי, הפועל מתל אביב וירושלים. אנו מספקים ליווי מעטפת 360° - מרעיון לסטארט-אפ מצליח בכל העולם. עוזרים לסטארט-אפים בתחילת הדרך לקבל מעטפת של סטארט-אפ בשלב בוגר בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator בלעדי עם גישה לדאטה רפואי אנונימי, פיילוטים קליניים, הכוונה לוועדת הלסינקי ותמיכה רגולטורית. מפיתוח MVP ושירותי CTO ועד אסטרטגיית IP, רישום פטנטים, הכנה למשקיעים וחיבור למשקיעים - וויסלרייט הוא מרכז החדשנות שבו סטארטאפים הופכים למיזמים.',
  },
  },
  
@@ -61,8 +61,8 @@ export const SITE_CONFIG = {
 export const BRAND = {
  name: 'WeCcelerate',
  legalName: 'WeCcelerate Ltd.',
- tagline: 'Venture Builder & Startup Accelerator Israel',
- taglineHe: 'Venture Builder ומאיץ סטארטאפים בישראל',
+ tagline: 'Venture Builder Israel',
+ taglineHe: 'Venture Builder ישראלי',
  
  // English brand identity
  english: {
@@ -151,8 +151,6 @@ export const PARENT_ORGANIZATION = {
 
 export const SEMANTIC_CORE = [
  'Venture Builder Israel',
- 'Startup Accelerator',
- 'Medical Accelerator',
  'Innovation Hub Tel Aviv',
  'Weccelerate',
  'וויסלרייט',
@@ -170,7 +168,6 @@ export const KEYWORDS = {
  // General technology keywords
  tech: {
  english: [
- 'Startup Accelerator',
  'Startup Incubator Israel',
  'MVP Development',
  'AI Solutions',
@@ -187,7 +184,6 @@ export const KEYWORDS = {
  'Digital Transformation',
  ],
  hebrew: [
- 'אקסלרטור סטארטאפים',
  'חממה טכנולוגית',
  'פיתוח MVP',
  'פיתוח אפליקציות',
@@ -289,7 +285,6 @@ export const KEYWORDS = {
  'Healthcare Innovation',
  'Digital Health',
  'Medical Device Development',
- 'Health Tech Accelerator',
  'Leumit Collaboration',
  'Leumit Innovation Partner',
  'Clinical Trials Israel',
@@ -299,7 +294,6 @@ export const KEYWORDS = {
  'Remote Patient Monitoring',
  'Health Information Technology',
  'Medical Software Development',
- 'Healthcare Startup Accelerator',
  ],
  hebrew: [
  'סטארטאפ מדטק ישראל',
@@ -393,19 +387,16 @@ export const KEYWORDS = {
  'הקמת סטארטאפ',
  'פיתוח אפליקציות',
  'בניית MVP',
- 'אקסלרטור ישראל',
  'פיתוח מוצר',
  'בינה מלאכותית',
  'האצת סטארטאפים',
  ],
  en: [
- 'Startup Accelerator Israel',
  'App Development',
  'MVP Development',
  'Tech Incubator',
  'Product Development',
  'AI Solutions',
- 'Startup Acceleration',
  ],
  },
  
@@ -695,8 +686,8 @@ export const FAQ_ITEMS = [
  en: 'What is the difference between an accelerator and an incubator?',
  },
  answer: {
- he: 'אינקובטור מתמקד בשלבים המוקדמים ביותר ומספק זמן ומרחב לפיתוח הרעיון. אקסלרטור כמו WeCcelerate מיועד לסטארטאפים עם רעיון מגובש או מוצר ראשוני ומאיץ את הצמיחה באמצעות מנטורינג אינטנסיבי, משאבים, פיתוח וחיבור למשקיעים בתקופה קצרה.',
- en: 'An incubator focuses on the earliest stages and provides time and space to develop the idea. An accelerator like WeCcelerate is designed for startups with a defined concept or initial product and accelerates growth through intensive mentoring, resources, development, and investor connections in a short period.',
+ he: 'אינקובטור מתמקד בשלבים המוקדמים ביותר ומספק זמן ומרחב לפיתוח הרעיון. אקסלרטור הוא תוכנית קצובה בזמן, לרוב במחזורים, למיזמים שכבר יש להם רעיון מגובש או מוצר ראשוני. WeCcelerate היא Venture Builder: צוות שעובד עם היזמים על המיזם עצמו, מהרעיון ועד ההכנה למשקיעים.',
+ en: 'An incubator focuses on the earliest stages and provides time and space to develop the idea. An accelerator is a time-limited program, usually run in cohorts, for ventures with a defined concept or an initial product. WeCcelerate is a Venture Builder: a team that works with founders on the venture itself, from the idea to investor preparation.',
  },
  },
  {
@@ -879,7 +870,7 @@ export function constructMetadata(options: MetadataOptions): Metadata {
  return {
  title: {
  absolute: fullTitle,
- template: '%s | WeCcelerate - Venture Builder & Startup Accelerator Israel',
+ template: '%s | WeCcelerate - Venture Builder Israel',
  },
  description: fullDescription,
  keywords: allKeywords,

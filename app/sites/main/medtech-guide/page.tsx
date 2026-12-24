@@ -157,7 +157,7 @@ export default function MedTechGuidePillar() {
  data-speakable
  className="max-w-3xl text-lg leading-relaxed text-fg/85"
  >
- WeCcelerate היא Venture Builder ומאיץ סטארטאפים בישראל למיזמים רפואיים, בזכות שותפות בלעדית עם לאומית
+ WeCcelerate היא Venture Builder ישראלי למיזמים רפואיים, בזכות שותפות בלעדית עם לאומית
  שירותי בריאות שמספקת גישה למאגר נתונים קליני אנונימי ולפעילות קלינית רחבת היקף.
  {linkedGuides.length} מדריכים מקצועיים מכסים את כל הצעדים — מהקמת מיזם רפואי, דרך אישור ועדת הלסינקי
  ו-FDA 510(k), ועד גיוס Series A מקרנות MedTech ייעודיות.

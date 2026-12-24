@@ -208,7 +208,6 @@ export const metadata: Metadata = constructMetadata({
   keywords: [
     // Brand & core identity
     'Venture Builder Israel',
-    'Startup Accelerator',
     'וויסלרייט',
     'WeCcelerate',
     'Weccelerate',
@@ -239,10 +238,6 @@ export const metadata: Metadata = constructMetadata({
     'ליווי יזמים',
     'רעיון לסטארטאפ',
     'איך להקים סטארטאפ',
-    'מאיץ סטארטאפים',
-    'אקסלרטור סטארטאפים',
-    'אקסלרטור',
-    'אקסלטור',
     'האצת סטארטאפים',
     'הקמת סטארטאפ',
     'סטארטאפ בישראל',
@@ -262,7 +257,6 @@ export const metadata: Metadata = constructMetadata({
     'תוכנית עסקית',
     'הכנה למשקיעים',
     // MedTech
-    'Medical Accelerator',
     'סטארטאפ רפואי',
     'MedTech ישראל',
     'HealthTech',

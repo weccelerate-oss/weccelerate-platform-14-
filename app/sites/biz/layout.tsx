@@ -94,7 +94,7 @@ export default function BizLayout({ children }: BizLayoutProps) {
                   Business
                 </span>
               </div>
-              <p className="text-white/50 leading-relaxed max-w-lg text-sm">Venture Builder ומאיץ סטארטאפים בישראל לארגונים. אנחנו בונים לכם יחידות חדשנות עצמאיות, מאבחון הזדמנות ועד השקה מוצלחת — בלי לסכן את הליבה.
+              <p className="text-white/50 leading-relaxed max-w-lg text-sm">Venture Builder ישראלי לארגונים. אנחנו בונים לכם יחידות חדשנות עצמאיות, מאבחון הזדמנות ועד השקה מוצלחת — בלי לסכן את הליבה.
               </p>
             </div>
 

@@ -22,7 +22,7 @@ function extractYouTubeId(url: string | null | undefined): string | null {
 function videoDescription(video: { title: string; description: string | null }): string {
   const d = video.description?.trim();
   if (d) return d;
-  return `${video.title} · סרטון של WeCcelerate (וויסלרייט), Venture Builder ומאיץ סטארטאפים ישראלי. צפו באתר ובמדריכים ליזמים.`;
+  return `${video.title} · סרטון של WeCcelerate (וויסלרייט), Venture Builder ישראלי. צפו באתר ובמדריכים ליזמים.`;
 }
 
 function formatIsoDuration(seconds: number | null | undefined): string | undefined {

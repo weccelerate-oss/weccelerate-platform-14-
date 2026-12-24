@@ -54,14 +54,12 @@ const heebo = Heebo({
 
 export const metadata: Metadata = {
   ...constructMetadata({
-    title: "Venture Builder & Startup Accelerator Israel | וויסלרייט",
+    title: "Venture Builder Israel | וויסלרייט",
     description:
       "WeCcelerate is a leading Venture Builder in Tel Aviv & Jerusalem, specializing in MedTech, AI, and IP strategy for startups. Partnered with Leumit Health Care.",
     keywords: [
       // Semantic Core
       "Venture Builder Israel",
-      "Startup Accelerator",
-      "Medical Accelerator",
       "Innovation Hub Tel Aviv",
       "Weccelerate",
       "וויסלרייט",
@@ -172,9 +170,9 @@ export default function RootLayout({
         <meta name="ICBM" content="32.0636, 34.7721" />
 
         {/* Dublin Core metadata for academic/enterprise search */}
-        <meta name="DC.title" content="WeCcelerate - Venture Builder & Startup Accelerator Israel" />
+        <meta name="DC.title" content="WeCcelerate - Venture Builder Israel" />
         <meta name="DC.creator" content="WeCcelerate Team" />
-        <meta name="DC.subject" content="Venture Builder, Startup Accelerator, MedTech, Innovation Hub, Israel" />
+        <meta name="DC.subject" content="Venture Builder, MedTech, Innovation Hub, Israel" />
         <meta name="DC.description" content={BRAND.descriptions.medium.en} />
         <meta name="DC.publisher" content="WeCcelerate" />
         <meta name="DC.contributor" content="Leumit Health Services" />

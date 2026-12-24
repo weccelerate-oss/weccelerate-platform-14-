@@ -46,8 +46,8 @@ export const FAQ_CATALOG: readonly FaqEntry[] = [
  en: 'What is WeCcelerate?',
  },
  answer: {
- he: 'WeCcelerate (וויסלרייט) היא Venture Builder ישראלי שפועל מאז 2018 בתל אביב ובירושלים, ומוכר על ידי רשות החדשנות. אנחנו בונים מיזמים יחד עם המייסדים: מודל עסקי, פיתוח מוצר, שיווק והכנה לגיוס. יש לנו גם מסלול MedTech בשותפות עם לאומית שירותי בריאות, שנותן למייסדים מומחיות קלינית, ליווי רגולטורי, גישה לדאטה והזדמנויות לפיילוט.',
- en: 'WeCcelerate is an Israeli Venture Builder, operating in Tel Aviv and Jerusalem since 2018 and recognized by the Israel Innovation Authority. We build ventures together with their founders: business model, product development, marketing and fundraising preparation. We also run a MedTech track in partnership with Leumit Health Services that gives founders clinical expertise, regulatory guidance, data access and pilot opportunities.',
+ he: 'WeCcelerate (וויסלרייט) היא Venture Builder ישראלי שפועל מאז 2018 בתל אביב ובירושלים, ומוכר על ידי רשות החדשנות. אנחנו בונים מיזמים יחד עם המייסדים: מודל עסקי, פיתוח מוצר, שיווק והכנה לגיוס. אנחנו מלווים גם מיזמים רפואיים ומיזמי בריאות דיגיטלית, עם מסלול MedTech בשותפות עם לאומית שירותי בריאות, שנותן למייסדים מומחיות קלינית, ליווי רגולטורי, גישה לדאטה והזדמנויות לפיילוט.',
+ en: 'WeCcelerate is an Israeli Venture Builder, operating in Tel Aviv and Jerusalem since 2018 and recognized by the Israel Innovation Authority. We build ventures together with their founders: business model, product development, marketing and fundraising preparation. We also work with medical and digital health ventures, with a MedTech track in partnership with Leumit Health Services that gives founders clinical expertise, regulatory guidance, data access and pilot opportunities.',
  },
  },
  {

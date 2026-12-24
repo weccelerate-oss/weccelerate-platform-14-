@@ -1,7 +1,7 @@
 {
   "name": "WeCcelerate",
   "short_name": "WeCcelerate",
-  "description": "WeCcelerate — Venture Builder & Startup Accelerator Israel. Business consulting, product development, marketing & MedTech acceleration.",
+  "description": "WeCcelerate — Venture Builder Israel. Business consulting, product development, marketing & MedTech acceleration.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAFBFC",

@@ -65,7 +65,7 @@ export const SketchHome = memo(function SketchHome({ lang, quotes, picker, child
           </div>
           <div className="wrap strip">
             <h1 data-speakable>{L('כל מיזם מתחיל בשרבוט ', 'Every venture starts with a scribble ')}<small>{L('ליווי סטארטאפים ויזמים, מהרעיון ועד המשקיעים', 'Startup and founder support, from the idea to the investors')}</small></h1>
-            <p data-speakable><span className="slim">{L('יש לכם רעיון ולא ברור מאיפה מתחילים? ', 'Got an idea and not sure where to start? ')}</span>{L('WeCcelerate (וויסלרייט) מלווה יזמים מהרעיון הראשון: תוכנית עסקית, פיתוח מוצר, שיווק והכנה למפגש עם משקיעים.', 'WeCcelerate works with founders from the first idea: business plan, product development, marketing and getting ready to meet investors.')}</p>
+            <p data-speakable><span className="slim">{L('יש לכם רעיון ולא ברור מאיפה מתחילים? ', 'Got an idea and not sure where to start? ')}</span>{L('WeCcelerate (וויסלרייט) היא Venture Builder ישראלי שמלווה יזמים מהרעיון, גם ברפואה ובבריאות דיגיטלית: תוכנית עסקית, פיתוח מוצר, שיווק והכנה למשקיעים.', 'WeCcelerate is an Israeli Venture Builder working with founders from the first idea, in health and medicine too: business plan, product development, marketing and getting ready to meet investors.')}</p>
             <div className="go"><a className="btn slim" href="#lead-form">{L('השאירו פרטים', 'Leave your details')}</a><a className="btn" href="#sk-draw">{L('ערבבו רעיון', 'Mix an idea')}</a></div>
           </div>
         </div></section>

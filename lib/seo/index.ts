@@ -23,7 +23,7 @@ import type { Metadata, Viewport } from 'next';
 export const SITE_CONFIG = {
  url: 'https://weccelerate.co.il',
  defaultDescription: 'WeCcelerate is a leading Venture Builder in Tel Aviv & Jerusalem, specializing in MedTech, AI, and IP strategy for startups. Partnered with Leumit Health Care.',
- titleTemplate: '%s | WeCcelerate - Venture Builder & Startup Accelerator Israel',
+ titleTemplate: '%s | WeCcelerate - Venture Builder Israel',
  // Only hosts with a live DNS record belong here.
  // biz., leumit. and landing.weccelerate.co.il are NOT provisioned — all
  // three return NXDOMAIN (verified 2026-08-12). Do not add them to any
@@ -44,8 +44,6 @@ export const SITE_CONFIG = {
 
 export const SEMANTIC_CORE = [
  'Venture Builder Israel',
- 'Startup Accelerator',
- 'Medical Accelerator',
  'Innovation Hub Tel Aviv',
  'Weccelerate',
  'וויסלרייט',
@@ -89,16 +87,16 @@ export const BRAND = {
  // Descriptions - Venture Builder positioning
  descriptions: {
  short: {
- he: 'וויסלרייט - Venture Builder ומאיץ סטארטאפים מוביל בתל אביב וירושלים. MedTech, AI ואסטרטגיית IP.',
+ he: 'וויסלרייט - Venture Builder ישראלי בתל אביב וירושלים. MedTech, AI ואסטרטגיית IP.',
  en: 'WeCcelerate is a leading Venture Builder in Tel Aviv & Jerusalem, specializing in MedTech, AI, and IP strategy for startups. Partnered with Leumit Health Care.',
  },
  medium: {
- he: 'וויסלרייט (WeCcelerate) היא Venture Builder ומאיץ סטארטאפים מוביל בתל אביב וירושלים. אנו מתמחים ב-MedTech, בינה מלאכותית ואסטרטגיית IP, עם שותפות בלעדית עם לאומית שירותי בריאות.',
- en: 'WeCcelerate is a leading Venture Builder and Startup Accelerator in Tel Aviv & Jerusalem. We specialize in MedTech, AI, and IP strategy, with an strategic partnership with Leumit Health Care.',
+ he: 'וויסלרייט (WeCcelerate) היא Venture Builder ישראלי בתל אביב וירושלים. אנו מתמחים ב-MedTech, בינה מלאכותית ואסטרטגיית IP, עם שותפות בלעדית עם לאומית שירותי בריאות.',
+ en: 'WeCcelerate is an Israeli Venture Builder in Tel Aviv & Jerusalem. We specialize in MedTech, AI, and IP strategy, with an strategic partnership with Leumit Health Care.',
  },
  long: {
- he: 'וויסלרייט הוא - Venture Builder ומאיץ סטארטאפים בישראל, הפועל מתל אביב וירושלים. אנו מלווים יזמים מהרעיון לשוק בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator בלעדי עם גישה לדאטה רפואי, פיילוטים קליניים, הכוונה רגולטורית ותמיכה בוועדת הלסינקי.',
- en: 'WeCcelerate is Israel\'s premier Venture Builder and Startup Accelerator, operating from Tel Aviv and Jerusalem. We guide entrepreneurs from idea to market across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates an exclusive Medical Accelerator track with access to medical data, clinical pilots, and regulatory support.',
+ he: 'וויסלרייט הוא - Venture Builder ישראלי, הפועל מתל אביב וירושלים. אנו מלווים יזמים מהרעיון לשוק בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator בלעדי עם גישה לדאטה רפואי, פיילוטים קליניים, הכוונה רגולטורית ותמיכה בוועדת הלסינקי.',
+ en: 'WeCcelerate is an Israeli Venture Builder, operating from Tel Aviv and Jerusalem. We guide entrepreneurs from idea to market across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates an exclusive Medical Accelerator track with access to medical data, clinical pilots, and regulatory support.',
  },
  },
 } as const;
@@ -146,7 +144,6 @@ export const KEYWORDS = {
  english: [
  // Starting a MedTech Startup
  'MedTech startup Israel',
- 'healthcare startup accelerator',
  'digital health startup',
  'medical technology incubator',
  
@@ -161,7 +158,6 @@ export const KEYWORDS = {
  'medical device prototyping',
  
  // Accelerator
- 'startup accelerator Tel Aviv',
  'healthcare innovation program',
  'Leumit innovation partner',
  ],

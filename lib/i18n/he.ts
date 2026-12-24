@@ -78,7 +78,7 @@ const heCore: Record<string, string> = {
   // =========================================================================
   // HERO SECTION
   // =========================================================================
-  'hero.badge': 'Venture Builder & Startup Accelerator',
+  'hero.badge': 'Venture Builder',
   'hero.title1': 'WeCcelerate:',
   'hero.title2': 'ליווי מעטפת 360°',
   'hero.title3': 'מרעיון לסטארט-אפ',
@@ -130,7 +130,7 @@ const heCore: Record<string, string> = {
   // =========================================================================
   // FOOTER
   // =========================================================================
-  'footer.description': 'WeCcelerate (וויסלרייט) היא Venture Builder ומאיץ סטארטאפים ישראלי. מלווים יזמים מהרעיון ועד הגיוס, מתל אביב ומירושלים.',
+  'footer.description': 'WeCcelerate (וויסלרייט) היא Venture Builder ישראלי שמלווה יזמים מהרעיון ועד ההכנה למשקיעים, מתל אביב ומירושלים.',
   'footer.company': 'חברה',
   'footer.services': 'פתרונות',
   'footer.content': 'תוכן',
@@ -479,7 +479,7 @@ const heCore: Record<string, string> = {
   'service.consulting.title': 'ייעוץ עסקי ואסטרטגי',
   'service.consulting.title.line1': 'ייעוץ עסקי',
   'service.consulting.title.line2': 'לסטארטאפים ויזמים',
-  'service.consulting.subtitle': 'תדעו בדיוק לאן אתם הולכים — תוכנית עסקית חדה, מודל פיננסי שמשכנע משקיעים ומצגת שגורמת להם להוציא צ׳ק.',
+  'service.consulting.subtitle': 'ב-WeCcelerate (וויסלרייט) בונים איתכם את הבסיס העסקי של המיזם: בדיקת שוק, תוכנית עסקית, מודל פיננסי ומצגת למשקיעים.',
 
   // Physical Product
   'service.physical.tag': 'PHYSICAL_PRODUCT // ENGINEERING_PIPELINE',
@@ -549,7 +549,7 @@ const heCore: Record<string, string> = {
   'services.breadcrumb.current': 'הפתרונות שלנו',
   'services.hero.tag': 'מה תקבלו',
   'services.hero.title': 'הפתרונות שלנו',
-  'services.hero.subtitle': 'תפסיקו לנחש ותתחילו לצמוח. בחרו את המסלול שמתאים לכם ותקבלו את כל הכלים להפוך רעיון לעסק מצליח.',
+  'services.hero.subtitle': 'WeCcelerate (וויסלרייט) היא Venture Builder ישראלי. כאן בוחרים את הליווי שמתאים לשלב שלכם: ייעוץ עסקי, פיתוח מוצר, שיווק והכנה למשקיעים, גם למיזמים רפואיים ולבריאות דיגיטלית.',
   'services.card.included': 'מה תקבלו?',
   'services.card.hideDetails': 'הסתר פרטים',
   'services.card.viewFull': 'לעמוד השירות המלא',
@@ -720,7 +720,7 @@ const heCore: Record<string, string> = {
   // =========================================================================
   'login.hero.title1': 'בונים את המיזמים',
   'login.hero.title2': 'של המחר',
-  'login.hero.subtitle': ' — Venture Builder ומאיץ סטארטאפים בישראל — מלווים יזמים מהרעיון ועד לאקזיט',
+  'login.hero.subtitle': ' — Venture Builder ישראלי — מלווים יזמים מהרעיון ועד לאקזיט',
   'login.stats.startups': 'סטארטאפים הואצו',
   'login.stats.investors': 'משקיעים ברשת',
   'login.stats.raised': 'גויס ע״י מיזמינו',

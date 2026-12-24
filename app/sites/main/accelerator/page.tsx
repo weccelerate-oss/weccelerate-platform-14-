@@ -113,7 +113,7 @@ const FAQS: ServiceFaqItem[] = [
   {
     question: 'האם WeCcelerate היא אקסלרטור או Venture Builder?',
     answer:
-      'שניהם. WeCcelerate (וויסלרייט) היא Venture Builder ומאיץ סטארטאפים ישראלי: היא מלווה יזמים כמו מאיץ, ובנוסף הצוות שלה מבצע בפועל חלק מהעבודה, מייעוץ עסקי ופיתוח מוצר ועד שיווק והכנה לגיוס.',
+      'Venture Builder. ההבדל מאקסלרטור הוא שהצוות של WeCcelerate (וויסלרייט) עובד עם היזמים על המיזם עצמו, מייעוץ עסקי ופיתוח מוצר ועד שיווק והכנה לגיוס.',
   },
   {
     question: 'למי הליווי של WeCcelerate מתאים?',
@@ -201,7 +201,7 @@ export default function AcceleratorPage() {
             מהר יותר: חידוד המודל העסקי, בניית מוצר ראשון, וחיבור למנטורים ולמשקיעים.
           </p>
           <p data-speakable className={`text-lg ${body} mb-10`}>
-            WeCcelerate (וויסלרייט) היא חברה ישראלית שמשלבת מאיץ עם Venture Builder. מלבד הליווי,
+            WeCcelerate (וויסלרייט) היא Venture Builder ישראלי. מלבד הליווי,
             הצוות שלה מבצע בפועל חלק מהעבודה: ייעוץ עסקי, פיתוח מוצר, שיווק והכנה לגיוס.
           </p>
           <Link

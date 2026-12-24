@@ -16,7 +16,7 @@ import { LeadFormSection } from '@/components/forms/LeadFormSection';
 // constructMetadata (rather than an inline object) so this page ships with
 // alternates.canonical + hreflang like every other indexable marketing page.
 export const metadata: Metadata = constructMetadata({
- title: 'אודות WeCcelerate | וויסלרייט — בונה מיזמים ומאיץ סטארטאפים בישראל',
+ title: 'אודות WeCcelerate | וויסלרייט: Venture Builder שמלווה יזמים מהרעיון',
  description:
  'מי עומד מאחורי WeCcelerate (וויסלרייט): Venture Builder ישראלי מאז 2018 שמלווה יזמים בייעוץ עסקי, פיתוח מוצר וגיוס, עם מסלול MedTech בשיתוף לאומית.',
  keywords: [
@@ -25,8 +25,6 @@ export const metadata: Metadata = constructMetadata({
  'Venture Builder ישראל',
  'בונה מיזמים',
  'בונה מיזמים ישראל',
- 'מאיץ סטארטאפים',
- 'מאיץ מיזמים',
  'יזמות טכנולוגית',
  'יזמות',
  'גיוס הון סטארטאפ',
@@ -89,7 +87,7 @@ function generateAboutPageSchema() {
  url: 'https://weccelerate.co.il',
  logo: 'https://weccelerate.co.il/images/logo.svg',
  description:
- 'Venture Builder ומאיץ סטארטאפים ישראלי — ליווי יזמים מקצה לקצה בתחומי הטכנולוגיה, הרפואה וההשקעות.',
+ 'Venture Builder ישראלי — ליווי יזמים מקצה לקצה בתחומי הטכנולוגיה, הרפואה וההשקעות.',
  // sameAs: official, owned WeCcelerate profiles. Twitter/X and GitHub
  // are intentionally omitted — Twitter is not company-owned; GitHub
  // is not user-facing. Including unowned profiles hurts entity

@@ -14,7 +14,7 @@ export const pressHe: Record<string, string> = {
   'press.hero.eyebrow': 'In the press · WeCcelerate',
   'press.hero.titleSuffix': 'בתקשורת',
   'press.hero.lead':
-    'WeCcelerate היא Venture Builder ומאיץ סטארטאפים בישראל, מוכרת על ידי רשות החדשנות הישראלית ובעלת שותפות אסטרטגית עם לאומית שירותי בריאות. חברה ב-Start-Up Nation Central וב-IATI. בעמוד זה אזכורים, שותפויות ופרסומים רשמיים.',
+    'WeCcelerate היא Venture Builder ישראלי, מוכרת על ידי רשות החדשנות הישראלית ובעלת שותפות אסטרטגית עם לאומית שירותי בריאות. חברה ב-Start-Up Nation Central וב-IATI. בעמוד זה אזכורים, שותפויות ופרסומים רשמיים.',
 
   // Empty state
   'press.empty':
