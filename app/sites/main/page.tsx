@@ -21,6 +21,7 @@ import {
 
 // SEO
 import { constructMetadata } from '@/lib/seo/metadata';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/pomo-home/meta';
 
 // =============================================================================
 // DATABASE FETCHING
@@ -157,8 +158,8 @@ export const metadata: Metadata = constructMetadata({
   // with "חברת ייעוץ לסטארטאפים" while ours was brand + English only, and we had no page-1
   // result for "ליווי סטארטאפים" / "ייעוץ לסטארטאפים". Brand, Hebrew name and "Venture Builder"
   // stay in the title: the home page held #2 for "venture builder ישראל" on the same day.
-  title: 'ליווי סטארטאפים ויזמים | WeCcelerate (וויסלרייט) – Venture Builder',
-  description: 'יש לכם רעיון או מיזם? WeCcelerate (וויסלרייט) מלווה יזמים מהרעיון ועד הגיוס: תוכנית עסקית, פיתוח מוצר, שיווק וחיבור למשקיעים. תל אביב וירושלים.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   siteKey: 'main',
   path: '/',
   keywords: [

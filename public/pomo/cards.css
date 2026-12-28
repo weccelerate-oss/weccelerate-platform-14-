@@ -1,0 +1,181 @@
+/* Phone cards. Load after phone.css.
+   One box for the whole page: one radius, one gap, one inner margin, one hairline. Picture on top, words below, never words on a picture.
+   Ground alternates light and dark all the way down; gold is kept for the action and for one card in a group. */
+@media(max-width:860px){
+:root{--r:20px;--g:12px;--in:18px;--sec:54px;--edge:rgb(0 0 0/.2);--edge-d:rgb(255 255 255/.24);--shot:3/2}
+
+/* ground: straight sheets, nothing slides over the last line of the one above */
+main>section,main>.go,main .deck{border-radius:0;margin-top:0;padding-block:var(--sec)}
+main>section:last-of-type{padding-bottom:0}
+main>:is(.sure,.road,.team,.band.light){background:var(--mist);color:#000;padding-block:var(--sec)!important}
+main>:is(.stories,.proof,.money,.med,.media){background:#000;color:#fff;padding-block:var(--sec)!important}
+main .med .wrap.band,main .faces,main .team .cols{padding-block:0}
+
+/* type: a thin line and a heavy line, one size everywhere */
+main>section:not(.hero) h2{font-size:clamp(31px,8.9vw,46px);font-weight:900;line-height:1.08;letter-spacing:-.015em;margin:0;max-width:15em}
+main>section:not(.hero) h2 .lt{font-weight:300}
+main>section:not(.hero) :is(.lead,.intro,.go .say)>p,main .proof-top p,main .sure p{font-size:17px;line-height:1.55}
+main :is(.alum-h,.more h3,.press h3,.next h3){font-size:24px;line-height:1.2;text-align:start}
+main .link{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+
+/* buttons: one height, the full measure of the column */
+main>section:not(.hero) .btn{min-height:54px;font-size:17px;padding:10px 20px}
+main>section:not(.hero) :is(.row,.intro,.lead,.card,.reel-all)>.btn{width:100%}
+main .round{width:48px;height:48px}
+main .media-top{flex-wrap:nowrap;align-items:end;gap:16px;margin-bottom:24px}main .media-top .row{flex:none;flex-wrap:nowrap;gap:8px}
+
+/* ---- the box ---- */
+main :is(.sure li a,.tile,.people li,.people li:first-child,details,.more li a){background:#fff;color:#000;border:1px solid var(--edge);border-radius:var(--r);box-shadow:none}
+main :is(.money dl div,.med dl div,.board,.press li,.next li,.media ul[tabindex] a){background:var(--coal);color:#fff;border:1px solid var(--edge-d);border-radius:var(--r)}
+main :is(.sure li a,.money dl div,.med dl div,.press li,.next li,.board){padding:var(--in)}
+/* titles and words inside a box */
+main :is(.money dt,.med dt,.next b,.press b){font:800 21px/1.2 var(--disp);font-stretch:82%;letter-spacing:0;color:inherit;margin:0;text-wrap:balance}
+main :is(.sure li span,.money dd,.med dd,.next p,.press p,.people p,.leg>p,.leg .have ul,.tile .say p:not(.sum),details p){font-size:16px;line-height:1.45;margin:0}
+main :is(.sure li u){display:block;margin-top:auto;padding-top:6px;font-size:16px;line-height:1.35;font-weight:600;text-decoration-color:var(--sun)}
+/* the same two columns for every short group */
+main :is(.sure ul,.med dl,.people,.next ol){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+/* long sentences get the whole width */
+main :is(.money dl,.press ul){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g)}
+/* the one card of a group that speaks first */
+main :is(.sure li:nth-child(1) a,.money dl div:nth-child(3)){background:var(--sun);color:#000;border-color:var(--sun)}
+#top .sure li:nth-child(1) u{text-decoration-color:#000}
+
+/* results */
+#top .sure h2{margin-bottom:24px}
+#top .sure li a{padding-inline:15px;display:flex;flex-direction:column;gap:8px;height:100%}
+#top .sure li b,#top .sure li:nth-child(1) b{font-size:clamp(23px,6.5vw,40px);line-height:1.05;color:inherit}
+#top .sure li:nth-child(4) a{background:#fff}#top .sure li:nth-child(4) u{text-decoration-color:var(--sun)}
+#top .sure p{padding-top:24px}
+
+/* the way: four ordinary cards */
+#top .road-t{padding-bottom:24px}#top .ways{grid-template-columns:minmax(0,1fr);gap:var(--g)}
+#top .way{border-radius:var(--r)}#top .way>:is(img,video){aspect-ratio:var(--shot)}
+#top .leg{padding:20px var(--in) 12px;gap:12px;background:none;border:0;border-radius:0}
+#top .leg h3{font-size:26px;line-height:1.1;letter-spacing:0}
+#top .leg .have{width:100%;border-top:1px solid var(--edge-d);padding-top:12px}#top .leg .have h4{font-size:16px;margin-bottom:6px}#top .leg .have ul{gap:5px 20px}#top .leg .row{gap:0 24px}
+#top .way:last-child .have{border-color:var(--edge)}#top .way:last-child .have li::before{border-color:#000}
+#top .ways-go{margin-top:20px}#top .ways-go .btn{width:100%}
+
+/* ventures: the same box, swiped sideways */
+#top .proof-top{gap:10px;margin-bottom:24px}
+#top .wall{gap:var(--g);align-items:stretch}
+#top .tile{flex:0 0 min(82vw,400px);padding:0;clip-path:none;overflow:hidden}
+#top .tile .in{background:none;clip-path:none;display:flex;flex-direction:column;height:100%}
+#top .tile :is(.in>.pic,.shot,.shot.wide,.climb){flex:none;width:100%;height:auto;aspect-ratio:var(--shot)}
+#top .tile .shot :is(img,.wide img){width:100%;height:100%}
+#top .tile .say{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:var(--in) var(--in) 10px}
+#top .tile .say h3{font-size:21px;line-height:1.2}
+#top .tile .sum,#top .tile.t-k .sum{font-size:min(13.5vw,64px);line-height:1;color:inherit;text-shadow:none}#top .tile .sum.words,#top .tile.t-p .sum{font-size:min(9.4vw,46px);line-height:1.04}
+#top .tile .say:not(:has(.link)){padding-bottom:var(--in)}
+#top .tile .link{margin-top:auto}
+#top .climb{padding:44px var(--in) 0;border-bottom:1px solid var(--edge);background:var(--mist)}
+#top .climb span{background:#000;min-height:14px}#top .climb span:last-child{background:var(--sun)}#top .climb b,#top .climb span:not(:last-child) b{color:#000;font-size:20px}
+/* one box, nine cells */
+#top .alum-h{margin-top:40px}
+#top .alum{margin-top:16px;padding:0;gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
+#top .alum li{background:#fff}#top .alum a{height:100%;align-content:start;gap:6px;padding:14px 4px;font-size:14px;line-height:1.3}#top .alum b{font-size:15px}
+#top .alum span{height:48px}#top .alum img{max-height:40px;max-width:76px}
+
+/* investors: the picture is a box of its own, the headline starts under it */
+#top .money .hall{display:block;width:calc(100% - 2*var(--pad));height:auto;aspect-ratio:var(--shot);margin-inline:auto;border-radius:var(--r);-webkit-mask:none;mask:none;object-position:42% 60%}
+#top .money-g{margin-top:28px;gap:28px}#top .money .lead{gap:18px}#top .money .row{gap:6px 24px}
+#top .money dl div:nth-child(3){order:-1}#top .money dl div:nth-child(3) dt{font-size:32px;font-weight:900;line-height:1.05}
+#top :is(.money,.med) dl div dd{margin-top:8px}
+
+/* founders */
+#top .reel-card{border-radius:var(--r)}
+#top #arc{padding-block:36px 26px}#top .stories .media-top{margin-bottom:0}#top .told{min-height:0}#top .more{gap:16px;margin-top:40px}
+
+/* medtech */
+#top .med .btn{background:var(--sun);color:#000}
+#top .med .cols{gap:28px}#top .med .lead{gap:16px}
+#top .board{margin-top:var(--g);display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;font-size:16px;line-height:1.4}
+#top .board h3{font-size:21px}#top .board b{font-size:17px;line-height:1.3}
+#top .partners{margin:var(--g) var(--pad) 0;border:1px solid var(--edge-d);border-radius:var(--r);gap:1px;background:var(--edge-d);overflow:hidden}
+
+/* team */
+#top .photo-w{width:calc(100% - 2*var(--pad));height:auto;aspect-ratio:var(--shot);margin-inline:auto;border-radius:var(--r);overflow:hidden}
+#top .team .cols{padding-top:28px}#top .team .intro{gap:14px}#top .team .faces{padding-top:28px}
+#top .people li,#top .people li:first-child{display:flex;flex-direction:column;overflow:hidden;padding:0 0 var(--in)}
+#top .people img{margin:0;border-radius:0;aspect-ratio:1;object-position:50% 35%;background:rgb(0 0 0/.13)}
+#top .people li>:is(div,p){padding-inline:14px}#top .people li>div{padding-top:14px}#top .people p{padding-top:8px}
+#top .people b{font-size:22px;line-height:1.1}#top .people small{font-size:16px;line-height:1.3;margin-top:4px}
+/* the founder's card runs across: picture on one side, words on the other */
+#top .people li:first-child{grid-column:1/-1;display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:0;padding:0}
+#top .people li:first-child img{grid-row:1/3;height:100%;aspect-ratio:4/5;background:var(--sun)}
+#top .people li:first-child>div{padding:22px 16px 0;align-self:start}#top .people li:first-child p{padding:8px 16px 18px}#top .people li:first-child b{font-size:28px}
+
+/* talks and press */
+#top #reel li{flex-basis:min(82vw,400px);padding-inline-end:var(--g)}
+#top #reel a{display:flex;flex-direction:column;gap:0;height:100%;overflow:hidden}
+#top #reel a span{padding:14px var(--in) var(--in);font-size:17px;line-height:1.35}
+#top .reel-all{margin-top:20px}
+#top .press{margin-top:48px;gap:16px}#top .press .faq-h{gap:0}
+#top .press li{display:block}#top .press small{margin-top:2px;font:400 15px/1.5 var(--text);color:#c9c9c9}#top .press li p{margin-top:8px}
+
+/* questions */
+#top .faq{gap:20px}#top .faq .faq-h{gap:4px}
+#top details{padding-inline:var(--in)}#top details+details{margin-top:var(--g)}
+#top summary{min-height:60px;padding-block:14px;font-size:18px;line-height:1.3}#top details[open]{border-color:#000}#top details p{padding-bottom:20px}
+
+/* contact */
+main>.go{padding:0!important}#top .go .wrap{gap:28px}#top .go .say{gap:12px}#top .go .say .link{font-size:20px}
+#top .card{border-radius:var(--r);padding:22px var(--in);gap:14px}#top .card h3{font-size:26px}
+#top .f :is(input,select){border-width:1px;border-radius:12px}#top .card small{font-size:15px;color:#444}
+#top .next{border:0;padding-top:20px}#top .next ol{margin-top:16px}#top .next li p{margin-top:8px}
+#top .go .next p{font-size:16px}
+footer li a,.legal a{display:inline-flex;align-items:center;min-height:44px}footer address a{min-height:44px;display:inline-flex;align-items:center}.legal{gap:0 24px}
+}
+/* below this two columns leave too few words on a line */
+@media(max-width:349px){
+#top :is(.sure ul,.med dl,.next ol){grid-template-columns:minmax(0,1fr)}
+#top .sure li b,#top .sure li:nth-child(1) b{font-size:30px}
+#top .people li>:is(div,p){padding-inline:12px}#top .people b{font-size:20px}
+#top .media-top{flex-wrap:wrap}#top .alum b{font-size:14px;letter-spacing:-.02em}#top .alum a{font-size:13.5px;padding-inline:2px}
+#top .climb{padding-inline:12px;gap:8px}#top .climb b,#top .climb span:not(:last-child) b,#top .climb span:last-child b{font-size:17px;inset-inline:4px}
+}
+/* the last links: networks on one line each side */
+@media(max-width:860px){footer .cols>div:last-child{grid-column:1/-1}footer .cols>div:last-child ul{display:flex;flex-wrap:wrap;gap:0 22px}}
+
+/* the short page */
+@media(max-width:860px){
+main>.check{background:var(--sun);padding-block:var(--sec)}
+#top .stories #told-n{color:#fff}#top #told-q{font-size:clamp(20px,5.4vw,30px);line-height:1.25}#top .stories-go{margin-top:20px;display:grid;justify-items:center;gap:4px}#top .stories-go .btn{width:100%}
+#top #arc{padding-block:28px 22px;--w:min(56vw,40svh,340px)}
+/* the way: the film is the large card, the other steps carry a small picture beside the title */
+#top .way{background:#fff;color:#000;border-color:var(--edge)}#top .way:last-child{background:var(--sun);border-color:var(--sun)}
+#top .way .leg .have{border-color:var(--edge)}#top .way .leg h3{font-size:24px}#top .way .have li::before{border-color:#000}
+#top .way:not(:nth-child(2)){position:relative}
+#top .way:not(:nth-child(2))>img{position:absolute;top:var(--in);inset-inline-end:var(--in);width:96px;height:96px;aspect-ratio:1;border-radius:14px}
+#top .way:not(:nth-child(2)) .leg>:is(h3,p){padding-inline-end:112px}#top .way:not(:nth-child(2)) .leg h3{min-height:52px}
+#top .way:nth-child(2)>video{aspect-ratio:16/9}#top .leg .have h4{display:none}#top .leg{gap:8px;padding:var(--in) var(--in) 8px}#top .leg>p{font-size:16px;line-height:1.4}
+#top .alum div{font-size:0}#top .alum a{padding:12px 4px}#top .alum b{font-size:14px}#top .alum-h{margin-top:28px;font-size:21px}
+/* the check */
+#top .check-g{gap:22px}#top .check .lead{gap:12px}
+#top .ck{border-radius:var(--r);padding:20px var(--in) 14px;min-height:490px}#top .ck h3{font-size:27px;margin:6px 0 16px}#top .ck-opts button{min-height:56px;padding:8px 16px;font-size:18.5px}
+#top .ck-foot{padding-top:14px}#top .ck-foot .btn{width:100%}#top .ck-svc h3{font-size:20px}#top .ck-svc ul{gap:8px;margin-top:10px}#top .ck-svc a{min-height:44px;padding:4px 14px;font-size:15.5px;background:none}
+/* medtech, team, fund */
+#top .med dl{display:none}#top .med .cols{display:block}#top .partners{margin-top:24px}
+#top .people li:not(:first-child) p{display:none}#top .people li:not(:first-child){padding-bottom:14px}#top .team .intro p+p{display:none}
+#top .media{padding-top:0!important}
+/* what happens after the form: four short lines */
+#top .next ol{grid-template-columns:minmax(0,1fr);gap:0}#top .next li{background:none;border:0;border-top:1px solid var(--edge-d);border-radius:0;padding:12px 0}#top .next li p{margin-top:2px}#top .next b{color:var(--sun)}
+}
+/* phone: one picture per subject, short closing lines */
+@media(max-width:860px){
+#top .money .hall{display:none}#top .money{padding-top:var(--sec)!important}#top .money-g{margin-top:0;gap:20px}
+#top .stories-go .btn{display:none}
+#top .ck{min-height:430px}
+#top .people li:not(:first-child) img{aspect-ratio:1}
+#top .next li p{display:none}#top .next li{padding:10px 0}#top .next ol{margin-top:12px}
+#top .deck{padding-block:var(--sec) 40px}
+.foot,footer{padding-top:40px!important}
+}
+@media(max-width:860px){
+#top .safe{padding-block:var(--sec)}#top .safe h2{margin-bottom:22px}
+#top .partners{margin:24px var(--pad) 0;padding:20px var(--in);background:#fff;border:0}#top .partners dl{gap:18px}#top .partners dl div{gap:2px 16px;flex:0 0 100%}#top .partners dd{font-size:19px;flex:0 0 100%}
+#top .next li p{display:block;font-size:16px}
+#top .who{font-size:14px}
+#top .tile .shot:not(.wide) i,#top .tile .shot.wide i{inset:auto auto 12px 12px;margin:0;width:52px;height:52px}
+#top .tile>.in>.valve{padding:14px}
+}

@@ -22,6 +22,8 @@ export function useLangSwitch() {
   const switchLang = useCallback(
     (next: Lang) => {
       setLang(next);
+      // The Hebrew homepage is a separate document (app/pomo-home).
+      if (next === 'he' && pathname === '/') return window.location.assign('/');
       if (next === 'en' && hasEnMirror(pathname) && !isEnPath(pathname)) {
         router.push(toEnPath(pathname));
       } else if (next === 'he' && isEnPath(pathname)) {

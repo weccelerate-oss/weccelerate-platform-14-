@@ -1,0 +1,85 @@
+/* The phone has its own layout: one idea to a screen, light and dark in turn. */
+h2,.proof h2,.go h2{font-size:clamp(35px,10.2vw,76px);font-weight:900;line-height:1.02}
+h3{font-size:24px}
+
+/* the opening on a phone: the same picture, the men closer together */
+.opening.pin{height:220vh;height:220svh}
+.hero{height:max(100vh,520px);height:max(100svh,520px);--in:.128;padding-bottom:16px}
+.trio{--h:min(68cqw,60cqh)}.film{top:62px;bottom:calc(min(68cqw,60cqh)*.76)}
+.who{gap:0;padding:6px 8px 0;font-size:13px;line-height:1.25}.who li{flex:1;min-width:0}.who b{font-size:min(19px,5vw)}
+.hero-t{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.9svh,16px);text-align:center;justify-items:center;padding-top:clamp(10px,2.4svh,20px)}
+.hero h1{font-size:min(10vw,44px,6svh)}.hero h1 span{display:block}.hero h1 .lt{font-size:.86em}
+.says{font-size:16px;line-height:1.4;text-wrap:balance;min-height:4.2em;align-items:center}
+.hero-t .row{flex-wrap:nowrap;width:100%;gap:10px}.hero-t .btn{flex:1;padding-inline:8px;white-space:nowrap}
+@media(max-width:360px){.hero-t .btn{font-size:15px}}
+.hero .pause{top:70px;inset-inline-end:14px}
+
+/* the header keeps the call within reach once the opening is gone */
+.head img{width:clamp(104px,30vw,150px)}.head .wrap{gap:10px}.head .ask{display:inline-flex;margin-inline-start:auto;min-height:44px;padding:6px 13px;margin-top:0;font-size:15px;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+@media(max-width:349px){.head .ask{display:none}#menu-btn{margin-inline-start:auto!important}}
+.past .head .ask{opacity:1;visibility:visible}#menu-btn{margin-inline-start:0;padding:4px 14px}
+
+/* the page is a stack of sheets, light and dark in turn; each one slides over the last with one round corner */
+main>section{position:relative;border-radius:0 56px 0 0;margin-top:-56px;padding-block:68px 124px}
+main>section:last-of-type{padding-bottom:0}
+.curve::before{display:none}
+:is(.sure,.road){background:var(--mist);color:#000}
+.sure .link{text-decoration-color:var(--sun)}
+
+/* four proofs in one look */
+.sure{margin-top:0!important;border-radius:0!important;padding-top:56px}
+.sure h2{margin-bottom:26px}
+.sure ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sure li a{height:100%;border:0;background:#fff;padding:20px 16px 18px;border-radius:20px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:10px;align-items:start}
+.sure li:nth-child(1) a{background:#000;color:#fff}.sure li:nth-child(4) a{background:var(--sun);color:#000}
+.sure li b{font-size:min(7vw,44px);color:#000}.sure li:nth-child(1) b{color:var(--sun)}
+.sure li span{font-size:15.5px;line-height:1.42;text-wrap:wrap}.sure li u{font-size:14.5px;line-height:1.35}.sure li:nth-child(4) u{text-decoration-color:#000}
+.sure p{border:0;padding-top:26px;font-size:16px}
+
+/* the way: the picture is the screen, the words sit on it */
+
+/* the ventures: one card at a time, swiped sideways */
+.proof-top{gap:12px;margin-bottom:26px}
+.wall{display:flex;gap:12px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}.wall::-webkit-scrollbar{display:none}
+.col{display:contents}
+.tile{--c:44px;flex:0 0 min(84vw,420px);scroll-snap-align:start;color:#fff;background:#000}
+.t-k .in,.t-g .in,.in{grid-template-columns:minmax(0,1fr);grid-template-rows:210px 1fr;align-items:start;align-content:stretch}
+.hand{display:block}.in .pic,.shot,.shot.wide{width:100%;height:210px}
+.in .pic,.shot img,.shot.wide img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.shot img{object-position:50% 26%}.shot i{width:60px;height:60px}.shot i svg{width:28px}
+.climb{height:210px;padding-top:34px}
+.tile .say{order:0;padding:20px 22px 34px;gap:10px}.tile .say h3{font-size:22px}.tile .say p:not(.sum){font-size:16px;line-height:1.48}
+.tile .link{margin-inline-end:auto}
+.sum,.t-k .sum{font-size:min(16vw,84px);color:var(--sun);text-shadow:none}.sum.words,.t-p .sum{font-size:min(10vw,54px)}
+.alum-h{margin-top:40px}.alum{margin-block:14px 0;border-radius:20px;padding:18px 8px;gap:4px}.alum span{height:52px}.alum img{max-height:44px;max-width:84px}.alum a{font-size:13px;padding:8px 2px;gap:6px}
+
+/* investors */
+.money{padding-top:0!important;overflow:hidden}.hall{height:78vw;-webkit-mask:linear-gradient(#000 50%,#0000);mask:linear-gradient(#000 50%,#0000)}.money-g{margin-top:-64px}
+
+/* founders */
+.stories .media-top{margin-bottom:0}
+#arc{--w:min(60vw,44svh,380px);padding-block:36px 26px}
+.reel-card::after{opacity:.35}
+.told{min-height:176px}#told-q{font-size:clamp(22px,6vw,38px)}
+
+/* medtech */
+.med .wrap{padding-block:0}
+.med .btn{background:#000;color:#fff}.med dl{grid-template-columns:1fr 1fr;gap:24px 18px}.med dd{font-size:16px;line-height:1.48}.med .lead p{font-size:17px}
+.board{border-color:#000;font-size:15.5px;line-height:1.45}
+.partners{margin:36px var(--pad) 0;border-radius:20px;overflow:hidden}
+
+/* team: the picture is wider than the screen and pans past every face as you scroll */
+.team{padding-top:0!important;overflow:hidden}
+.photo-w{height:min(112vw,62svh);overflow:hidden}
+.team .photo{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;aspect-ratio:auto;will-change:transform}
+.team .cols{padding-top:36px}.faces{padding-bottom:0}
+.people{grid-template-columns:1fr 1fr;gap:28px 14px}.people li:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;column-gap:14px}.people li:first-child img{grid-row:1/3;margin:0}.people li:first-child div{align-self:end}
+.people b{font-size:clamp(24px,7vw,34px);line-height:1.05}.people small{margin-top:4px}
+
+/* media */
+#reel li{flex-basis:84vw}
+
+/* contact */
+main>.go{background:#000;padding:0!important}.deck{border-radius:0;background:none;padding-block:68px 72px}.deck::before{display:none}
+.card{border-radius:20px 20px 20px 72px}
+@media(prefers-reduced-motion:reduce){.team .photo{position:static;width:100%;height:100%;object-fit:cover}}

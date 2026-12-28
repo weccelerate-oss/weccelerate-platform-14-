@@ -269,8 +269,12 @@ export function middleware(request: NextRequest) {
     siteFolder = SUBDOMAIN_MAP[fromCookie];
   }
 
+  // The Hebrew homepage is the agency's design, a document of its own
+  // (app/pomo-home). English has no such design yet and keeps the React page.
+  const pomoHome = siteFolder === 'main' && pathname === '/' && url.searchParams.get('lang') !== 'en';
+
   // Rewrite to site folder
-  url.pathname = `/sites/${siteFolder}${pathname === '/' ? '' : pathname}`;
+  url.pathname = pomoHome ? '/pomo-home' : `/sites/${siteFolder}${pathname === '/' ? '' : pathname}`;
   // Strip ?site= from the rewritten URL (we keep it in user-visible URL via NextResponse though)
   url.searchParams.delete('site');
   const response = NextResponse.rewrite(url);

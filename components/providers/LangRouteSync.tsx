@@ -24,5 +24,10 @@ export function LangRouteSync() {
     }
   }, [pathname, lang, setLang]);
 
+  // "/?lang=en" is the English homepage; on arrival only, so the toggle can leave it.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('lang') === 'en') setLang('en');
+  }, [pathname, setLang]);
+
   return null;
 }
