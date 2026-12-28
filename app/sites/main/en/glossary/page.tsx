@@ -187,7 +187,7 @@ const TERMS: GlossaryTerm[] = [
  english: 'Cap Table — Capitalization Table',
  hebrew: 'טבלת מניות',
  definition:
- 'Document recording all shareholders in the company and their percentages. Includes founders, investors, and ESOP pool for employees. Updated each fundraising round. Average dilution: 15-25% in Seed, 20-30% in Series A.',
+ 'Document recording all shareholders in the company and their percentages. Includes founders, investors, and ESOP pool for employees. Updated each fundraising round.',
  guideHebrewSlug: 'cap-table-hesber',
  category: 'funding',
  },
@@ -231,7 +231,7 @@ const TERMS: GlossaryTerm[] = [
  english: 'Israel Innovation Authority',
  hebrew: 'רשות החדשנות',
  definition:
- 'The Israeli government body promoting technological innovation. Offers non-dilutive grants (hundreds of thousands of dollars) via tracks: R&D Fund, Young Company, Tech Incubator, Innovation Box. Average success rate: 25-40%.',
+ 'The Israeli government body promoting technological innovation. Offers non-dilutive grants via tracks: R&D Fund, Young Company, Tech Incubator, Innovation Box.',
  guideHebrewSlug: 'grants-rashut-hachadshanut',
  category: 'funding',
  },

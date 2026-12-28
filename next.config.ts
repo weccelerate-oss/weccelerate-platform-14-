@@ -122,6 +122,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Text snapshot behind the homepage reader; the real pages are the ones to index.
+        source: '/pomo/content/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
         source: '/pomo/:dir(img|video)/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       },

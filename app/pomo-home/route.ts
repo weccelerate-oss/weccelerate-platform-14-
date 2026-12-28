@@ -33,6 +33,20 @@ addEventListener('load',function(){setTimeout(function(){${JSON.stringify([
 </script>`;
 }
 
+/** FAQPage markup read from the questions the visitor sees, so the two never drift apart. */
+function faqSchema(body: string) {
+  const text = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim();
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE_CONFIG.url}/#home-faq`,
+    inLanguage: 'he-IL',
+    mainEntity: [...body.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map(([, q, a]) => ({
+      '@type': 'Question', name: text(q), acceptedAnswer: { '@type': 'Answer', text: text(a) },
+    })),
+  }).replace(/</g, '\\u003c');
+}
+
 export async function GET() {
   const body = await readFile(path.join(process.cwd(), 'lib/pomo-home/body.html'), 'utf8');
   const image = String((constructMetadata({ title: HOME_TITLE, path: '/' }).twitter?.images as string[])[0]);
@@ -54,7 +68,7 @@ export async function GET() {
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="he" href="${url}">
+<link rel="alternate" hreflang="he-IL" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
@@ -80,7 +94,9 @@ ${verify}
 <link rel="stylesheet" href="/pomo/style.css">
 <link rel="stylesheet" href="/pomo/phone.css" media="(max-width:860px)">
 <link rel="stylesheet" href="/pomo/cards.css" media="(max-width:860px)">
+<style>footer .starts{margin-top:44px;padding-top:26px;border-top:1px solid rgb(255 255 255/.25)}footer .starts p{max-width:70ch;margin-bottom:22px}footer .starts ul{display:flex;flex-wrap:wrap;gap:0 26px}@media(max-width:600px){footer .starts ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}</style>
 <script type="application/ld+json">${schema.replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${faqSchema(body)}</script>
 ${tracking()}
 </head>
 <body>

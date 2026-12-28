@@ -49,7 +49,7 @@ export const servicesHe: Service[] = [
         },
         {
           title: 'מצגת משקיעים (Pitch Deck)',
-          text: 'תעשו רושם ב-10 דקות. מצגת שמספרת את הסיפור שלכם בצורה שגורמת למשקיעים לרצות להיות חלק מההצלחה.',
+          text: 'מצגת שמספרת את הסיפור שלכם בצורה שגורמת למשקיעים לרצות להיות חלק מההצלחה.',
         },
         {
           title: 'תקציר מנהלים (One Pager)',
@@ -82,7 +82,7 @@ export const servicesHe: Service[] = [
         },
         {
           title: 'שיטה מקצרת — איתור מפעלים וספקים בעולם',
-          text: 'תחסכו חודשים ומאות אלפי שקלים. מפעלים וספקים מוכחים בעולם שמייצרים לפי הדרישות שלכם — מהר ובעלות נמוכה משמעותית.',
+          text: 'קיצור דרך לייצור. מפעלים וספקים מוכחים בעולם שמייצרים לפי הדרישות שלכם — מהר ובעלות נמוכה משמעותית.',
         },
         {
           title: 'תכנון הנדסי ועיצוב',
@@ -115,7 +115,7 @@ export const servicesHe: Service[] = [
         },
         {
           title: 'אפיון טכני',
-          text: 'תחסכו עשרות אלפי שקלים בטעויות פיתוח. מסמך אפיון מדויק שמגדיר בדיוק מה נבנה, בכמה זמן ובאיזה תקציב.',
+          text: 'פחות טעויות בפיתוח. מסמך אפיון מדויק שמגדיר בדיוק מה נבנה, בכמה זמן ובאיזה תקציב.',
         },
         {
           title: 'פיתוח (Development)',
@@ -173,7 +173,7 @@ export const servicesHe: Service[] = [
         },
         {
           title: 'חוות דעת מרופאים מומחים',
-          text: 'תדעו כבר בשלב מוקדם אם המיזם רלוונטי קלינית — לפני שמשקיעים מאות אלפים. גישה ישירה לרופאים מומחים שנותנים חוות דעת מקצועית.',
+          text: 'תדעו כבר בשלב מוקדם אם המיזם רלוונטי קלינית — לפני שמשקיעים סכומים גדולים. גישה ישירה לרופאים מומחים שנותנים חוות דעת מקצועית.',
         },
         {
           title: 'ליווי רגולטורי מלא',
@@ -228,7 +228,7 @@ export const servicesHe: Service[] = [
     isPremium: false,
     imageSrc: '/images/investor-prep-hero.png',
     fullContent: {
-      intro: 'ככל שההכנה המוקדמת מקצועית יותר, כך אתם קרובים יותר לגיוס הכסף. תהליך שמכשיר אתכם לעולם העסקי ומגדיל את אחוזי הגיוס.',
+      intro: 'ככל שההכנה המוקדמת מקצועית יותר, כך אתם קרובים יותר לגיוס הכסף. תהליך שמכשיר אתכם לעולם העסקי ולשיחה עם משקיעים.',
       sections: [
         {
           title: 'הכרת החומרים והמונחים',
@@ -237,17 +237,17 @@ export const servicesHe: Service[] = [
         },
         {
           title: 'כתיבת נאום מעלית',
-          text: 'תשכנעו כל משקיע ב-60 שניות. הזמן מול המשקיע יקר — נלמד אתכם למקסם כל שנייה עם נאום מעלית חד שגורם למשקיע לרצות לשמוע עוד.',
+          text: 'נאום מעלית קצר וברור. הזמן מול המשקיע יקר — נלמד אתכם למקסם כל שנייה עם נאום מעלית חד שגורם למשקיע לרצות לשמוע עוד.',
           image: '/images/investor-prep-elevator.png',
         },
         {
           title: 'הכנה לשאלות הקשות',
-          text: 'תהיו מוכנים לכל שאלה שמשקיע יזרוק עליכם. מאגר של 100 שאלות לפי נושאים וקטגוריות — עם תשובות מוכנות שמראות שאתם שולטים בחומר.',
+          text: 'תהיו מוכנים לכל שאלה שמשקיע יזרוק עליכם. מאגר שאלות לפי נושאים וקטגוריות — עם תשובות מוכנות שמראות שאתם שולטים בחומר.',
           image: '/images/investor-prep-questions.png',
         },
         {
           title: 'סימולציות פגישת משקיעים',
-          text: 'תתרגלו עד שזה מושלם. סימולציות של מצגת 15 דקות, קריאה מעמיקה של התוכנית העסקית והפיננסית — כדי שתגיעו לפגישה האמיתית בטוחים ומוכנים.',
+          text: 'תתרגלו עד שזה מושלם. סימולציות של הצגה למשקיעים, קריאה מעמיקה של התוכנית העסקית והפיננסית — כדי שתגיעו לפגישה האמיתית בטוחים ומוכנים.',
           image: '/images/investor-prep-simulations.png',
         },
         {
@@ -482,17 +482,17 @@ export const servicesEn: Service[] = [
         },
         {
           title: 'Elevator Pitch',
-          text: 'Convince any investor in 60 seconds. Time with investors is precious — learn to maximize every second with a sharp elevator pitch that makes investors want to hear more.',
+          text: 'A short, clear elevator pitch. Time with investors is precious — learn to maximize every second with a sharp elevator pitch that makes investors want to hear more.',
           image: '/images/investor-prep-elevator.png',
         },
         {
-          title: 'The 100 Toughest Questions',
-          text: 'Be ready for any question an investor throws at you. A database of 100 questions by topic and category — with prepared answers that show you master the material.',
+          title: 'The Toughest Questions',
+          text: 'Be ready for any question an investor throws at you. A database of questions by topic and category — with prepared answers that show you master the material.',
           image: '/images/investor-prep-questions.png',
         },
         {
           title: 'Investor Meeting Simulations',
-          text: 'Practice until it is perfect. 15-minute presentation simulations, deep reading of business and financial plans — so you arrive at the real meeting confident and ready.',
+          text: 'Practice until it is perfect. Presentation simulations, deep reading of business and financial plans — so you arrive at the real meeting confident and ready.',
           image: '/images/investor-prep-simulations.png',
         },
         {

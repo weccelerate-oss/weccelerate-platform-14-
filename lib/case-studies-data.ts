@@ -69,13 +69,8 @@ export const caseStudies: CaseStudy[] = [
       'ליווינו את היזמים משלב הרעיון הראשוני, דרך בניית תוכנית עסקית מקיפה ופיתוח המוצר, ועד להצלחה מרשימה בשתי פלטפורמות גיוס המונים מובילות.',
     processEn:
       'We accompanied the founders from the initial idea, through a full business plan and product development, to a standout result on two leading crowdfunding platforms.',
-    highlight: 'אקזיט במיליוני דולרים — החברה נמכרה לחברה גדולה בתחום הרכב',
-    highlightEn: 'A multi-million dollar exit — acquired by a major automotive company',
-    metrics: [
-      { value: '$93,536', label: 'Indiegogo · 258 תומכים', labelEn: 'Indiegogo · 258 backers' },
-      { value: '$88,125', label: 'Kickstarter · 245 תומכים', labelEn: 'Kickstarter · 245 backers' },
-      { value: '$181,661', label: 'סה״כ גיוס בקמפיינים', labelEn: 'Total raised in campaigns' },
-    ],
+    highlight: 'אקזיט: החברה נמכרה לחברה גדולה בתחום הרכב',
+    highlightEn: 'An exit: acquired by a major automotive company',
     videoId: 'PTAJmcPl0Tw',
     images: [
       '/images/cases/success1b.png',
@@ -119,10 +114,6 @@ export const caseStudies: CaseStudy[] = [
       'From the idea and product planning, through development and a pilot in Israel, setting up a production line in China, entering the US market and selling on Amazon, plus patent-writing support.',
     highlight: 'השקה מוצלחת בשווקים בינלאומיים',
     highlightEn: 'A successful launch in international markets',
-    metrics: [
-      { value: '150K+', label: 'יחידות שנמכרו', labelEn: 'Units sold' },
-      { value: 'Amazon', label: 'מכירה בשוק האמריקאי', labelEn: 'Selling in the US market' },
-    ],
     videoId: 'HJwI2ppyanY',
     images: [
       '/images/cases/bubl-pack.png',
@@ -195,16 +186,11 @@ export const caseStudies: CaseStudy[] = [
     descriptionEn:
       'A physician-led medical venture that needed FDA-grade regulatory groundwork and investor-ready business materials ahead of its funding rounds.',
     process:
-      'ליווי בהעמקת התוכנית העסקית מהסבב הראשון ($400K), ייעוץ רגולטורי עם ד״ר סוזן אלפרט מה-FDA והערכת שווי. בזכות החומרים העסקיים היזמיות סיימו סבב גיוס של 1M$ והכניסו מנכ״ל שבתפקידו הקודם ניהל חברה בנאסד״ק — עד לגיוסים של מעל 5M$ והכנה לשוק הבינלאומי.',
+      'ליווי בהעמקת התוכנית העסקית מהסבב הראשון, ייעוץ רגולטורי עם ד״ר סוזן אלפרט מה-FDA והערכת שווי. בזכות החומרים העסקיים היזמיות סיימו סבב גיוס נוסף והכניסו מנכ״ל שבתפקידו הקודם ניהל חברה בנאסד״ק — עד לגיוסים של מעל 5M$ והכנה לשוק הבינלאומי.',
     processEn:
-      'Deepening the business plan from the first ($400K) round, regulatory consulting with Dr. Susan Alpert (ex-FDA) and a valuation. On the strength of those materials the founders closed a $1M round and brought in a CEO who previously ran a Nasdaq-listed company — reaching over $5M raised and preparation for international markets.',
+      'Deepening the business plan from the first round, regulatory consulting with Dr. Susan Alpert (ex-FDA) and a valuation. On the strength of those materials the founders closed a further round and brought in a CEO who previously ran a Nasdaq-listed company — followed by further funding and preparation for international markets.',
     highlight: 'מעל 5M$ גיוסים והכנה לשוק הבינלאומי',
     highlightEn: 'Over $5M raised and readiness for international markets',
-    metrics: [
-      { value: '$400K', label: 'סבב ראשון', labelEn: 'First round' },
-      { value: '$1M', label: 'סבב נוסף', labelEn: 'Follow-on round' },
-      { value: '$5M+', label: 'סה״כ גיוסים', labelEn: 'Total raised' },
-    ],
     images: [
       '/images/cases/medtech-1.jpg',
       '/images/cases/medtech-2.jpg',
@@ -226,9 +212,9 @@ export const caseStudies: CaseStudy[] = [
     title: 'המורה שהקים מרקטפלייס לעבודות מזדמנות',
     titleEn: 'The teacher who built a marketplace for gig work',
     description:
-      'יעקב וייס היה מחנך בתלמוד תורה שחיפש השלמת הכנסה, וזיהה פער: מעסיקים במסעדנות ובמלונאות זקוקים לעובדי תגבור כל הזמן, חברות כוח אדם עולות 90-100 ₪ לשעה ולא מספקות עובד בודד או פתרון למשק בית. Job2day היא פלטפורמת מרקטפלייס שמחברת ישירות בין השניים.',
+      'יעקב וייס היה מחנך בתלמוד תורה שחיפש השלמת הכנסה, וזיהה פער: מעסיקים במסעדנות ובמלונאות זקוקים לעובדי תגבור כל הזמן, חברות כוח אדם יקרות ולא מספקות עובד בודד או פתרון למשק בית. Job2day היא פלטפורמת מרקטפלייס שמחברת ישירות בין השניים.',
     descriptionEn:
-      'Yaakov Weiss was a teacher looking for extra income when he spotted the gap: restaurants and hotels constantly need surge staff, while staffing agencies cost ₪90-100 an hour and will not supply a single worker or serve a household. Job2day is a marketplace connecting the two directly.',
+      'Yaakov Weiss was a teacher looking for extra income when he spotted the gap: restaurants and hotels constantly need surge staff, while staffing agencies are expensive and will not supply a single worker or serve a household. Job2day is a marketplace connecting the two directly.',
     process:
       'משלב הרעיון: בניית חומרים עסקיים, פיתוח האפליקציה, גיוס כספים, גיוס מנכ״לית, יחסי ציבור, שיווק בפועל וסגירת חוזים גדולים.',
     processEn:

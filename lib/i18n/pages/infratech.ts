@@ -167,7 +167,7 @@ export const infratechHe: Record<string, string> = {
   'infratech.expert.nir_y.name': 'ניר יהודה',
   'infratech.expert.nir_y.role': 'מומחה בודק + מאשר',
   'infratech.expert.nir_y.education': 'סוקר תרמי מוסמך רמה 1, קבלן אינסטלציה מוסמך, אוטם מורשה',
-  'infratech.expert.nir_y.experience': '14+ שנות ניסיון, 50,000+ דירות ומבנים',
+  'infratech.expert.nir_y.experience': '14+ שנות ניסיון בדירות ובמבנים',
   'infratech.expert.adi_b.name': 'עדי בלס',
   'infratech.expert.adi_b.role': 'מומחה בודק',
   'infratech.expert.adi_b.education': 'מהנדס בניין B.Sc - אוניברסיטת בן גוריון, סוקר תרמי מוסמך',
@@ -175,7 +175,7 @@ export const infratechHe: Record<string, string> = {
   'infratech.expert.tal_b.name': 'טל בייליס',
   'infratech.expert.tal_b.role': 'מומחה בודק',
   'infratech.expert.tal_b.education': 'סוקר תרמי מוסמך, קבלן אינסטלציה, אוטם מורשה, שמאי רכוש',
-  'infratech.expert.tal_b.experience': '14+ שנים באבחון תרמוגרפי, 50,000+ ביקורות',
+  'infratech.expert.tal_b.experience': '14+ שנים באבחון תרמוגרפי',
 
   // Annexes data
   'infratech.annex.a1.name': 'טיפול מערכתי - מקלחון',
@@ -383,7 +383,7 @@ export const infratechEn: Record<string, string> = {
   'infratech.expert.nir_y.name': 'Nir Yehuda',
   'infratech.expert.nir_y.role': 'Inspecting Expert + Approver',
   'infratech.expert.nir_y.education': 'Certified Level 1 thermal surveyor, certified plumbing contractor, licensed waterproofer',
-  'infratech.expert.nir_y.experience': '14+ years of experience, 50,000+ apartments and buildings',
+  'infratech.expert.nir_y.experience': '14+ years of experience with apartments and buildings',
   'infratech.expert.adi_b.name': 'Adi Belas',
   'infratech.expert.adi_b.role': 'Inspecting Expert',
   'infratech.expert.adi_b.education': 'B.Sc Building Engineer - Ben-Gurion University, certified thermal surveyor',
@@ -391,7 +391,7 @@ export const infratechEn: Record<string, string> = {
   'infratech.expert.tal_b.name': 'Tal Beilis',
   'infratech.expert.tal_b.role': 'Inspecting Expert',
   'infratech.expert.tal_b.education': 'Certified thermal surveyor, plumbing contractor, licensed waterproofer, property appraiser',
-  'infratech.expert.tal_b.experience': '14+ years in thermographic diagnosis, 50,000+ inspections',
+  'infratech.expert.tal_b.experience': '14+ years in thermographic diagnosis',
 
   // Annexes data
   'infratech.annex.a1.name': 'Systemic Treatment - Shower Stall',

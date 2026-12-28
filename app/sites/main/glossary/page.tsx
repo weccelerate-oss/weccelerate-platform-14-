@@ -230,7 +230,7 @@ const TERMS: GlossaryTerm[] = [
  hebrew: 'רשות החדשנות',
  english: 'Israel Innovation Authority',
  definition:
- 'הגוף הממשלתי הישראלי לקידום חדשנות טכנולוגית. מציע גרנטים non-dilutive (מאות אלפי דולרים) דרך מסלולים: קרן המו"פ, חברה צעירה, חממה טכנולוגית, Innovation Box. הצלחה ממוצעת: 25-40% מהבקשות.',
+ 'הגוף הממשלתי הישראלי לקידום חדשנות טכנולוגית. מציע גרנטים non-dilutive דרך מסלולים: קרן המו"פ, חברה צעירה, חממה טכנולוגית, Innovation Box.',
  guideSlug: 'grants-rashut-hachadshanut',
  category: 'funding',
  },
