@@ -157,7 +157,7 @@ export function WhatsAppFloat({ site = 'main' }: WhatsAppFloatProps) {
         aria-expanded={open}
         className="fixed bottom-6 left-6 z-[9998] w-14 h-14 rounded-full [body[data-sticky-bar]_&]:hidden md:[body[data-sticky-bar]_&]:flex bg-[#25D366] hover:bg-[#1ebe5b] text-white shadow-lg shadow-ink/10 hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40"
       >
-        <WhatsAppIcon className="w-7 h-7 fill-fg" />
+        <WhatsAppIcon className="w-7 h-7 fill-white" />
       </button>
 
       {open && (

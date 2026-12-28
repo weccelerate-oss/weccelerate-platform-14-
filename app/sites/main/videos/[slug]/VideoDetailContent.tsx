@@ -6,6 +6,7 @@
  * data-fetching and JSON-LD; it passes the resolved video as a prop.
  */
 
+import { PageHead } from '@/components/layout/PageHead';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { LeadForm } from '@/components/forms/LeadForm';
@@ -41,23 +42,13 @@ export default function VideoDetailContent({
 
   return (
     <article className="min-h-screen bg-page">
-      <div className="mx-auto max-w-4xl px-4 py-12 md:py-16" dir={dir}>
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
-          <Link href="/" className="hover:text-mark">{t('videos.detail.breadcrumbHome')}</Link>
-          <span className="mx-2">›</span>
-          <Link href="/videos" className="hover:text-mark">{t('videos.detail.breadcrumbVideos')}</Link>
-          <span className="mx-2">›</span>
-          <span aria-current="page" className="text-fg">{title}</span>
-        </nav>
-
-        <header className="mb-6">
-          <h1 className="mb-3 text-2xl font-bold text-fg md:text-3xl">{title}</h1>
-          {description && (
-            <p data-speakable className="text-fg/85 leading-relaxed">
-              {description}
-            </p>
-          )}
-        </header>
+      <PageHead
+  back={{ href: '/videos', label: t('videos.detail.breadcrumbVideos') }}
+  title={title}
+  sub={description && <span data-speakable>{description}</span>}
+/>
+<div className="container-corporate pm-body" dir={dir}>
+        
 
         {embedSrc && (
           <div className="relative mb-6 aspect-video w-full overflow-hidden bg-black">
@@ -73,7 +64,7 @@ export default function VideoDetailContent({
           </div>
         )}
 
-        <dl className="grid gap-3 border border-fg/15 bg-fg/[0.04] p-5 text-sm sm:grid-cols-2">
+        <dl className="pm-box grid gap-3 text-sm sm:grid-cols-2">
           {video.speaker && (
             <div>
               <dt className="font-medium text-fg/75">{t('videos.detail.speaker')}</dt>
@@ -126,7 +117,7 @@ export default function VideoDetailContent({
           </section>
         )}
 
-        <section id="lead-form" className="mt-10 scroll-mt-24 border border-mark/30 bg-panel p-6 sm:p-8" dir="rtl">
+        <section id="lead-form" className="pm-panel gold mt-10 scroll-mt-24" dir="rtl">
           <LeadForm formType="video" service={cta.service} heading={cta.heading} subheading={cta.sub} />
         </section>
       </div>

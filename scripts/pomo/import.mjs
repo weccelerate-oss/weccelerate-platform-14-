@@ -48,6 +48,8 @@ for (const f of ['style.css', 'phone.css', 'cards.css', 'lenis.js', 'app.js', 'c
   let t = read(f);
   // name and phone are enough for a lead (Maor, 2026-12-24)
   if (f === 'app.js') t = swap(swap(t, 'email: v => /', 'email: v => !v.trim() || /'), "'אימייל: ' + g('email'), ", "...(g('email') ? ['אימייל: ' + g('email')] : []), ");
+  // phones: the three partners stay lit, no pinned scroll (Maor, 2026-12-28)
+  if (f === 'film.js') t = swap(t, 'if (!calm) {', "if (!calm && !matchMedia('(max-width:860px)').matches) {");
   collect(t); write(f, prefix(t));
 }
 

@@ -8,7 +8,7 @@
  */
 
 import { useActionState, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Loader2, X, CheckCircle2, AlertCircle, ExternalLink } from 'lucide-react';
+import { Loader2, X, CheckCircle2, AlertCircle, ExternalLink } from 'lucide-react';
 import { submitEventRegistration, type FormState } from '@/app/actions/leads';
 import { trackLead } from '@/lib/analytics/meta-pixel';
 import { LeadHiddenFields } from '@/components/forms/LeadHiddenFields';
@@ -63,7 +63,6 @@ export function EventRegisterButton({ eventId, eventName, externalUrl, site = 'm
         className="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent text-ink px-5 py-2.5 text-sm font-bold rounded-sm hover:scale-[1.03] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-mark/50"
       >
         {t('events.register')}
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
       </button>
 
       {open && (
@@ -77,7 +76,7 @@ export function EventRegisterButton({ eventId, eventName, externalUrl, site = 'm
             role="dialog"
             aria-modal="true"
             aria-labelledby="event-reg-title"
-            className="relative w-full sm:max-w-md bg-panel border border-fg/15 sm:rounded-sm p-6 max-h-[94dvh] overflow-y-auto overflow-x-hidden"
+            className="pm-box relative w-full sm:max-w-md max-h-[94dvh] overflow-y-auto overflow-x-hidden"
           >
             <button
               type="button"
@@ -88,8 +87,7 @@ export function EventRegisterButton({ eventId, eventName, externalUrl, site = 'm
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <p className="text-mark text-xs font-semibold mb-1.5">{t('events.register')}</p>
-            <h2 id="event-reg-title" className="text-fg text-xl font-black leading-tight pe-8">{eventName}</h2>
+<h2 id="event-reg-title" className="text-fg text-xl font-black leading-tight pe-8">{eventName}</h2>
 
             {state.success ? (
               <div className="mt-5 space-y-4" role="status">

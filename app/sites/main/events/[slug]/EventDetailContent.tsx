@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { PageHead } from '@/components/layout/PageHead';
 import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n';
 import type { getEventBySlug } from '@/lib/db-repository';
@@ -25,24 +25,14 @@ export default function EventDetailContent({ event }: { event: EventRecord }) {
 
   return (
     <article className="min-h-screen bg-page">
-      <div className="mx-auto max-w-4xl px-4 py-12 md:py-16">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
-          <Link href="/" className="hover:text-mark">{t('events.breadcrumb.home')}</Link>
-          <span className="mx-2">›</span>
-          <Link href="/events" className="hover:text-mark">{t('events.breadcrumb.events')}</Link>
-          <span className="mx-2">›</span>
-          <span aria-current="page" className="text-fg">{name}</span>
-        </nav>
-
-        <header className="mb-8">
-          <h1 className="mb-4 text-3xl font-bold text-fg md:text-4xl">{name}</h1>
-          <p
-            data-speakable
-            className="text-lg text-fg/85 leading-relaxed"
-          >
-            {description ?? t('events.fallbackDescription').replace('{date}', dateStr)}
-          </p>
-        </header>
+      <PageHead
+  back={{ href: '/events', label: t('events.breadcrumb.events') }}
+  title={name}
+  sub={<span data-speakable>{description ?? t('events.fallbackDescription').replace('{date}', dateStr)}</span>}
+  meta={dateStr}
+/>
+<div className="container-corporate pm-body">
+        
 
         {event.imageUrl && (
           <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden bg-fg/[0.04]">
@@ -57,7 +47,7 @@ export default function EventDetailContent({ event }: { event: EventRecord }) {
           </div>
         )}
 
-        <dl className="mb-8 grid gap-4 border border-fg/15 bg-fg/[0.04] p-6 md:grid-cols-2">
+        <dl className="pm-box mb-8 grid gap-4 md:grid-cols-2">
           <div>
             <dt className="text-sm font-medium text-fg/75">{t('events.label.date')}</dt>
             <dd className="mt-1 text-fg">{dateStr}</dd>

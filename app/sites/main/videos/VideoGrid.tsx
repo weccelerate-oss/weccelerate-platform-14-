@@ -119,7 +119,7 @@ function VideoCard({ video }: { video: VideoItem }) {
 
   return (
     <div
-      className="group block bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300"
+      className="pm-card group block overflow-hidden transition-all duration-300"
     >
       {/* Thumbnail / Inline Player */}
       <div className="relative aspect-video overflow-hidden">

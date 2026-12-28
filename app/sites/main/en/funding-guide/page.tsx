@@ -1,7 +1,8 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
-import { GUIDES_EN, getGuideBySlugEn } from '@/lib/seo/guides-catalog-en';
+import { getGuideBySlugEn } from '@/lib/seo/guides-catalog-en';
 
 export const revalidate = 86400;
 
@@ -108,45 +109,35 @@ export default function EnFundingGuidePillar() {
       />
 
       <main className="min-h-screen bg-page" id="main-content" dir="ltr">
-        <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
-            <Link href="/" className="hover:text-mark">Home</Link>
-            <span className="mx-2">›</span>
-            <span aria-current="page" className="text-fg">Fundraising Guide</span>
-          </nav>
-
-          <header className="mb-12">
-            <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
-              Fundraising Guide for Israeli Startups
-            </h1>
-            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/85">
-              The definitive guide to raising capital as an Israeli startup founder. {linkedGuides.length} in-depth
+        <PageHead
+  back={{ href: '/en/guides', label: 'Guides' }}
+  title={<>Fundraising Guide for Israeli Startups</>}
+  sub={<span data-speakable>The definitive guide to raising capital as an Israeli startup founder. {linkedGuides.length} in-depth
               guides from WeCcelerate, an Israeli Venture Builder — covering everything from your first
               Pre-Seed angels to Series A. Professional support across the full fundraising journey, with
-              access to a network of investors and strategic partners.
-            </p>
-
-            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="border border-fg/15 bg-fg/[0.04] p-5">
+              access to a network of investors and strategic partners.</span>}
+/>
+<div className="container-corporate pm-body">
+          <div className="mb-14"><div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="pm-box">
                 <div className="mb-2 text-base font-bold text-fg">Investor introductions</div>
                 <div className="text-sm text-fg/85">
                   Warm introductions to a network of investors, angels, and strategic partners — matched to your stage and sector.
                 </div>
               </div>
-              <div className="border border-fg/15 bg-fg/[0.04] p-5">
+              <div className="pm-box">
                 <div className="mb-2 text-base font-bold text-fg">Pitch preparation</div>
                 <div className="text-sm text-fg/85">
                   Hands-on support building your Pitch Deck, Executive Summary, financial model, and investor-meeting practice.
                 </div>
               </div>
-              <div className="border border-fg/15 bg-fg/[0.04] p-5">
+              <div className="pm-box">
                 <div className="mb-2 text-base font-bold text-fg">Structured process</div>
                 <div className="text-sm text-fg/85">
                   Guidance through every stage of the round — from Term Sheet, through Due Diligence, to closing.
                 </div>
               </div>
-            </div>
-          </header>
+            </div></div>
 
           <section className="mb-12">
             <h2 className="mb-3 text-2xl font-bold text-fg md:text-3xl">
@@ -163,7 +154,7 @@ export default function EnFundingGuidePillar() {
                 <Link
                   key={g!.slug}
                   href={`/en/guides/${g!.slug}`}
-                  className="group flex flex-col border border-fg/15 bg-fg/[0.03] p-5 transition hover:border-mark/50 hover:"
+                  className="pm-box group flex flex-col transition hover:"
                 >
                   <h3 className="mb-2 text-lg font-semibold text-fg group-hover:text-mark">
                     {g!.h1}
@@ -183,7 +174,7 @@ export default function EnFundingGuidePillar() {
           </section>
 
           {/* Speakable answer */}
-          <section className="mt-16 border border-mark/30 bg-accent/22 p-8">
+          <section className="pm-box mt-16">
             <h2 className="mb-3 text-xl font-bold text-fg">How WeCcelerate accelerates fundraising</h2>
             <p data-speakable className="text-fg leading-relaxed">
               WeCcelerate, Israel&apos;s leading Venture Builder, offers two fundraising services:
@@ -192,29 +183,6 @@ export default function EnFundingGuidePillar() {
               in Israel and the US through warm intros. Our portfolio companies have raised significant capital raisedcollectively, with an average time-to-close of 4 months from first investor meeting.
             </p>
           </section>
-
-          <section className="mt-12 border border-fg/15 bg-panel p-10 text-center text-fg">
-            <h2 className="mb-3 text-2xl font-bold md:text-3xl">Ready to raise?</h2>
-            <p className="mb-6 text-lg opacity-90">
-              30-minute intro call — we&apos;ll assess your stage, recommend a fundraising strategy,
-              and identify the right investors for warm intros. Free.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                href="/contact"
-                className="bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink transition hover:opacity-90"
-              >
-                Book intro call →
-              </Link>
-              <Link
-                href="/services/investor-preparation"
-                className="border border-fg/40 px-6 py-3 font-semibold text-fg transition hover:bg-fg/10"
-              >
-                Service details
-              </Link>
-            </div>
-          </section>
-
           <p className="mt-8 text-center text-sm text-fg/75">
             <Link href="/funding-guide" className="hover:text-mark">
               Read this guide in Hebrew →

@@ -8,7 +8,7 @@
  */
 
 import { useActionState, useEffect, useRef } from 'react';
-import { Loader2, Mail, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { submitNewsletterSignup, type FormState } from '@/app/actions/leads';
 import { LeadHiddenFields } from '@/components/forms/LeadHiddenFields';
 
@@ -23,11 +23,11 @@ export function NewsletterBox({ site = 'main' }: { site?: string }) {
   }, [state.success]);
 
   return (
-    <section aria-label="הרשמה למדריכים" className="mt-14 rounded-sm border border-fg/15 bg-fg/[0.03] p-6 md:p-7">
-      <div className="flex flex-col md:flex-row md:items-center gap-5">
+    <section aria-label="הרשמה למדריכים" className="pm-panel pm-sec">
+      <div className="grid gap-5">
         <div className="flex-1">
           <h2 className="text-xl font-bold text-fg">מדריכים חדשים ליזמים, ישירות למייל</h2>
-          <p className="mt-1 text-sm text-fg/75 leading-relaxed">בלי פרסומות. אפשר להסיר את עצמכם בכל רגע. נשמח גם לחזור אליכם בטלפון.</p>
+          <p className="mt-1 leading-relaxed">בלי פרסומות. אפשר להסיר את עצמכם בכל רגע. נשמח גם לחזור אליכם בטלפון.</p>
         </div>
         {state.success ? (
           <p className="flex items-center gap-2 text-good text-sm" role="status">
@@ -39,8 +39,7 @@ export function NewsletterBox({ site = 'main' }: { site?: string }) {
             <LeadHiddenFields site={site} formType="newsletter" />
             <div className="flex flex-col sm:flex-row gap-2">
               <label htmlFor="newsletter-email" className="sr-only">אימייל</label>
-              <div className="flex-1 flex items-center gap-2 rounded-sm bg-fg/[0.04] border border-fg/15 px-3 min-h-[44px] focus-within:ring-2 focus-within:ring-mark/40">
-                <Mail className="w-4 h-4 text-fg/65 flex-shrink-0" aria-hidden="true" />
+              <div className="flex-1">
                 <input
                   id="newsletter-email"
                   name="email"
@@ -51,12 +50,11 @@ export function NewsletterBox({ site = 'main' }: { site?: string }) {
                   disabled={isPending}
                   placeholder="email@example.com"
                   aria-invalid={state.errors?.email ? 'true' : undefined}
-                  className="w-full min-w-0 bg-transparent text-fg placeholder-fg/65 text-base focus:outline-none disabled:opacity-50 text-start"
+                  className="w-full min-w-0 disabled:opacity-50 text-start"
                 />
               </div>
               <label htmlFor="newsletter-phone" className="sr-only">טלפון</label>
-              <div className="flex-1 flex items-center gap-2 rounded-sm bg-fg/[0.04] border border-fg/15 px-3 min-h-[44px] focus-within:ring-2 focus-within:ring-mark/40">
-                <Phone className="w-4 h-4 text-fg/65 flex-shrink-0" aria-hidden="true" />
+              <div className="flex-1">
                 <input
                   id="newsletter-phone"
                   name="phone"
@@ -68,7 +66,7 @@ export function NewsletterBox({ site = 'main' }: { site?: string }) {
                   disabled={isPending}
                   placeholder="050-0000000"
                   aria-invalid={state.errors?.phone ? 'true' : undefined}
-                  className="w-full min-w-0 bg-transparent text-fg placeholder-fg/65 text-base focus:outline-none disabled:opacity-50 text-start"
+                  className="w-full min-w-0 disabled:opacity-50 text-start"
                 />
               </div>
               <button

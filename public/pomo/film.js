@@ -29,5 +29,5 @@ const move = () => {
 // past the opening, the header offers the call
 const past = () => document.body.classList.toggle('past', document.body.classList.contains('reading') || box.getBoundingClientRect().bottom < 80);
 addEventListener('scroll', past, { passive: true }); addEventListener('reading', past); past();
-if (!calm) { box.classList.add('pin'); addEventListener('scroll', () => { ask ||= requestAnimationFrame(move); }, { passive: true }); addEventListener('resize', move); move(); }
+if (!calm && !matchMedia('(max-width:860px)').matches) { box.classList.add('pin'); addEventListener('scroll', () => { ask ||= requestAnimationFrame(move); }, { passive: true }); addEventListener('resize', move); move(); }
 }

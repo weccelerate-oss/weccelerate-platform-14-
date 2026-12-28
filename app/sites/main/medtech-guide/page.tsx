@@ -1,7 +1,8 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
-import { GUIDES, getGuideBySlug } from '@/lib/seo/guides-catalog';
+import { getGuideBySlug } from '@/lib/seo/guides-catalog';
 import { LeadFormSection } from '@/components/forms/LeadFormSection';
 
 export const revalidate = 86400;
@@ -134,62 +135,41 @@ export default function MedTechGuidePillar() {
  />
 
  <main className="min-h-screen bg-page" id="main-content">
- <div className="mx-auto max-w-5xl px-4 py-12 md:py-16" dir="rtl">
- <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
- <Link href="/" className="hover:text-mark">
- בית
- </Link>
- <span className="mx-2">›</span>
- <span aria-current="page" className="text-fg">
- מדריך MedTech
- </span>
- </nav>
-
- {/* Hero */}
- <header className="mb-12">
- <div className="mb-3 inline-block rounded-full bg-accent/22 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-mark">
- שותפות בלעדית עם לאומית שירותי בריאות
- </div>
- <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
- מדריך MedTech / סטארטאפ רפואי בישראל
- </h1>
- <p
- data-speakable
- className="max-w-3xl text-lg leading-relaxed text-fg/85"
- >
- WeCcelerate היא Venture Builder ישראלי למיזמים רפואיים, בזכות שותפות בלעדית עם לאומית
+ <PageHead
+  back={{ href: '/guides', label: 'מדריכים' }}
+  title={<>מדריך MedTech / סטארטאפ רפואי בישראל</>}
+  sub={<span data-speakable>WeCcelerate היא Venture Builder ישראלי למיזמים רפואיים, בזכות שותפות בלעדית עם לאומית
  שירותי בריאות שמספקת גישה למאגר נתונים קליני אנונימי ולפעילות קלינית רחבת היקף.
  {linkedGuides.length} מדריכים מקצועיים מכסים את כל הצעדים — מהקמת מיזם רפואי, דרך אישור ועדת הלסינקי
- ו-FDA 510(k), ועד גיוס Series A מקרנות MedTech ייעודיות.
- </p>
-
- {/* Value propositions — what entrepreneurs gain */}
+ ו-FDA 510(k), ועד גיוס Series A מקרנות MedTech ייעודיות.</span>}
+/>
+<div className="container-corporate pm-body" dir="rtl">
+ <div className="mb-14">{/* Value propositions — what entrepreneurs gain */}
  <div className="mt-8 grid gap-4 md:grid-cols-3">
- <div className="border border-mark/30 bg-accent/22 p-5">
+ <div className="pm-box">
  <div className="mb-2 text-base font-bold text-mark">גישה לעולם הקליני</div>
  <div className="text-sm text-mark">
  השותפות עם לאומית פותחת ערוץ נגישות לעולם הרפואה — דאטה אנונימית באישור ועדת הלסינקי, רופאים מומחים ופיילוטים קליניים.
  </div>
  </div>
- <div className="border border-mark/30 bg-accent/22 p-5">
+ <div className="pm-box">
  <div className="mb-2 text-base font-bold text-mark">ליווי רגולטורי</div>
  <div className="text-sm text-mark">
  הכוונה מקצועית בכל שלבי הרגולציה — ועדת הלסינקי, FDA 510(k), CE Marking, אישור משרד הבריאות הישראלי.
  </div>
  </div>
- <div className="border border-mark/30 bg-accent/22 p-5">
+ <div className="pm-box">
  <div className="mb-2 text-base font-bold text-mark">ייעוץ קליני-עסקי</div>
  <div className="text-sm text-mark">
  ליווי עסקי מותאם לעולם ה-MedTech — ולידציה קלינית, מודלים עסקיים, הכנה למשקיעים מתמחים.
  </div>
  </div>
- </div>
- </header>
+ </div></div>
 
  {/* Quick TOC */}
  <nav
  aria-label="תוכן עניינים"
- className="mb-12 border border-fg/15 bg-fg/[0.04] p-5"
+ className="pm-box mb-12"
  >
  <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/75">
  קפצו לסעיף
@@ -222,7 +202,7 @@ export default function MedTechGuidePillar() {
  <Link
  key={slug}
  href={`/guides/${slug}`}
- className="group flex flex-col border border-fg/15 bg-fg/[0.03] p-5 transition hover:border-mark/50 hover:"
+ className="pm-box group flex flex-col transition hover:"
  >
  <h3 className="mb-2 text-lg font-semibold text-fg group-hover:text-mark">
  {g.h1}
@@ -245,7 +225,7 @@ export default function MedTechGuidePillar() {
  </div>
 
  {/* Speakable answer — Leumit partnership benefits */}
- <section className="mt-16 border border-mark/30 bg-accent/22 p-8">
+ <section className="pm-box mt-16">
  <h2 className="mb-3 text-xl font-bold text-fg">
  למה לבחור ב-WeCcelerate למיזם רפואי
  </h2>
@@ -259,7 +239,7 @@ export default function MedTechGuidePillar() {
  </section>
 
  {/* External link to Leumit subdomain */}
- <section className="mt-8 border border-fg/15 bg-fg/[0.04] p-6 text-center">
+ <section className="pm-box mt-8 text-center">
  <h2 className="mb-2 text-xl font-bold text-fg">
  למידע מפורט על מסלול MedTech של Leumit × WeCcelerate
  </h2>
@@ -274,27 +254,6 @@ export default function MedTechGuidePillar() {
  </a>
  </section>
 
- {/* CTA */}
- <section className="mt-12 border border-fg/15 bg-panel p-10 text-center text-fg">
- <h2 className="mb-3 text-2xl font-bold md:text-3xl">בונים סטארטאפ רפואי?</h2>
- <p className="mb-6 text-lg opacity-90">
- בשיחת הכרות נבחן את הרעיון ונבדוק התאמה לתוכנית Leumit × WeCcelerate.
- </p>
- <div className="flex flex-wrap justify-center gap-3">
- <Link
- href="/contact"
- className="bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink transition hover:opacity-90"
- >
- שיחת הכרות →
- </Link>
- <Link
- href="/services/medtech-leumit"
- className="border border-fg/30 px-6 py-3 font-semibold text-fg transition hover:bg-fg/10"
- >
- עוד על השירות
- </Link>
- </div>
- </section>
  </div>
   <LeadFormSection formType="page_cta" service="medtech-leumit" />
  </main>

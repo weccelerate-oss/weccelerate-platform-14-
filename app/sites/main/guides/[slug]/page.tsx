@@ -1,3 +1,4 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -235,134 +236,82 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
         dir="rtl"
       >
         {/* Hero band */}
-        <header className="relative overflow-hidden border-b border-fg/15 pt-28 pb-12 md:pt-36 md:pb-16">
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'none',
-            }}
-          />
-          <div className="container mx-auto px-4 relative z-10 max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/65">
-              <Link href="/" className="hover:text-fg/85 transition-colors">בית</Link>
-              <span className="mx-2">›</span>
-              <Link href="/guides" className="hover:text-fg/85 transition-colors">מדריכים</Link>
-              <span className="mx-2">›</span>
-              <span aria-current="page" className="text-fg/85">{guide.targetKeyword}</span>
-            </nav>
-
-            <div className="mb-3 flex items-center gap-3 text-xs text-fg/65">
-              <span className="rounded-full border border-mark/30 bg-accent/22 px-3 py-1 font-semibold text-mark">
-                {category.he}
-              </span>
-              <span>{guide.readingTimeMinutes} דק׳ קריאה</span>
-              <span>·</span>
+        <PageHead
+  back={{ href: '/guides', label: 'מדריכים' }}
+  title={guide.h1}
+  sub={<span data-speakable>{guide.speakableAnswer}</span>}
+  meta={<>
+              <span>{category.he}</span>
+              <span>{guide.readingTimeMinutes} דקות קריאה</span>
               <time dateTime={guide.lastUpdated}>
                 עודכן {new Date(`${guide.lastUpdated}T00:00:00`).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' })}
               </time>
-            </div>
-            <h1 className="mb-6 text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-tight">
-              {guide.h1}
-            </h1>
+            </>}
+/>
 
-            {/* Speakable answer */}
-            <div className="rounded-sm border border-mark/30 bg-gradient-to-br from-accent/18 via-transparent to-accent/12 p-5">
-              <div className="mb-2 text-xs font-bold text-mark">
-                תשובה מהירה
-              </div>
-              <p data-speakable className="text-lg leading-relaxed text-fg">
-                {guide.speakableAnswer}
-              </p>
-            </div>
-          </div>
-        </header>
-
-        <div className="container mx-auto px-4 py-10 md:py-14 max-w-3xl">
-          {/* Table of contents */}
-          <nav
-            aria-label="תוכן עניינים"
-            className="mb-10 rounded-sm border border-fg/15 bg-fg/[0.03] p-5"
-          >
-            <h2 className="mb-3 text-xs font-bold text-mark">
-              תוכן עניינים
-            </h2>
-            <ol className="list-decimal space-y-1.5 pr-5 text-fg/85">
+        <div className="container-corporate pm-body pm-with-toc">
+          <nav aria-label="תוכן עניינים" className="pm-toc">
+            <details>
+              <summary>בעמוד הזה</summary>
+              <ol>
               {guide.sections.map((s, i) => (
                 <li key={i}>
-                  <a href={`#section-${i + 1}`} className="hover:text-fg transition-colors">
+                  <a href={`#section-${i + 1}`}>
                     {s.heading}
                   </a>
                 </li>
               ))}
               {guide.howToSteps && (
                 <li>
-                  <a href="#howto" className="hover:text-fg transition-colors">
+                  <a href="#howto">
                     שלבים מעשיים
                   </a>
                 </li>
               )}
               <li>
-                <a href="#faq" className="hover:text-fg transition-colors">
+                <a href="#faq">
                   שאלות נפוצות
                 </a>
               </li>
               {guide.sources?.length ? (
                 <li>
-                  <a href="#sources" className="hover:text-fg transition-colors">
+                  <a href="#sources">
                     מקורות
                   </a>
                 </li>
               ) : null}
             </ol>
+            </details>
           </nav>
 
-          {/* Body */}
-          <div className="space-y-12">
+          <div className="pm-text">
             {guide.sections.map((section, i) => (
-              <section key={i} id={`section-${i + 1}`} className="scroll-mt-24">
+              <section key={i} id={`section-${i + 1}`} className="pm-sec">
                 {i === 2 && <GuideLeadForm category={guide.category} placement="mid" />}
-                <h2 className="mb-4 text-2xl md:text-3xl font-bold tracking-tight">{section.heading}</h2>
-                <div className="space-y-4 text-fg/85 leading-relaxed">
+                <h2>{section.heading}</h2>
                   {section.paragraphs.map((p, j) => (
                     <p key={j}><GuideText text={p} /></p>
                   ))}
                   {section.list && (
-                    <ul className="list-disc space-y-2 pr-6 marker:text-mark">
+                    <ul className="pm-dots">
                       {section.list.map((item, j) => (
                         <li key={j}><GuideText text={item} /></li>
                       ))}
                     </ul>
                   )}
                   {section.figure && <GuideFigure figure={section.figure} />}
-                </div>
               </section>
             ))}
-          </div>
 
           {/* HowTo steps */}
           {guide.howToSteps && (
-            <section
-              id="howto"
-              className="mt-14 scroll-mt-24 rounded-sm border border-fg/15 bg-fg/[0.03] p-7"
-            >
-              <p className="text-mark text-xs font-bold mb-3">
-                Step by step
-              </p>
-              <h2 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">שלבים מעשיים</h2>
-              <ol className="space-y-5">
+            <section id="howto" className="pm-sec">
+              <h2>שלבים מעשיים</h2>
+              <ol className="pm-nums">
                 {guide.howToSteps.map((step, i) => (
-                  <li key={i} className="flex gap-4">
-                    <div
-                      aria-hidden="true"
-                      className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent font-bold text-ink shadow-lg shadow-transparent"
-                    >
-                      {i + 1}
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="mb-1 text-lg font-semibold text-fg">{step.name}</h3>
-                      <p className="text-fg/85 leading-relaxed">{step.text}</p>
-                    </div>
+                  <li key={i}>
+                    <h3>{step.name}</h3>
+                    <p>{step.text}</p>
                   </li>
                 ))}
               </ol>
@@ -370,27 +319,13 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
           )}
 
           {/* FAQ */}
-          <section id="faq" className="mt-14 scroll-mt-24">
-            <p className="text-mark text-xs font-bold mb-3">
-              FAQ
-            </p>
-            <h2 className="mb-6 text-2xl md:text-3xl font-bold tracking-tight">שאלות נפוצות</h2>
-            <div className="space-y-3">
+          <section id="faq" className="pm-sec">
+            <h2>שאלות נפוצות</h2>
+            <div className="mt-5">
               {guide.faqs.map((faq, i) => (
-                <details
-                  key={i}
-                  className="group rounded-sm border border-fg/15 bg-fg/[0.03] p-5 open:border-mark/30 open:bg-accent/12 transition-colors"
-                >
-                  <summary className="flex cursor-pointer items-start justify-between gap-3 text-lg font-semibold text-fg [&::-webkit-details-marker]:hidden">
-                    <span>{faq.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className="flex-shrink-0 text-mark transition group-open:rotate-180"
-                    >
-                      ⌄
-                    </span>
-                  </summary>
-                  <div className="mt-3 leading-relaxed text-fg/85"><GuideText text={faq.a} /></div>
+                <details key={i} className="pm-qa">
+                  <summary>{faq.q}</summary>
+                  <div><GuideText text={faq.a} /></div>
                 </details>
               ))}
             </div>
@@ -410,29 +345,20 @@ export default async function GuideDetailPage({ params }: { params: Promise<Para
 
           {/* Related guides */}
           {relatedGuides.length > 0 && (
-            <section className="mt-14">
-              <p className="text-mark text-xs font-bold mb-3">
-                Related reads
-              </p>
-              <h2 className="mb-5 text-2xl md:text-3xl font-bold tracking-tight">מדריכים קשורים</h2>
-              <div className="grid gap-4 md:grid-cols-2">
+            <section className="pm-sec">
+              <h2>מדריכים קשורים</h2>
+              <ul className="mt-6">
                 {relatedGuides.map((g) => (
-                  <Link
-                    key={g.slug}
-                    href={`/guides/${g.slug}`}
-                    className="group rounded-sm border border-fg/15 bg-fg/[0.03] p-5 hover:border-mark/30 hover:bg-accent/12 transition-all"
-                  >
-                    <div className="mb-1 text-xs text-mark font-semibold">
-                      {GUIDE_CATEGORIES[g.category].he}
-                    </div>
-                    <div className="font-semibold text-fg group-hover:text-fg transition-colors">
-                      {g.h1}
-                    </div>
-                  </Link>
+                  <li key={g.slug} className="border-t-2 border-fg">
+                    <Link href={`/guides/${g.slug}`} className="pm-row">
+                      <span><b>{g.h1}</b><small>{GUIDE_CATEGORIES[g.category].he}</small></span>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
+          </div>
         </div>
       </article>
     </>

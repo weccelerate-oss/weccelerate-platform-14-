@@ -7,7 +7,7 @@ export function GuideText({ text }: { text: string }) {
     <>
       {splitInlinePaths(text).map((part, i) =>
         part.href ? (
-          <Link key={i} href={part.href} className="text-mark underline hover:text-mark">
+          <Link key={i} href={part.href} className="pm-link">
             {part.text}
           </Link>
         ) : (

@@ -53,7 +53,6 @@ function BentoCard({ step, index }: { step: StepData; index: number }) {
             ))}
           </div>
         )}
-        <div className="absolute bottom-0 left-6 right-6 sm:left-8 sm:right-8 h-px bg-gradient-to-r from-transparent via-mark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
     </motion.div>
   );
@@ -76,9 +75,8 @@ export default function BioScanPanel() {
   }));
 
   return (
-    <section className="relative py-20 sm:py-28 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-page via-page to-page" />
-      <div className="container-corporate relative z-10 mb-12 sm:mb-16 text-center">
+    <section className="section-padding relative overflow-hidden">
+      <div className="container-corporate relative z-10 mb-12 sm:mb-16">
         <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-block text-mark text-sm font-bold mb-4">{t('service.medtech.timeline.tag')}</motion.span>
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight">{t('service.medtech.timeline.heading')}</motion.h2>
       </div>

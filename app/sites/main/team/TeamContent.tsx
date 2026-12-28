@@ -5,18 +5,11 @@
  * All UI text uses useLanguage() / t() for i18n.
  */
 
+import { PersonCard } from '@/components/layout/PersonCard';
+import { PageHead } from '@/components/layout/PageHead';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Linkedin,
-  Award,
-  Star,
-  Youtube,
-  Briefcase,
-} from 'lucide-react';
 
 // =============================================================================
 // TEAM DATA
@@ -81,21 +74,9 @@ const advisoryBoard: TeamMember[] = [
   },
 ];
 
-/** Stand-in for a missing photo: the first letter on the brand gradient. */
-function Monogram({ name }: { name: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-panel via-panel to-page"
-    >
-      <span className="text-6xl font-bold text-mark select-none">{name.trim().charAt(0)}</span>
-    </div>
-  );
-}
-
 // FOMO (פומו) is the group's marketing subsidiary — Maor, 2026-12-01.
 // Role/description come from i18n (roleKey/textKey) so they translate.
-const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string; logo?: string; /** Padding inside the logo plate; tall or square marks need less than wide wordmarks. */ logoPad?: string }[] = [
+const ecosystemPartners: { name: string; nameEn: string; role?: string; description?: string; roleKey?: string; textKey?: string; url?: string; logo?: string; }[] = [
   {
     name: 'FOMO (פומו)',
     nameEn: 'FOMO',
@@ -103,7 +84,6 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     textKey: 'team.partner.fomo.text',
     url: 'https://fomo7.co.il/',
     logo: '/images/partners/fomo.webp',
-    logoPad: 'p-2.5',
   },
   {
     name: 'Firefly',
@@ -112,7 +92,6 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     textKey: 'team.partner.firefly.text',
     url: 'https://firefly-tec.com/',
     logo: '/images/partners/firefly.png',
-    logoPad: 'p-3',
   },
   {
     name: '\u05DC\u05D0\u05D5\u05DE\u05D9\u05EA \u05E9\u05D9\u05E8\u05D5\u05EA\u05D9 \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA',
@@ -127,7 +106,6 @@ const ecosystemPartners: { name: string; nameEn: string; role?: string; descript
     nameEn: 'Herzog Fox & Neeman',
     url: 'https://herzoglaw.co.il/he/',
     logo: '/images/partners/herzog.png',
-    logoPad: 'p-4',
     role: '\u05D9\u05D9\u05E2\u05D5\u05E5 \u05DE\u05E9\u05E4\u05D8\u05D9',
     description: '\u05DC\u05D9\u05D5\u05D5\u05D9 \u05DE\u05E9\u05E4\u05D8\u05D9 \u2014 \u05D4\u05E1\u05DB\u05DE\u05D9 \u05D4\u05E9\u05E7\u05E2\u05D4, IP \u05D5\u05E8\u05D2\u05D5\u05DC\u05E6\u05D9\u05D4.',
   },
@@ -164,303 +142,84 @@ const groupCompanies = [
 // =============================================================================
 
 export default function TeamContent() {
-  const { t, dir } = useLanguage();
-  const DirArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
+  const { t } = useLanguage();
 
   return (
     <main id="main-content">
       {/* Hero */}
-      <section className="relative bg-page py-20 md:py-28">
-        <div className="absolute bottom-0 start-0 end-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
-        <div className="container-corporate">
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-sm text-fg/65">
-              <li>
-                <Link href="/" className="hover:text-fg transition-colors">
-                  {t('team.breadcrumb.home')}
-                </Link>
-              </li>
-              <li>
-                <span className="mx-2">/</span>
-              </li>
-              <li className="text-mark">
-                {t('team.breadcrumb.current')}
-              </li>
-            </ol>
-          </nav>
+      <PageHead
+  back={{ href: '/', label: t('team.breadcrumb.home') }}
+  title={<>{t('team.hero.title1')} <br />{t('team.hero.title2')}</>}
+  sub={t('team.hero.text')}
+/>
 
-          <h1 className="heading-display text-fg mb-6">
-            {t('team.hero.title1')}
-            <br />
-            <span className="text-mark">
-              {t('team.hero.title2')}
-            </span>
-          </h1>
-          <p className="text-xl text-fg/75 max-w-2xl leading-relaxed">
-            {t('team.hero.text')}
-          </p>
-        </div>
-      </section>
-
-      {/* Alon Pinhas -- Founder Spotlight */}
-      <section className="section-padding bg-page border-b border-fg/15" aria-labelledby="founder-heading">
+      <div className="pm-body">
         <div className="container-corporate">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <Star className="w-6 h-6 text-mark" />
-                <span className="text-sm font-semibold text-mark">
-                  {t('team.founder.tag')}
-                </span>
-              </div>
-              <h2 id="founder-heading" className="heading-1 text-fg mb-6">
-                {t('team.founder.name')}
-              </h2>
-              <p className="body-large text-fg/75 mb-6">
-                {t('team.founder.bio')}
+          <section className="pm-stage" aria-labelledby="founder-heading">
+            <Image src="/pomo/img/t/alon.webp" alt={t('team.founder.name')} width={620} height={620} className="pm-gold w-full max-w-[460px] h-auto !rounded-none !rounded-bl-[72px]" priority />
+            <div className="pm-text">
+              <h2 id="founder-heading">{t('team.founder.name')}</h2>
+              <p className="!mt-2 font-semibold">{t('team.founder.tag')}</p>
+              <p>{t('team.founder.bio')}</p>
+              <p>
+                <a href="https://www.youtube.com/@WeCcelerate.Ltd1" target="_blank" rel="noopener noreferrer" className="pm-link">
+                  {t('team.founder.watchContent')}
+                </a>
               </p>
-              <div className="flex flex-wrap gap-3 mb-8">
-                {['Venture Building', 'MedTech', 'AI & IP Strategy', 'Startup Mentoring'].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs bg-accent/22 text-mark px-3 py-1.5 font-medium"
-                    >
-                      {tag}
-                    </span>
-                  )
-                )}
-              </div>
-              <a
-                href="https://www.youtube.com/@WeCcelerate.Ltd1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-fg/[0.04] border border-fg/15 text-fg px-6 py-3 font-semibold hover:bg-fg/[0.06] transition-colors"
-              >
-                <Youtube className="w-5 h-5 text-red-500" />
-                {t('team.founder.watchContent')}
-              </a>
             </div>
+          </section>
 
-            <div className="relative">
-              <div className="relative aspect-[3/4] max-w-sm mx-auto bg-fg/[0.04] overflow-hidden">
-                <Image
-                  src="/images/team/alon-pinhas.jpg"
-                  alt={`${t('team.founder.name')} — ${t('team.founder.tag')}`}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              <div className="absolute -bottom-4 -end-4 bg-gradient-to-r from-accent to-accent px-6 py-3">
-                <p className="text-sm font-bold text-ink">{t('team.founder.tag')}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+          <section aria-labelledby="advisory-heading" className="mt-24">
+            <h2 id="advisory-heading">{t('team.advisory.title')}</h2>
+            <p className="mt-3 max-w-2xl text-lg">{t('team.advisory.text')}</p>
+            <p className="mt-4"><Link href="/services/medtech-leumit" className="pm-link">{t('team.advisory.link')}</Link></p>
+            <ul className="pm-people mt-8">
+              {advisoryBoard.map((m) => (
+                <PersonCard key={m.id} name={m.name} role={m.role} image={m.image!} text={m.bio}>
+                  <meta itemProp="alternateName" content={m.nameEn} />
+                </PersonCard>
+              ))}
+            </ul>
+          </section>
 
-      {/* Advisory Board */}
-      <section className="section-padding bg-panel" aria-labelledby="advisory-heading">
-        <div className="container-corporate">
-          <div className="flex items-center gap-3 mb-2">
-            <Award className="w-6 h-6 text-mark" />
-            <span className="text-sm font-semibold text-mark">
-              {t('team.advisory.tag')}
-            </span>
-          </div>
-          <h2 id="advisory-heading" className="heading-1 text-fg mb-4">
-            {t('team.advisory.title')}
-          </h2>
-          <p className="body-large text-fg/75 max-w-2xl mb-12">
-            {t('team.advisory.text')}
-          </p>
-          <Link
-            href="/services/medtech-leumit"
-            className="inline-flex items-center gap-2 -mt-8 mb-12 text-sm font-semibold text-mark hover:text-mark"
-          >
-            {t('team.advisory.link')}
-            <DirArrow className="w-4 h-4" aria-hidden="true" />
-          </Link>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {advisoryBoard.map((member) => (
-              <article
-                key={member.id}
-                className="group"
-                itemScope
-                itemType="https://schema.org/Person"
-              >
-                <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-fg/[0.04]">
-                  {member.image ? (
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      className="object-cover"
-                      itemProp="image"
-                    />
-                  ) : (
-                    <Monogram name={member.name} />
-                  )}
-                  {member.linkedin && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-page/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="absolute bottom-4 start-4 end-4">
-                        <a
-                          href={member.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-10 h-10 bg-fg/20 hover:bg-white/30 flex items-center justify-center transition-colors"
-                          aria-label={`LinkedIn - ${member.name}`}
-                        >
-                          <Linkedin className="w-5 h-5 text-fg" />
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                <h3 className="text-lg font-semibold text-fg" itemProp="name">
-                  {member.name}
-                </h3>
-                <p className="text-sm text-mark font-medium mb-2" itemProp="jobTitle">
-                  {member.role}
-                </p>
-                <p className="text-sm text-fg/75" itemProp="description">
-                  {member.bio}
-                </p>
-                {member.credentials && (
-                  <ul className="flex flex-wrap gap-2 mt-3">
-                    {member.credentials.map((c) => (
-                      <li key={c} className="text-xs bg-fg/[0.04] text-fg/75 px-2 py-1">
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <meta itemProp="alternateName" content={member.nameEn} />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Group Companies — FOMO and Firefly (Maor, 2026-12-01) */}
-      <section className="section-padding bg-page" aria-labelledby="group-heading">
-        <div className="container-corporate">
-          <span className="text-sm font-semibold text-mark">
-            {t('team.group.tag')}
-          </span>
-          <h2 id="group-heading" className="heading-1 text-fg mt-2 mb-4">
-            {t('team.group.title')}
-          </h2>
-          <p className="body-large text-fg/75 max-w-2xl mb-12">{t('team.group.text')}</p>
-
-          <div className="space-y-10">
+          {/* Group companies: FOMO and Firefly (Maor, 2026-12-01) */}
+          <section aria-labelledby="group-heading" className="mt-24">
+            <h2 id="group-heading">{t('team.group.title')}</h2>
+            <p className="mt-3 max-w-2xl text-lg">{t('team.group.text')}</p>
             {groupCompanies.map((co) => (
-              <article
-                key={co.key}
-                className="rounded-sm border border-fg/15 bg-fg/[0.03] p-6 md:p-10"
-              >
-                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-                  <div className="max-w-2xl">
-                    <h3 className="text-2xl font-bold text-fg mb-3">{t(`team.group.${co.key}.title`)}</h3>
-                    <p className="text-fg/85 leading-relaxed">{t(`team.group.${co.key}.text`)}</p>
-                  </div>
-                  <a
-                    href={co.url}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-2 shrink-0 font-semibold text-mark hover:text-mark"
-                  >
-                    {t(`team.group.${co.key}.link`)}
-                    <DirArrow className="w-4 h-4" aria-hidden="true" />
-                  </a>
-                </div>
-                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-                  {co.people.map((p) => (
-                    <li key={p.nameEn} className="text-center">
-                      <div className="relative aspect-square w-full max-w-[150px] mx-auto mb-3 overflow-hidden rounded-full border border-fg/15">
-                        <Image src={p.image} alt={p.name} fill sizes="150px" className="object-cover" />
-                      </div>
-                      <p className="text-sm font-semibold text-fg">{p.name}</p>
-                      <p className="text-xs text-fg/75 mt-1 leading-snug">{t(p.roleKey)}</p>
-                    </li>
-                  ))}
+              <article key={co.key} className="mt-10 border-t-2 border-fg pt-6">
+                <h3>{t(`team.group.${co.key}.title`)}</h3>
+                <p className="mt-2 max-w-3xl">{t(`team.group.${co.key}.text`)}</p>
+                <p className="mt-3"><a href={co.url} target="_blank" rel="noopener" className="pm-link">{t(`team.group.${co.key}.link`)}</a></p>
+                <ul className="pm-people small mt-8">
+                  {co.people.map((m) => <PersonCard key={m.nameEn} small name={m.name} role={t(m.roleKey)} image={m.image} />)}
                 </ul>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* Partners & Ecosystem */}
-      <section className="section-padding bg-panel" aria-labelledby="partners-heading">
-        <div className="container-corporate">
-          <div className="flex items-center gap-3 mb-2">
-            <Briefcase className="w-6 h-6 text-mark" />
-            <span className="text-sm font-semibold text-mark">
-              {t('team.partners.tag')}
-            </span>
-          </div>
-          <h2 id="partners-heading" className="heading-1 text-fg mb-4">
-            {t('team.partners.title')}
-          </h2>
-          <p className="body-large text-fg/75 max-w-2xl mb-12">
-            {t('team.partners.text')}
-          </p>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ecosystemPartners.map((partner) => (
-              <article
-                key={partner.nameEn}
-                className="border border-fg/15 bg-fg/[0.03] p-8 hover:border-mark/40 transition-colors"
-              >
-                {partner.logo && (
-                  <div className="relative mb-6 h-28 w-full overflow-hidden bg-white">
-                    <Image
-                      src={partner.logo}
-                      alt={`${partner.nameEn} logo`}
-                      fill
-                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
-                      className={`object-contain ${partner.logoPad ?? 'px-10 py-7'}`}
-                    />
-                  </div>
-                )}
-                <h3 className="text-lg font-semibold text-fg mb-1">
-                  {partner.url ? (
-                    <a href={partner.url} target="_blank" rel="noopener" className="hover:text-fg transition-colors">
-                      {partner.name}
-                    </a>
-                  ) : (
-                    partner.name
+          <section aria-labelledby="partners-heading" className="mt-24">
+            <h2 id="partners-heading">{t('team.partners.title')}</h2>
+            <p className="mt-3 mb-8 max-w-2xl text-lg">{t('team.partners.text')}</p>
+            <div className="pm-facts">
+              {ecosystemPartners.map((partner) => (
+                <article key={partner.nameEn}>
+                  {partner.logo && (
+                    <div className="relative mb-4 h-24 w-full max-w-[260px]">
+                      <Image src={partner.logo} alt={`${partner.nameEn} logo`} fill sizes="260px" className="object-contain object-right" />
+                    </div>
                   )}
-                </h3>
-                <p className="text-xs font-medium text-mark mb-3">
-                  {partner.roleKey ? t(partner.roleKey) : partner.role}
-                </p>
-                <p className="text-sm text-fg/75">{partner.textKey ? t(partner.textKey) : partner.description}</p>
-              </article>
-            ))}
-          </div>
+                  <h3>
+                    {partner.url ? <a href={partner.url} target="_blank" rel="noopener">{partner.name}</a> : partner.name}
+                  </h3>
+                  <p className="font-semibold">{partner.roleKey ? t(partner.roleKey) : partner.role}</p>
+                  <p>{partner.textKey ? t(partner.textKey) : partner.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="section-padding bg-page text-center">
-        <div className="container-corporate">
-          <h2 className="heading-1 text-fg mb-6">{t('team.cta.title')}</h2>
-          <p className="body-large text-fg/65 max-w-xl mx-auto mb-10">
-            {t('team.cta.text')}
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 font-semibold hover:opacity-90 transition-colors"
-          >
-            {t('team.cta.contact')}
-            <DirArrow className="w-5 h-5" />
-          </Link>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

@@ -1,8 +1,8 @@
 'use client';
 
+import { PageHead } from '@/components/layout/PageHead';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Linkedin } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import type { TeamPerson } from '@/lib/seo/founders';
 
@@ -59,169 +59,83 @@ export default function TeamMemberContent({
     .replace('{role}', role);
 
   return (
-    <main className="min-h-screen bg-page" id="main-content">
-      <article className="mx-auto max-w-4xl px-4 py-12 md:py-20">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-fg/75">
-          <Link href="/" className="transition-colors hover:text-mark">{t('team.breadcrumb.home')}</Link>
-          <span className="mx-2">›</span>
-          <Link href="/team" className="transition-colors hover:text-mark">{t('team.breadcrumb.team')}</Link>
-          <span className="mx-2">›</span>
-          <span aria-current="page" className="text-fg">{name}</span>
-        </nav>
-
-        {/* Hero */}
-        <header className="mb-12 grid gap-8 border-b border-fg/15 pb-12 md:grid-cols-[auto_1fr] md:items-center">
-          <div className="relative h-44 w-44 flex-shrink-0 overflow-hidden border border-fg/15 bg-fg/[0.04] md:h-56 md:w-56">
-            <Image
-              src={person.image}
-              alt={imageAlt}
-              fill
-              priority
-              sizes="(min-width: 768px) 448px, 352px"
-              quality={90}
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <h1 className="heading-1 mb-2 text-fg">
-              {name}
-            </h1>
-            <p className="mb-1 text-lg font-semibold text-mark">{role}</p>
-            <p className="mb-5 text-sm text-fg/75">
-              {person.nameEn} · {person.roleEn}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {(person.credentials ?? []).map((c) => (
-                <span
-                  key={c}
-                  className="bg-accent/22 px-3 py-1.5 text-xs font-medium text-mark"
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
-            {person.linkedin && (
-              <a
-                href={person.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${name} — LinkedIn`}
-                title="LinkedIn"
-                className="mt-6 inline-flex h-11 w-11 items-center justify-center bg-[#0a66c2] text-white transition-opacity hover:opacity-85"
-              >
-                <Linkedin className="h-5 w-5" aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </header>
-
-        {/* Bio */}
-        <section className="mb-12">
-          <h2 className="heading-3 mb-4 text-fg">{t('team.bio.title')}</h2>
-          <p data-speakable className="body-large text-fg/75">
-            {bio}
-          </p>
-        </section>
-
-        {/* Expert in / contributing to */}
-        {expertGuides.length > 0 && (
-          <section className="mb-12">
-            <h2 className="heading-3 mb-5 text-fg">
-              {t('team.guides.title').replace('{name}', name)}
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              {expertGuides.map((g) => (
-                <Link
-                  key={g.slug}
-                  href={`/guides/${g.slug}`}
-                  className="group border border-fg/15 bg-fg/[0.03] p-5 transition-colors hover:border-mark/50 hover:bg-fg/[0.04]"
-                >
-                  <h3 className="mb-2 font-semibold text-fg transition-colors group-hover:text-mark">
-                    {g.h1}
-                  </h3>
-                  <p className="text-sm text-fg/75">{g.metaDescription}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
+    <main id="main-content">
+      <PageHead
+        back={{ href: '/team', label: t('team.breadcrumb.team') }}
+        title={name}
+        sub={<><strong>{role}</strong><br />{person.nameEn}, {person.roleEn}</>}
+        meta={person.credentials?.map((c) => <span key={c}>{c}</span>)}
+        aside={<Image src={person.image} alt={imageAlt} width={760} height={760} quality={90} priority className="pm-head-pic" />}
+      >
+        {person.linkedin && (
+          <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="pm-link" aria-label={`${name}, LinkedIn`}>LinkedIn</a>
         )}
+      </PageHead>
 
-        {/* Press mentions */}
-        {personPress.length > 0 && (
-          <section className="mb-12">
-            <h2 className="heading-3 mb-5 text-fg">{t('team.press.title')}</h2>
-            <ul className="space-y-3">
-              {personPress.map((mention) => {
-                const dateFormatted = new Date(mention.date).toLocaleDateString(
-                  lang === 'en' ? 'en-US' : 'he-IL',
-                  { day: 'numeric', month: 'long', year: 'numeric' },
-                );
-                const content = (
-                  <article className="border border-fg/15 bg-fg/[0.03] p-5 transition-colors hover:border-mark/50 hover:bg-fg/[0.04] md:flex md:items-start md:gap-5">
-                    {mention.image && (
-                      <div className="relative mb-4 aspect-[900/520] w-full flex-shrink-0 overflow-hidden border border-fg/15 bg-white md:mb-0 md:w-64">
-                        <Image
-                          src={mention.image}
-                          alt={`${en ? mention.outletNameEn : mention.outletName}: ${mention.title}`}
-                          fill
-                          sizes="(min-width: 768px) 256px, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                    <div className="mb-2 flex items-center gap-3 text-xs text-fg/75">
-                      <span className="font-semibold text-mark">
-                        {en ? mention.outletNameEn : mention.outletName}
-                      </span>
-                      <span>·</span>
-                      <time dateTime={mention.date}>{dateFormatted}</time>
-                    </div>
-                    <h3 className="font-semibold text-fg">{mention.title}</h3>
-                    {mention.excerpt && (
-                      <p className="mt-1 text-sm text-fg/75">{mention.excerpt}</p>
-                    )}
-                    </div>
-                  </article>
-                );
-                return (
-                  <li key={mention.id}>
-                    {mention.url ? (
-                      <a href={mention.url} target="_blank" rel="noopener noreferrer">
-                        {content}
-                      </a>
-                    ) : (
-                      content
-                    )}
+      <article className="pm-body">
+        <div className="container-corporate">
+          <section className="pm-text">
+            <h2>{t('team.bio.title')}</h2>
+            <p data-speakable>{bio}</p>
+          </section>
+
+          {expertGuides.length > 0 && (
+            <section className="mt-20">
+              <h2 className="mb-6">{t('team.guides.title').replace('{name}', name)}</h2>
+              <ul className="pm-rows">
+                {expertGuides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/guides/${g.slug}`} className="pm-row">
+                      <div><h3>{g.h1}</h3><p>{g.metaDescription}</p></div>
+                    </Link>
                   </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {/* CTA */}
-        <section className="mt-12 border border-fg/15 bg-panel p-8 text-center text-fg md:p-10">
-          <h2 className="heading-3 mb-3 text-fg">
-            {t('team.member.cta.title').replace('{name}', name)}
-          </h2>
-          <p className="mb-6 text-fg/75">
-            {t('team.cta.text')}
+          {personPress.length > 0 && (
+            <section className="mt-20">
+              <h2 className="mb-6">{t('team.press.title')}</h2>
+              <ul className="pm-rows">
+                {personPress.map((mention) => {
+                  const outlet = en ? mention.outletNameEn : mention.outletName;
+                  const content = (
+                    <>
+                      {mention.image && <Image src={mention.image} alt="" width={380} height={253} />}
+                      <div>
+                        <h3>{mention.title}</h3>
+                        {mention.excerpt && <p>{mention.excerpt}</p>}
+                        <small>
+                          {outlet},{' '}
+                          <time dateTime={mention.date}>
+                            {new Date(mention.date).toLocaleDateString(en ? 'en-US' : 'he-IL', { day: 'numeric', month: 'long', year: 'numeric' })}
+                          </time>
+                        </small>
+                      </div>
+                    </>
+                  );
+                  return (
+                    <li key={mention.id}>
+                      {mention.url
+                        ? <a href={mention.url} target="_blank" rel="noopener noreferrer" className="pm-row">{content}</a>
+                        : <div className="pm-row">{content}</div>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
+          <p className="mt-16 text-lg">
+            <a
+              href={`mailto:info@weccelerate.co.il?subject=Press%20inquiry%20%E2%80%94%20${encodeURIComponent(person.nameEn)}`}
+              className="pm-link"
+            >
+              {t('team.member.cta.title').replace('{name}', name)} {t('team.cta.email')}
+            </a>
           </p>
-          <a
-            href={`mailto:info@weccelerate.co.il?subject=Press%20inquiry%20%E2%80%94%20${encodeURIComponent(person.nameEn)}`}
-            className="inline-block bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink transition-opacity hover:opacity-90"
-          >
-            {t('team.cta.email')}
-          </a>
-        </section>
-
-        <p className="mt-8 text-center text-sm text-fg/75">
-          <Link href="/team" className="transition-colors hover:text-mark">
-            {t('team.back')}
-          </Link>
-        </p>
+        </div>
       </article>
     </main>
   );

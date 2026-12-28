@@ -10,17 +10,17 @@ export function GuideSources({ sources, locale }: { sources?: readonly GuideSour
   if (!sources || sources.length === 0) return null;
   const t = LABELS[locale];
   return (
-    <section id="sources" className="mt-14 scroll-mt-24">
-      <h2 className="mb-2 text-2xl md:text-3xl font-bold tracking-tight">{t.heading}</h2>
-      <p className="mb-4 text-sm text-fg/75">{t.note}</p>
-      <ol className={`list-decimal space-y-2 text-fg/85 ${locale === 'he' ? 'pr-6' : 'pl-6'}`}>
+    <section id="sources" className="pm-sec">
+      <h2 className="mb-2">{t.heading}</h2>
+      <p className="mb-4">{t.note}</p>
+      <ol className="pm-nums">
         {sources.map((s) => (
           <li key={s.url}>
             <a
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-fg/65 hover:text-fg"
+              className="pm-link"
             >
               {s.title}
             </a>

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Calendar, Clock, MapPin, Tag, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { EventRegisterButton } from '@/components/forms/EventRegisterButton';
 
@@ -41,14 +40,6 @@ function formatEventDate(date: Date, locale: string): string {
   });
 }
 
-function formatShortDate(date: Date, locale: string): { day: string; month: string } {
-  const d = new Date(date);
-  return {
-    day: d.toLocaleDateString(locale, { day: 'numeric' }),
-    month: d.toLocaleDateString(locale, { month: 'short' }),
-  };
-}
-
 // =============================================================================
 // EVENT GRID
 // =============================================================================
@@ -64,135 +55,53 @@ export function EventGrid({ events }: { events: EventItem[] }) {
 
   return (
     <>
-      {/* Filter Pills */}
-      <div className="flex flex-wrap gap-2 mb-12">
+      <div className="mb-10 flex flex-wrap gap-2.5" role="group">
         {Object.entries(STATUS_FILTER_KEYS).map(([key, labelKey]) => (
-          <button
-            key={key}
-            onClick={() => setActiveStatus(key)}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
-              activeStatus === key
-                ? 'bg-accent text-ink'
-                : 'bg-fg/[0.04] text-fg/75 hover:bg-fg/10 hover:text-fg border border-fg/15'
-            }`}
-          >
+          <button key={key} type="button" className="pm-chip" aria-pressed={activeStatus === key} onClick={() => setActiveStatus(key)}>
             {t(labelKey)}
           </button>
         ))}
       </div>
 
-      {/* Grid */}
       {filtered.length === 0 ? (
-        <p className="text-center text-fg/65 py-20">{t('events.empty')}</p>
+        <p className="py-12 text-xl font-semibold">{t('events.empty')}</p>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
+        <div className="pm-tiles">
+          {filtered.map((event) => <EventCard key={event.id} event={event} />)}
         </div>
       )}
     </>
   );
 }
 
-// =============================================================================
-// EVENT CARD
-// =============================================================================
-
 function EventCard({ event }: { event: EventItem }) {
   const { t, lang } = useLanguage();
-  const locale = lang === 'en' ? 'en-US' : 'he-IL';
-  const { day, month } = formatShortDate(event.date, locale);
   const isPast = event.status === 'PAST';
-
   const name = lang === 'en' && event.nameEn ? event.nameEn : event.name;
-  const description =
-    lang === 'en' && event.descriptionEn ? event.descriptionEn : event.description;
+  const description = lang === 'en' && event.descriptionEn ? event.descriptionEn : event.description;
 
   return (
-    <div
-      className={`group bg-fg/[0.03] border border-fg/15 rounded-sm overflow-hidden hover:bg-fg/[0.05] hover:border-fg/15 transition-all duration-300 ${
-        isPast ? 'opacity-70' : ''
-      }`}
-    >
-      {/* Image */}
-      <div className="relative aspect-[16/9] overflow-hidden">
-        {event.imageUrl ? (
-          <img
-            src={event.imageUrl}
-            alt={name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-page to-panel flex items-center justify-center">
-            <Calendar className="w-12 h-12 text-fg/65" />
-          </div>
-        )}
-        {/* Date Badge */}
-        <div className="absolute top-3 end-3 bg-accent rounded-sm px-3 py-2 text-center min-w-[52px] shadow-lg">
-          <span className="block text-ink text-lg font-bold leading-none">
-            {day}
-          </span>
-          <span className="block text-ink/75 text-[10px] font-medium uppercase mt-0.5">
-            {month}
-          </span>
-        </div>
-        {/* Status Badge */}
-        {isPast && (
-          <span className="absolute top-3 start-3 bg-fg/10 text-fg/75 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
-            {t('events.ended')}
-          </span>
-        )}
-      </div>
-
-      {/* Info */}
-      <div className="p-5">
-        {event.category && (
-          <span className="inline-flex items-center gap-1.5 text-mark text-[10px] font-bold mb-3">
-            <Tag className="w-3 h-3" />
-            {event.category}
-          </span>
-        )}
-        <h3 className="text-fg font-semibold text-base mb-2 line-clamp-2 group-hover:text-mark transition-colors">
-          <Link href={`/events/${event.slug}`}>{name}</Link>
-        </h3>
-        {description && (
-          <p className="text-fg/65 text-sm line-clamp-2 mb-4">
-            {description}
-          </p>
-        )}
-
-        {/* Meta */}
-        <div className="flex flex-wrap gap-3 text-fg/65 text-xs mb-5">
-          <span className="flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5" />
-            {formatEventDate(event.date, locale)}
-          </span>
-          {event.time && (
-            <span className="flex items-center gap-1.5" dir="ltr">
-              <Clock className="w-3.5 h-3.5" />
-              {event.time}
-            </span>
-          )}
-          <span className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5" />
-            {event.city || t('events.online')}
-          </span>
-        </div>
-
-        {/* CTA */}
-        {!isPast ? (
+    <article className="pm-tile">
+      {event.imageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={event.imageUrl} alt="" loading="lazy" />
+      )}
+      <h2><Link href={`/events/${event.slug}`}>{name}</Link></h2>
+      <p className="font-semibold">
+        {[formatEventDate(event.date, lang === 'en' ? 'en-US' : 'he-IL'), event.time, event.city || t('events.online')].filter(Boolean).join(', ')}
+      </p>
+      {description && <p className="line-clamp-3">{description}</p>}
+      {isPast ? (
+        <small>{t('events.endedFull')}</small>
+      ) : (
+        <div className="mt-2">
           <EventRegisterButton
             eventId={event.id}
             eventName={(lang === 'en' && event.nameEn) || event.name}
             externalUrl={event.registrationLink}
           />
-        ) : isPast ? (
-          <span className="inline-block text-fg/65 text-sm font-medium">
-            {t('events.endedFull')}
-          </span>
-        ) : null}
-      </div>
-    </div>
+        </div>
+      )}
+    </article>
   );
 }

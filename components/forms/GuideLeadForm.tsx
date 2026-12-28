@@ -16,7 +16,6 @@
  */
 
 import Link from 'next/link';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { openWhatsAppGate, type WhatsAppNeed } from '@/lib/leads/whatsapp-gate';
 
@@ -101,53 +100,32 @@ export function GuideLeadForm({ category, placement, ctaLabel, ctaServicePath }:
 
   if (placement === 'mid') {
     return (
-      <aside
-        aria-label="דברו עם יועץ"
-        className="my-12 rounded-sm border border-mark/30 bg-accent/12 p-6 md:p-7"
-      >
-        <p className="text-lg font-bold text-fg mb-2">{cta.midHeading}</p>
-        <p className="text-fg/75 leading-relaxed mb-5">{cta.sub}</p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <aside aria-label="דברו עם יועץ" className="pm-panel mb-16">
+        <p className="pm-disp text-2xl">{cta.midHeading}</p>
+        <p>{cta.sub}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
           <button
             type="button"
             onClick={() => openWhatsAppGate({ location: 'guide-mid', need: cta.need, service: cta.service })}
-            className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-l from-accent to-accent px-6 py-3 font-bold text-ink transition hover:brightness-110"
+            className="pm-btn"
           >
-            <MessageCircle className="w-5 h-5" aria-hidden="true" />
             דברו עם יועץ בוואטסאפ
           </button>
-          <a href="#lead-form" className="text-sm font-semibold text-fg/75 underline-offset-4 hover:text-fg hover:underline">
-            או השאירו פרטים ונחזור אליכם
-          </a>
+          <a href="#lead-form" className="pm-link">או השאירו פרטים ונחזור אליכם</a>
         </div>
       </aside>
     );
   }
 
   return (
-    <section
-      id="lead-form"
-      className="mt-14 relative overflow-hidden rounded-sm border border-mark/30 bg-gradient-to-br from-accent/22 via-transparent to-accent/12 p-7 md:p-8 scroll-mt-24"
-    >
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: 'none' }}
+    <section id="lead-form" className="pm-panel gold pm-sec">
+      <LeadForm
+        formType="guide_inline"
+        service={cta.service}
+        heading={ctaLabel || cta.heading}
+        subheading={cta.sub}
       />
-      <div className="relative z-10 flex flex-col gap-6">
-        <LeadForm
-          formType="guide_inline"
-          service={cta.service}
-          heading={ctaLabel || cta.heading}
-          subheading={cta.sub}
-        />
-        <Link
-          href={servicePath}
-          className="inline-flex items-center gap-2 self-start text-sm font-semibold text-fg/85 hover:text-fg transition-colors"
-        >
-          עוד על השירות
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        </Link>
-      </div>
+      <p className="mt-5"><Link href={servicePath} className="font-semibold underline underline-offset-4">עוד על השירות</Link></p>
     </section>
   );
 }

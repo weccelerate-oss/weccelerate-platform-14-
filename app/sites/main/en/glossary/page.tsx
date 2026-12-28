@@ -1,3 +1,4 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -554,26 +555,18 @@ export default function EnGlossaryPage() {
  <link rel="alternate" hrefLang="en" href={`${SITE_CONFIG.url}/en/glossary`} />
 
  <main className="min-h-screen bg-page" id="main-content" dir="ltr">
- <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
- <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
- <Link href="/" className="hover:text-mark">Home</Link>
- <span className="mx-2">›</span>
- <span aria-current="page" className="text-fg">Glossary</span>
- </nav>
-
- <header className="mb-10">
- <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
- Startup & Venture Glossary
- </h1>
- <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/85">
- A comprehensive glossary of {TERMS.length} key terms in the venture and startup world.
+ <PageHead
+  back={{ href: '/', label: 'Home' }}
+  title={<>Startup & Venture Glossary</>}
+  sub={<span data-speakable>A comprehensive glossary of {TERMS.length} key terms in the venture and startup world.
  Each term is defined in English with the Hebrew equivalent and context for the Israeli ecosystem.
  WeCcelerate, Israel&apos;s leading Venture Builder, has compiled the critical terminology every
- founder should know — from MVP to exit, from SAFE notes to Helsinki Committee approval.
- </p>
- </header>
+ founder should know — from MVP to exit, from SAFE notes to Helsinki Committee approval.</span>}
+/>
+<div className="container-corporate pm-body">
+ 
 
- <nav aria-label="Categories" className="mb-12 border border-fg/15 bg-fg/[0.04] p-5">
+ <nav aria-label="Categories" className="pm-box mb-12">
  <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/75">
  Categories
  </h2>
@@ -609,7 +602,7 @@ export default function EnGlossaryPage() {
  <div
  key={term.id}
  id={term.id}
- className="scroll-mt-24 border border-fg/15 bg-fg/[0.03] p-5"
+ className="pm-box scroll-mt-24"
  >
  <dt className="mb-2 flex flex-wrap items-baseline gap-2">
  <span className="text-xl font-bold text-fg">{term.english}</span>
@@ -637,19 +630,6 @@ export default function EnGlossaryPage() {
  </section>
  ))}
  </div>
-
- <section className="mt-16 border border-fg/15 bg-panel p-8 text-center text-fg">
- <h2 className="mb-3 text-2xl font-bold">Missing a term?</h2>
- <p className="mb-6 text-fg/75">
- We&apos;ll happily add it — send a suggestion to info@weccelerate.co.il.
- </p>
- <Link
- href="/contact"
- className="inline-block bg-fg/[0.03] px-6 py-3 font-semibold text-fg transition hover:bg-fg/[0.06]"
- >
- Contact us →
- </Link>
- </section>
  </div>
  </main>
  </>

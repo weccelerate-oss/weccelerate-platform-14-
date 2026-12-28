@@ -1,7 +1,8 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
-import { GUIDES_EN, getGuideBySlugEn } from '@/lib/seo/guides-catalog-en';
+import { getGuideBySlugEn } from '@/lib/seo/guides-catalog-en';
 
 export const revalidate = 86400;
 
@@ -104,48 +105,35 @@ export default function EnMedTechGuidePillar() {
       <link rel="alternate" hrefLang="en" href={`${SITE_CONFIG.url}/en/medtech-guide`} />
 
       <main className="min-h-screen bg-page" id="main-content" dir="ltr">
-        <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
-            <Link href="/" className="hover:text-mark">Home</Link>
-            <span className="mx-2">›</span>
-            <span aria-current="page" className="text-fg">MedTech Guide</span>
-          </nav>
-
-          <header className="mb-12">
-            <div className="mb-3 inline-block rounded-full bg-accent/22 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-mark">
-              Strategic Leumit Health Services partnership
-            </div>
-            <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
-              MedTech Startup Guide for Israel
-            </h1>
-            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/85">
-              WeCcelerate is Israel&apos;s leading Venture Builder for MedTech startups, powered by an
+        <PageHead
+  back={{ href: '/en/guides', label: 'Guides' }}
+  title={<>MedTech Startup Guide for Israel</>}
+  sub={<span data-speakable>WeCcelerate is Israel&apos;s leading Venture Builder for MedTech startups, powered by an
               strategic partnership with Leumit Health Services that unlocks structured access to clinical data and extensive clinical activity. {linkedGuides.length} in-depth guides
               cover the complete journey — from founding a MedTech venture, through Helsinki Committee
-              (IRB) approval and FDA 510(k) clearance, to raising Series A from MedTech-specialized VCs.
-            </p>
-
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <div className="border border-mark/30 bg-accent/22 p-5">
+              (IRB) approval and FDA 510(k) clearance, to raising Series A from MedTech-specialized VCs.</span>}
+/>
+<div className="container-corporate pm-body">
+          <div className="mb-14"><div className="mt-8 grid gap-4 md:grid-cols-3">
+              <div className="pm-box">
                 <div className="mb-2 text-base font-bold text-mark">Clinical world access</div>
                 <div className="text-sm text-mark">
                   The Leumit partnership opens a structured pathway to anonymized clinical data, expert physicians, and clinical pilot opportunities.
                 </div>
               </div>
-              <div className="border border-mark/30 bg-accent/22 p-5">
+              <div className="pm-box">
                 <div className="mb-2 text-base font-bold text-mark">Regulatory guidance</div>
                 <div className="text-sm text-mark">
                   Professional support across pathways — Helsinki Committee, FDA 510(k), CE Marking, and Israeli Ministry of Health.
                 </div>
               </div>
-              <div className="border border-mark/30 bg-accent/22 p-5">
+              <div className="pm-box">
                 <div className="mb-2 text-base font-bold text-mark">Clinical-business consulting</div>
                 <div className="text-sm text-mark">
                   MedTech-tailored business support — clinical validation, business modeling, and preparation for specialized investors.
                 </div>
               </div>
-            </div>
-          </header>
+            </div></div>
 
           <section className="mb-12">
             <h2 className="mb-3 text-2xl font-bold text-fg md:text-3xl">
@@ -162,7 +150,7 @@ export default function EnMedTechGuidePillar() {
                 <Link
                   key={g!.slug}
                   href={`/en/guides/${g!.slug}`}
-                  className="group flex flex-col border border-fg/15 bg-fg/[0.03] p-5 transition hover:border-mark/50 hover:"
+                  className="pm-box group flex flex-col transition hover:"
                 >
                   <h3 className="mb-2 text-lg font-semibold text-fg group-hover:text-mark">
                     {g!.h1}
@@ -181,7 +169,7 @@ export default function EnMedTechGuidePillar() {
             </div>
           </section>
 
-          <section className="mt-16 border border-mark/30 bg-accent/22 p-8">
+          <section className="pm-box mt-16">
             <h2 className="mb-3 text-xl font-bold text-fg">
               Why MedTech founders choose WeCcelerate
             </h2>
@@ -195,7 +183,7 @@ export default function EnMedTechGuidePillar() {
             </p>
           </section>
 
-          <section className="mt-8 border border-fg/15 bg-fg/[0.04] p-6 text-center">
+          <section className="pm-box mt-8 text-center">
             <h2 className="mb-2 text-xl font-bold text-fg">
               Detailed program info: Leumit × WeCcelerate MedTech Track
             </h2>
@@ -209,29 +197,6 @@ export default function EnMedTechGuidePillar() {
               More on the MedTech track with Leumit →
             </a>
           </section>
-
-          <section className="mt-12 border border-fg/15 bg-panel p-10 text-center text-fg">
-            <h2 className="mb-3 text-2xl font-bold md:text-3xl">Building a MedTech startup?</h2>
-            <p className="mb-6 text-lg opacity-90">
-              30-minute intro call — we&apos;ll assess your idea, evaluate fit for the Leumit × WeCcelerate
-              program, and save you 6 months of regulatory bureaucracy. Free.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                href="/contact"
-                className="bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink transition hover:opacity-90"
-              >
-                Book intro call →
-              </Link>
-              <Link
-                href="/services/medtech-leumit"
-                className="border border-fg/40 px-6 py-3 font-semibold text-fg transition hover:bg-fg/10"
-              >
-                Service details
-              </Link>
-            </div>
-          </section>
-
           <p className="mt-8 text-center text-sm text-fg/75">
             <Link href="/medtech-guide" className="hover:text-mark">
               Read this guide in Hebrew →

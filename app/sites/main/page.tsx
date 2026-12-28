@@ -1,153 +1,14 @@
 /**
- * WeCcelerate Main Homepage — Server Component (Data Fetching Only)
- *
- * Fetches data from DB/mock, passes to client HomepageContent for rendering.
- * All UI rendering and i18n happens in HomepageContent.tsx (client component).
+ * The English homepage, served at /?lang=en.
+ * The Hebrew homepage is app/pomo-home (see middleware.ts).
  */
 
-export const revalidate = 300; // ISR: refresh cached HTML every 5 minutes
-
 import { Metadata } from 'next';
-
-// Client component with all translated UI
-import { HomepageContent } from './HomepageContent';
-
-// Mock data
-import {
-  mockNewsUpdates,
-  mockEvents,
-  mockVideos,
-} from '@/lib/mock-data';
+import { EnHome } from './EnHome';
 
 // SEO
 import { constructMetadata } from '@/lib/seo/metadata';
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/pomo-home/meta';
-
-// =============================================================================
-// DATABASE FETCHING
-// =============================================================================
-
-async function getEventsFromDB() {
-  try {
-    const { prisma } = await import('@/lib/db');
-    const events = await prisma.event.findMany({
-      where: { isActive: true },
-      orderBy: { date: 'asc' },
-      take: 6,
-      select: {
-        id: true, name: true, nameEn: true, slug: true, description: true,
-        descriptionEn: true,
-        date: true, time: true, endTime: true, locationType: true,
-        address: true, city: true, virtualLink: true, registrationLink: true,
-        imageUrl: true, status: true, capacity: true, registeredCount: true,
-        category: true, host: true, isFree: true, price: true, currency: true,
-        isFeatured: true, tags: true, isActive: true, createdAt: true, updatedAt: true,
-      },
-    });
-    return events.length > 0 ? events : mockEvents;
-  } catch {
-    return mockEvents;
-  }
-}
-
-async function getNewsFromDB() {
-  try {
-    const { prisma } = await import('@/lib/db');
-    const dbNews = await prisma.newsUpdate.findMany({
-      where: { isActive: true },
-      orderBy: { createdAt: 'desc' },
-      take: 10,
-    });
-
-    if (dbNews.length === 0) return mockNewsUpdates;
-
-    return dbNews.map((news: {
-      id: string;
-      title: string;
-      link?: string | null;
-      urgencyLevel: string;
-      createdAt: Date;
-      excerpt?: string | null;
-      isPinned?: boolean | null;
-    }) => ({
-      id: news.id,
-      title: news.title,
-      link: news.link || undefined,
-      urgencyLevel: news.urgencyLevel.toLowerCase() as 'normal' | 'important' | 'breaking',
-      createdAt: news.createdAt.toISOString(),
-      excerpt: news.excerpt || undefined,
-      isPinned: news.isPinned,
-      imageUrl: (news as Record<string, unknown>).imageUrl as string | undefined,
-      source: (news as Record<string, unknown>).source as string | undefined,
-    }));
-  } catch {
-    return mockNewsUpdates;
-  }
-}
-
-function getYouTubeThumbnail(url: string): string | null {
-  if (!url) return null;
-  const watchMatch = url.match(/[?&]v=([^&]+)/);
-  if (watchMatch) return `https://i.ytimg.com/vi/${watchMatch[1]}/hqdefault.jpg`;
-  const shortMatch = url.match(/youtu\.be\/([^?]+)/);
-  if (shortMatch) return `https://i.ytimg.com/vi/${shortMatch[1]}/hqdefault.jpg`;
-  const embedMatch = url.match(/\/embed\/([^?]+)/);
-  if (embedMatch) return `https://i.ytimg.com/vi/${embedMatch[1]}/hqdefault.jpg`;
-  return null;
-}
-
-async function getVideosFromDB() {
-  try {
-    const { prisma } = await import('@/lib/db');
-    const dbVideos = await prisma.video.findMany({
-      where: { isActive: true },
-      orderBy: [
-        { isFeatured: 'desc' },
-        { publishAt: 'desc' },
-      ],
-      take: 8,
-    });
-
-    if (dbVideos.length === 0) return mockVideos;
-
-    return dbVideos.map((video: {
-      id: string;
-      title: string;
-      description?: string | null;
-      category: string;
-      youtubeUrl?: string | null;
-      vimeoUrl?: string | null;
-      videoUrl?: string | null;
-      embedUrl?: string | null;
-      thumbnail?: string | null;
-      duration?: number | null;
-      publishAt?: Date | null;
-      createdAt: Date;
-      views?: number | null;
-      speaker?: string | null;
-      isFeatured?: boolean | null;
-      tags?: string[] | null;
-    }) => {
-      const videoUrl = video.youtubeUrl || video.vimeoUrl || video.videoUrl || video.embedUrl || '';
-      return {
-        id: video.id,
-        title: video.title,
-        description: video.description || undefined,
-        category: video.category.toLowerCase() as 'interview' | 'summary' | 'webinar' | 'tutorial' | 'testimonial' | 'highlight',
-        videoUrl,
-        thumbnail: video.thumbnail || getYouTubeThumbnail(videoUrl) || undefined,
-        duration: video.duration || undefined,
-        publishedAt: video.publishAt?.toISOString() || video.createdAt.toISOString(),
-        views: video.views || undefined,
-        speaker: video.speaker || undefined,
-        isFeatured: video.isFeatured,
-        tags: video.tags || [],
-      };
-    });
-  } catch {
-    return mockVideos;
-  }
-}
 
 // =============================================================================
 // PAGE METADATA
@@ -229,22 +90,6 @@ export const metadata: Metadata = constructMetadata({
   ],
 });
 
-// =============================================================================
-// MAIN PAGE COMPONENT
-// =============================================================================
-
-export default async function MainHomePage() {
-  const [events, news, videos] = await Promise.all([
-    getEventsFromDB(),
-    getNewsFromDB(),
-    getVideosFromDB(),
-  ]);
-
-  return (
-    <HomepageContent
-      news={news}
-      events={events}
-      videos={videos}
-    />
-  );
+export default function MainHomePage() {
+  return <EnHome />;
 }

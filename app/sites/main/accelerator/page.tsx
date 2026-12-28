@@ -1,3 +1,4 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -173,9 +174,9 @@ function buildSchema() {
   };
 }
 
-const h2 = 'text-2xl sm:text-3xl font-bold text-fg tracking-tight mb-6';
-const body = 'text-fg/85 leading-relaxed';
-const gold = 'text-mark hover:text-fg underline underline-offset-4';
+const h2 = 'mb-6';
+const body = 'max-w-3xl text-lg leading-relaxed';
+const gold = 'pm-link';
 
 export default function AcceleratorPage() {
   return (
@@ -186,42 +187,31 @@ export default function AcceleratorPage() {
       />
 
       {/* Hero: the direct answer comes first */}
-      <section className="pt-36 pb-14 sm:pt-44 sm:pb-20">
-        <div className="container-corporate max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-fg/65">
-            <Link href="/" className="hover:text-fg">בית</Link>
-            <span className="mx-2">›</span>
-            <span aria-current="page" className="text-fg/85">{TITLE}</span>
-          </nav>
-          <h1 className="text-4xl sm:text-5xl font-bold text-fg tracking-tight leading-[1.15] mb-8">
-            {TITLE}
-          </h1>
-          <p data-speakable className="text-lg sm:text-xl text-fg/85 leading-relaxed mb-5">
-            אקסלרטור, או מאיץ, הוא תוכנית שמלווה סטארטאפ בשלב מוקדם לתקופה מוגדרת ועוזרת לו להתקדם
-            מהר יותר: חידוד המודל העסקי, בניית מוצר ראשון, וחיבור למנטורים ולמשקיעים.
-          </p>
-          <p data-speakable className={`text-lg ${body} mb-10`}>
+      <PageHead
+  back={{ href: '/', label: 'בית' }}
+  title={TITLE}
+  sub={<>
+              אקסלרטור, או מאיץ, הוא תוכנית שמלווה סטארטאפ בשלב מוקדם לתקופה מוגדרת ועוזרת לו להתקדם
+              מהר יותר: חידוד המודל העסקי, בניית מוצר ראשון, וחיבור למנטורים ולמשקיעים.
+            </>}
+  speak
+>
+<p data-speakable className="pm-sub">
             WeCcelerate (וויסלרייט) היא Venture Builder ישראלי. מלבד הליווי,
             הצוות שלה מבצע בפועל חלק מהעבודה: ייעוץ עסקי, פיתוח מוצר, שיווק והכנה לגיוס.
           </p>
-          <Link
-            href="/contact?source=accelerator-page"
-            className="inline-flex items-center bg-gradient-to-r from-accent to-accent text-ink px-8 py-4 text-lg font-bold rounded-sm transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
-          >
-            לשיחת היכרות
-          </Link>
-        </div>
-      </section>
+          <Link href="/contact?source=accelerator-page" className="pm-btn">לשיחת היכרות</Link>
+</PageHead>
 
       {/* Comparison table */}
-      <section className="py-14 sm:py-20 border-t border-fg/15">
-        <div className="container-corporate max-w-5xl">
+      <section className="section-padding">
+        <div className="container-corporate">
           <h2 className={h2}>מה ההבדל בין אקסלרטור, חממה ו-Venture Builder?</h2>
           <p className={`${body} max-w-3xl mb-8`}>
             שלושת המודלים מלווים מיזמים בתחילת הדרך, אבל הם נבדלים במשך הליווי, במה שהיזם מקבל ובשלב
             שבו הם מתאימים.
           </p>
-          <div className="overflow-x-auto rounded-sm border border-fg/15">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="השוואה בין המודלים">
             <table className="w-full min-w-[640px] text-right text-sm sm:text-base">
               <thead className="bg-fg/[0.03] text-fg">
                 <tr>
@@ -251,19 +241,14 @@ export default function AcceleratorPage() {
       </section>
 
       {/* How to choose */}
-      <section className="py-14 sm:py-20 border-t border-fg/15">
-        <div className="container-corporate max-w-3xl">
+      <section className="section-padding border-t border-fg/15">
+        <div className="container-corporate">
           <h2 className={h2}>איך בוחרים אקסלרטור?</h2>
-          <ol className="space-y-6">
-            {CRITERIA.map((c, i) => (
-              <li key={c.title} className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-accent/33 text-mark font-bold flex items-center justify-center tabular-nums">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-fg mb-1">{c.title}</h3>
-                  <p className={body}>{c.text}</p>
-                </div>
+          <ol className="pm-nums max-w-3xl">
+            {CRITERIA.map((c) => (
+              <li key={c.title}>
+                <h3>{c.title}</h3>
+                <p className={body}>{c.text}</p>
               </li>
             ))}
           </ol>
@@ -271,22 +256,16 @@ export default function AcceleratorPage() {
       </section>
 
       {/* What WeCcelerate provides */}
-      <section className="py-14 sm:py-20 border-t border-fg/15">
-        <div className="container-corporate max-w-5xl">
+      <section className="section-padding border-t border-fg/15">
+        <div className="container-corporate">
           <h2 className={h2}>מה כולל הליווי של WeCcelerate?</h2>
           <p className={`${body} max-w-3xl mb-8`}>
             הליווי נבנה לפי השלב שבו המיזם נמצא ולפי מה שחסר לו. אפשר לשלב כמה תחומים או להתחיל באחד.
           </p>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="pm-rows">
             {SERVICES.map((s) => (
               <li key={s.href}>
-                <Link
-                  href={s.href}
-                  className="block h-full rounded-sm border border-fg/15 bg-fg/[0.03] p-5 transition-colors duration-200 hover:border-mark/40 hover:bg-fg/[0.03]"
-                >
-                  <h3 className="text-lg font-semibold text-fg mb-1">{s.name}</h3>
-                  <p className="text-fg/75 leading-relaxed">{s.text}</p>
-                </Link>
+                <Link href={s.href} className="pm-row"><div><h3>{s.name}</h3><p>{s.text}</p></div></Link>
               </li>
             ))}
           </ul>
@@ -294,23 +273,25 @@ export default function AcceleratorPage() {
       </section>
 
       {/* MedTech + location */}
-      <section className="py-14 sm:py-20 border-t border-fg/15">
-        <div className="container-corporate max-w-3xl space-y-12">
-          <div>
-            <h2 className={h2}>מאיץ רפואי: מסלול MedTech עם לאומית</h2>
-            <p className={body}>
-              למיזמים בתחומי הבריאות הדיגיטלית, המכשור הרפואי והדיאגנוסטיקה יש מסלול ייעודי בשיתוף
-              לאומית שירותי בריאות. לאומית מביאה את הצד הקליני, ובו חוות דעת של רופאים מומחים,
-              ו-WeCcelerate מביאה את הליווי העסקי, הרגולטורי והטכנולוגי.{' '}
-              <Link href="/services/medtech-leumit" className={gold}>לפרטים על המסלול</Link>.
-            </p>
-          </div>
-          <div>
-            <h2 className={h2}>איפה WeCcelerate נמצאת?</h2>
-            <p className={body}>
-              המשרדים נמצאים בתל אביב, ברחוב הרכבת 58, ובירושלים. הליווי ניתן ליזמים מכל הארץ.{' '}
-              <Link href="/contact" className={gold}>ליצירת קשר</Link>.
-            </p>
+      <section className="section-padding">
+        <div className="container-corporate">
+          <div className="pm-facts">
+            <div>
+              <h2 className={h2}>מאיץ רפואי: מסלול MedTech עם לאומית</h2>
+              <p>
+                למיזמים בתחומי הבריאות הדיגיטלית, המכשור הרפואי והדיאגנוסטיקה יש מסלול ייעודי בשיתוף
+                לאומית שירותי בריאות. לאומית מביאה את הצד הקליני, ובו חוות דעת של רופאים מומחים,
+                ו-WeCcelerate מביאה את הליווי העסקי, הרגולטורי והטכנולוגי.{' '}
+                <Link href="/services/medtech-leumit" className={gold}>לפרטים על המסלול</Link>.
+              </p>
+            </div>
+            <div>
+              <h2 className={h2}>איפה WeCcelerate נמצאת?</h2>
+              <p>
+                המשרדים נמצאים בתל אביב, ברחוב הרכבת 58, ובירושלים. הליווי ניתן ליזמים מכל הארץ.{' '}
+                <Link href="/contact" className={gold}>ליצירת קשר</Link>.
+              </p>
+            </div>
           </div>
         </div>
       </section>

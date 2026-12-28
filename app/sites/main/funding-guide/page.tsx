@@ -1,7 +1,8 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
-import { GUIDES, getGuideBySlug } from '@/lib/seo/guides-catalog';
+import { getGuideBySlug } from '@/lib/seo/guides-catalog';
 import { LeadFormSection } from '@/components/forms/LeadFormSection';
 
 export const revalidate = 86400;
@@ -142,57 +143,39 @@ export default function FundingGuidePillar() {
  />
 
  <main className="min-h-screen bg-page" id="main-content">
- <div className="mx-auto max-w-5xl px-4 py-12 md:py-16" dir="rtl">
+ <PageHead
+  back={{ href: '/guides', label: 'מדריכים' }}
+  title={<>מדריך גיוס הון לסטארטאפים ומיזמים בישראל</>}
+  sub={<span data-speakable>מדריך מרכזי לכל יזם ישראלי שמתכוון לגייס הון. {linkedGuides.length} מדריכים מקצועיים מבונה מיזמים בישראל — מ-Pre-Seed ועד אקזיט. ליווי מקצועי, רשת משקיעים, יזמים ושותפים אסטרטגיים, וגישה לתהליכים מובנים בכל שלבי הגיוס.</span>}
+/>
+<div className="container-corporate pm-body" dir="rtl">
  {/* Breadcrumb */}
- <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
- <Link href="/" className="hover:text-mark">
- בית
- </Link>
- <span className="mx-2">›</span>
- <span aria-current="page" className="text-fg">
- מדריך גיוס הון
- </span>
- </nav>
-
- {/* Hero */}
- <header className="mb-12">
- <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
- מדריך גיוס הון לסטארטאפים ומיזמים בישראל
- </h1>
- <p
- data-speakable
- className="max-w-3xl text-lg leading-relaxed text-fg/85"
- >
- מדריך מרכזי לכל יזם ישראלי שמתכוון לגייס הון. {linkedGuides.length} מדריכים מקצועיים מבונה מיזמים בישראל — מ-Pre-Seed ועד אקזיט. ליווי מקצועי, רשת משקיעים, יזמים ושותפים אסטרטגיים, וגישה לתהליכים מובנים בכל שלבי הגיוס.
- </p>
-
- {/* Value-prop highlights — what entrepreneurs get */}
+ <div className="mb-14">{/* Value-prop highlights — what entrepreneurs get */}
  <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
- <div className="border border-fg/15 bg-fg/[0.04] p-5">
+ <div className="pm-box">
  <div className="mb-2 text-base font-bold text-fg">חיבור למשקיעים</div>
  <div className="text-sm text-fg/85">
  היכרות עם רשת משקיעים, אנג&apos;לים ושותפים אסטרטגיים — בהתאמה לשלב ולתחום של הסטארטאפ.
  </div>
  </div>
- <div className="border border-fg/15 bg-fg/[0.04] p-5">
+ <div className="pm-box">
  <div className="mb-2 text-base font-bold text-fg">הכנה לפיץ&apos;</div>
  <div className="text-sm text-fg/85">
  ליווי בבניית Pitch Deck, Executive Summary, מודל פיננסי ותרגול שיחות מול משקיעים.
  </div>
  </div>
- <div className="border border-fg/15 bg-fg/[0.04] p-5">
+ <div className="pm-box">
  <div className="mb-2 text-base font-bold text-fg">תהליך מובנה</div>
  <div className="text-sm text-fg/85">
  הכוונה בכל שלבי הגיוס — מקבלת Term Sheet, דרך Due Diligence, ועד סגירת הסבב.
  </div>
  </div>
- </div>
- </header>
+ </div></div>
 
  {/* Quick TOC */}
  <nav
  aria-label="תוכן עניינים"
- className="mb-12 border border-fg/15 bg-fg/[0.04] p-5"
+ className="pm-box mb-12"
  >
  <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/75">
  קפצו לסעיף
@@ -225,7 +208,7 @@ export default function FundingGuidePillar() {
  <Link
  key={slug}
  href={`/guides/${slug}`}
- className="group flex flex-col border border-fg/15 bg-fg/[0.03] p-5 transition hover:border-mark/50 hover:"
+ className="pm-box group flex flex-col transition hover:"
  >
  <h3 className="mb-2 text-lg font-semibold text-fg group-hover:text-mark">
  {g.h1}
@@ -248,7 +231,7 @@ export default function FundingGuidePillar() {
  </div>
 
  {/* Speakable answer block — what Google AI / Perplexity will read */}
- <section className="mt-16 border border-mark/30 bg-accent/22 p-8">
+ <section className="pm-box mt-16">
  <h2 className="mb-3 text-xl font-bold text-fg">איך WeCcelerate מסייעת בגיוס הון</h2>
  <p data-speakable className="text-fg leading-relaxed">
  WeCcelerate, בונה מיזמים בישראל, מציעה למיזמים שני שירותי גיוס: (1) הכנה מקצועית
@@ -256,27 +239,6 @@ export default function FundingGuidePillar() {
  </p>
  </section>
 
- {/* CTA */}
- <section className="mt-12 border border-fg/15 bg-panel p-10 text-center text-fg">
- <h2 className="mb-3 text-2xl font-bold md:text-3xl">מוכנים לגיוס הון?</h2>
- <p className="mb-6 text-lg opacity-90">
- בשיחת הכרות נבחן את שלב המיזם ונחשוב יחד על מסלול הגיוס שמתאים לו.
- </p>
- <div className="flex flex-wrap justify-center gap-3">
- <Link
- href="/contact"
- className="bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink transition hover:opacity-90"
- >
- שיחת הכרות →
- </Link>
- <Link
- href="/services/investor-preparation"
- className="border border-fg/30 px-6 py-3 font-semibold text-fg transition hover:bg-fg/10"
- >
- עוד על השירות
- </Link>
- </div>
- </section>
  </div>
   <LeadFormSection formType="page_cta" service="investors" />
  </main>

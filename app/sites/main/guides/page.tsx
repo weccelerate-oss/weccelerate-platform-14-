@@ -1,6 +1,6 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
 import {
   GUIDES,
@@ -121,73 +121,31 @@ export default async function GuidesHubPage() {
         dir="rtl"
       >
         {/* Hero band */}
-        <section className="relative overflow-hidden border-b border-fg/15 pt-28 pb-14 md:pt-36 md:pb-20">
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'none',
-            }}
-          />
-          <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/65">
-              <Link href="/" className="hover:text-fg/85 transition-colors">בית</Link>
-              <span className="mx-2">›</span>
-              <span aria-current="page" className="text-fg/85">מדריכים</span>
-            </nav>
-
-            <p className="text-mark text-xs font-bold mb-4">
-              מאגר מדריכים · WeCcelerate
-            </p>
-            <h1 className="mb-5 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-              מדריכי סטארטאפ מלאים{' '}
-              <span className="text-mark">
-                של WeCcelerate
-              </span>
-            </h1>
-            <p
-              data-speakable
-              className="max-w-3xl text-base md:text-lg leading-relaxed text-fg/75"
-            >
+        <PageHead
+  back={{ href: '/', label: 'בית' }}
+  title={<>מדריכי סטארטאפ מלאים של WeCcelerate</>}
+  sub={<>
               WeCcelerate היא Venture Builder ישראלי. {GUIDES.length} מדריכים מקצועיים
               מכסים את כל מה שיזם ישראלי צריך לדעת — מרעיון לסטארטאפ, דרך בניית MVP וגיוס משקיעים,
               ועד אישורי FDA ו-CE למוצרים רפואיים. מעודכן ל-2026.
-            </p>
-          </div>
-        </section>
+            </>}
+  speak
+/>
 
-        <div className="container mx-auto px-4 py-12 md:py-16 max-w-6xl">
+        <div className="container-corporate pm-body">
           <div className="space-y-16">
             {grouped.map(({ category, label, guides }) => (
               <section key={category} id={category} className="scroll-mt-24">
-                <div className="mb-8 flex items-end justify-between gap-4 border-b border-fg/15 pb-4">
-                  <div>
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{label.he}</h2>
-                    <p className="mt-2 text-fg/75">{label.description}</p>
-                  </div>
-                  <div className="hidden md:block h-px w-24 self-end bg-gradient-to-l from-accent to-transparent" />
-                </div>
+                <h2>{label.he}</h2>
+                <p className="mt-2 mb-6 text-lg">{label.description}</p>
 
-                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className="pm-rows">
                   {guides.map((g) => (
-                    <Link
-                      key={g.slug}
-                      href={`/guides/${g.slug}`}
-                      className="group flex flex-col rounded-sm border border-fg/15 bg-gradient-to-b from-fg/[0.03] to-transparent p-5 transition-all duration-300 hover:border-mark/40 hover:from-accent/13"
-                    >
-                      <h3 className="mb-2 text-lg font-semibold text-fg group-hover:text-fg transition-colors">
-                        {g.h1}
-                      </h3>
-                      <p className="mb-4 flex-1 text-sm leading-relaxed text-fg/75">
-                        {g.metaDescription}
-                      </p>
-                      <div className="flex items-center justify-between text-xs text-fg/65">
-                        <span className="rounded-full bg-accent/22 border border-mark/30 px-2.5 py-1 font-medium text-mark">
-                          {g.targetKeyword}
-                        </span>
-                        <span>{g.readingTimeMinutes} דק׳ קריאה</span>
-                      </div>
-                    </Link>
+                    <div key={g.slug}>
+                      <Link href={`/guides/${g.slug}`} className="pm-row">
+                        <div><h3>{g.h1}</h3><p>{g.metaDescription}</p><small>{g.targetKeyword}, {g.readingTimeMinutes} דקות קריאה</small></div>
+                      </Link>
+                    </div>
                   ))}
                 </div>
               </section>
@@ -196,68 +154,22 @@ export default async function GuidesHubPage() {
 
           {agentGuides.length > 0 && (
             <section id="new-articles" className="mt-16 scroll-mt-24">
-              <div className="mb-8 flex items-end justify-between gap-4 border-b border-fg/15 pb-4">
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-bold tracking-tight">מאמרים חדשים</h2>
-                  <p className="mt-2 text-fg/75">
+              <h2>מאמרים חדשים</h2>
+                <p className="mt-2 mb-6 text-lg">
                     תוכן מקצועי שמתעדכן באופן שוטף — תשובות לשאלות שיזמים באמת שואלים.
                   </p>
-                </div>
-                <div className="hidden md:block h-px w-24 self-end bg-gradient-to-l from-accent to-transparent" />
-              </div>
 
-              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <div className="pm-rows">
                 {agentGuides.map((g) => (
-                  <Link
-                    key={g.slug}
-                    href={`/guides/${g.slug}`}
-                    className="group flex flex-col rounded-sm border border-fg/15 bg-gradient-to-b from-fg/[0.03] to-transparent p-5 transition-all duration-300 hover:border-mark/40 hover:from-accent/13"
-                  >
-                    <h3 className="mb-2 text-lg font-semibold text-fg group-hover:text-fg transition-colors">
-                      {g.titleHe}
-                    </h3>
-                    <p className="mb-4 flex-1 text-sm leading-relaxed text-fg/75">
-                      {g.metaDescription}
-                    </p>
-                    <div className="flex items-center justify-between text-xs text-fg/65">
-                      <span className="rounded-full bg-accent/22 border border-mark/30 px-2.5 py-1 font-medium text-mark">
-                        {g.category}
-                      </span>
-                      {g.publishedAt && (
-                        <span>{new Date(g.publishedAt).toLocaleDateString('he-IL')}</span>
-                      )}
+                  <div key={g.slug}>
+                      <Link href={`/guides/${g.slug}`} className="pm-row">
+                        <div><h3>{g.titleHe}</h3><p>{g.metaDescription}</p><small>{g.category}{g.publishedAt && `, ${new Date(g.publishedAt).toLocaleDateString('he-IL')}`}</small></div>
+                      </Link>
                     </div>
-                  </Link>
                 ))}
               </div>
             </section>
           )}
-
-          <section className="mt-16 relative overflow-hidden rounded-sm border border-mark/30 bg-gradient-to-br from-accent/18 via-transparent to-accent/12 p-10 text-center">
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  'none',
-              }}
-            />
-            <div className="relative z-10">
-              <p className="text-mark text-xs font-bold mb-3">
-                ליווי אישי
-              </p>
-              <h2 className="mb-3 text-2xl md:text-3xl font-bold">רוצים ליווי אישי?</h2>
-              <p className="mb-6 text-base md:text-lg text-fg/85 max-w-2xl mx-auto">
-                מדריכים מצוינים, אבל ליווי של Venture Builder עוקף שנתיים של טעויות.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent text-ink px-7 py-3.5 text-base font-bold rounded-sm shadow-lg shadow-transparent hover:shadow-xl hover:shadow-transparent transition-all"
-              >
-                שיחת הכרות
-                <ArrowLeft className="w-5 h-5" />
-              </Link>
-            </div>
-          </section>
         </div>
       </main>
     </>

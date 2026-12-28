@@ -5,6 +5,9 @@ import { StickyLeadBar } from '@/components/forms/StickyLeadBar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { UnlessPath } from '@/components/layout/UnlessPath';
 import { SlideInOffer } from '@/components/forms/SlideInOffer';
+import { CtaBand } from '@/components/layout/CtaBand';
+import { display } from '@/app/fonts';
+import './pomo.css';
 import { AccessibilityWidget } from '@/components/ui/AccessibilityWidget';
 
 interface MainSiteLayoutProps {
@@ -13,7 +16,7 @@ interface MainSiteLayoutProps {
 
 export default function MainSiteLayout({ children }: MainSiteLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={`pm ${display.variable} min-h-screen flex flex-col`}>
       {/*
         Organization JSON-LD is emitted ONCE from the root `app/layout.tsx`
         via <GeoSchema /> — see components/seo/GeoSchema.tsx. A duplicate
@@ -36,6 +39,7 @@ export default function MainSiteLayout({ children }: MainSiteLayoutProps) {
       {children}
 
       <UnlessPath prefixes={['/lp']}>
+        <CtaBand />
         <SiteFooter />
       </UnlessPath>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { PageHead } from '@/components/layout/PageHead';
 import { useLanguage } from '@/lib/i18n';
 import { LeadForm } from '@/components/forms/LeadForm';
 
@@ -71,26 +71,18 @@ export default function ComparisonsContent() {
 
   return (
     <main className="min-h-screen bg-page" id="main-content">
-      <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
-          <Link href="/" className="hover:text-mark">{t('comparisons.breadcrumb.home')}</Link>
-          <span className="mx-2">›</span>
-          <span aria-current="page" className="text-fg">{t('comparisons.breadcrumb.current')}</span>
-        </nav>
-
-        <header className="mb-10">
-          <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
-            {t('comparisons.hero.title')}
-          </h1>
-          <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/85">
-            {t('comparisons.hero.intro').replace('{count}', String(COMPETITORS.length))}
-          </p>
-        </header>
+      <PageHead
+  back={{ href: '/', label: t('comparisons.breadcrumb.home') }}
+  title={t('comparisons.hero.title')}
+  sub={<span data-speakable>{t('comparisons.hero.intro').replace('{count}', String(COMPETITORS.length))}</span>}
+/>
+<div className="container-corporate pm-body">
+        
 
         {/* WeCcelerate at a glance */}
-        <section className="mb-12 border-2 border-mark/30 bg-accent/22 p-6 md:p-8">
+        <section className="pm-box mb-12">
           <div className="mb-4 flex items-center gap-3">
-            <span className="rounded-full bg-gradient-to-r from-accent to-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">
+            <span className="text-xl font-bold">
               WeCcelerate
             </span>
             <span className="text-sm text-mark">{t('comparisons.glance.badge')}</span>
@@ -113,7 +105,7 @@ export default function ComparisonsContent() {
             <section
               key={c.id}
               id={c.id}
-              className="scroll-mt-24 border border-fg/15 bg-fg/[0.03] p-6"
+              className="pm-box scroll-mt-24"
             >
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="text-2xl font-bold text-fg">
@@ -133,7 +125,7 @@ export default function ComparisonsContent() {
 
               <p className="mb-5 leading-relaxed text-fg/85">{t(`comparisons.${c.id}.what`)}</p>
 
-              <dl className="mb-5 grid gap-3 border border-fg/15 bg-fg/[0.04] p-4 text-sm md:grid-cols-3">
+              <dl className="mb-5 grid gap-3 md:grid-cols-3">
                 <div>
                   <dt className="text-xs font-semibold uppercase text-fg/75">{t('comparisons.card.equity')}</dt>
                   <dd className="mt-0.5 text-fg">{t(`comparisons.${c.id}.equity`)}</dd>
@@ -151,13 +143,13 @@ export default function ComparisonsContent() {
               </dl>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="border border-fg/15 p-4">
+                <div className="pm-box">
                   <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-fg/85">
                     {t('comparisons.card.theirStrength')}
                   </h3>
                   <p className="text-sm text-fg/85">{t(`comparisons.${c.id}.strength`)}</p>
                 </div>
-                <div className="border border-mark/30 bg-accent/22 p-4">
+                <div className="pm-box">
                   <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-mark">
                     {t('comparisons.card.weccelerateStrength')}
                   </h3>
@@ -169,7 +161,7 @@ export default function ComparisonsContent() {
         </div>
 
         {/* Decision helper */}
-        <section className="mt-16 border border-fg/15 bg-panel p-8 text-fg">
+        <section className="pm-box mt-16 text-fg">
           <h2 className="mb-4 text-2xl font-bold">{t('comparisons.decision.title')}</h2>
           <ul className="space-y-3 text-fg/85">
             <li>
@@ -190,8 +182,8 @@ export default function ComparisonsContent() {
           </ul>
         </section>
 
-        <section id="lead-form" className="mt-12 bg-panel p-6 md:p-10 scroll-mt-24">
-          <div className="mx-auto max-w-xl">
+        <section id="lead-form" className="pm-panel gold mt-12 scroll-mt-24">
+          <div className="pm-lead-form mx-auto max-w-xl">
             <LeadForm
               formType="comparison"
               service="business-consulting"

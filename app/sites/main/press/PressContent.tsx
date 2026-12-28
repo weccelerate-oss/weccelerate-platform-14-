@@ -8,7 +8,7 @@
  * and outlet names remain data from lib/seo/press-catalog.ts.
  */
 
-import Link from 'next/link';
+import { PageHead } from '@/components/layout/PageHead';
 import Image from 'next/image';
 import { Mail } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
@@ -48,43 +48,16 @@ export default function PressContent() {
       id="main-content"
     >
       {/* Hero band */}
-      <section className="relative overflow-hidden border-b border-fg/15 pt-28 pb-14 md:pt-36 md:pb-20">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'none',
-          }}
-        />
-        <div className="container mx-auto px-4 relative z-10 max-w-4xl">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/65">
-            <Link href="/" className="hover:text-fg/85 transition-colors">
-              {t('press.breadcrumb.home')}
-            </Link>
-            <span className="mx-2">›</span>
-            <span aria-current="page" className="text-fg/85">
-              {t('press.breadcrumb.current')}
-            </span>
-          </nav>
+      <PageHead
+  back={{ href: '/', label: t('press.breadcrumb.home') }}
+  title={<>WeCcelerate {t('press.hero.titleSuffix')}</>}
+  sub={t('press.hero.lead')}
+  speak
+/>
 
-          <p className="text-mark text-xs font-bold mb-4">
-            {t('press.hero.eyebrow')}
-          </p>
-          <h1 className="mb-5 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-            <span className="text-mark">
-              WeCcelerate
-            </span>{' '}
-            {t('press.hero.titleSuffix')}
-          </h1>
-          <p data-speakable className="max-w-3xl text-base md:text-lg leading-relaxed text-fg/75">
-            {t('press.hero.lead')}
-          </p>
-        </div>
-      </section>
-
-      <div className="container mx-auto px-4 py-12 md:py-16 max-w-4xl">
+      <div className="container-corporate py-12 md:py-16">
         {!hasPress && (
-          <div className="rounded-sm border border-fg/15 bg-fg/[0.03] p-8 text-center">
+          <div className="pm-box text-center">
             <p className="text-base md:text-lg text-fg/85">{t('press.empty')}</p>
           </div>
         )}
@@ -96,7 +69,6 @@ export default function PressContent() {
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
                   {t(`press.category.${category}`)}
                 </h2>
-                <div className="hidden md:block h-px w-20 self-end bg-gradient-to-l from-accent to-transparent" />
               </div>
               <ul className="space-y-4">
                 {items.map((mention) => {
@@ -111,7 +83,7 @@ export default function PressContent() {
                     year: 'numeric',
                   });
                   const content = (
-                    <article className="rounded-sm border border-fg/15 bg-fg/[0.03] p-5 transition-all hover:border-mark/30 hover:bg-accent/12 md:flex md:items-start md:gap-5">
+                    <article className="pm-box transition-all md:flex md:items-start md:gap-5">
                       {mention.image && (
                         <div className="relative mb-4 aspect-[900/520] w-full flex-shrink-0 overflow-hidden rounded-sm border border-fg/15 bg-white md:mb-0 md:w-64">
                           <Image
@@ -160,20 +132,10 @@ export default function PressContent() {
           ))}
         </div>
 
-        <section className="mt-16 relative overflow-hidden rounded-sm border border-mark/30 bg-gradient-to-br from-accent/18 via-transparent to-accent/12 p-10 text-center">
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'none',
-            }}
-          />
+        <section className="pm-box mt-16 relative overflow-hidden text-center">
           <div className="relative z-10">
-            <p className="text-mark text-xs font-bold mb-3">
-              {t('press.cta.eyebrow')}
-            </p>
-            <h2 className="mb-3 text-2xl md:text-3xl font-bold">{t('press.cta.title')}</h2>
-            <p className="mb-6 text-base md:text-lg text-fg/85 max-w-2xl mx-auto">
+<h2 className="mb-3 text-2xl md:text-3xl font-bold">{t('press.cta.title')}</h2>
+            <p className="mb-6 text-base md:text-lg text-fg/85 max-w-2xl">
               {t('press.cta.text')}
             </p>
             <a

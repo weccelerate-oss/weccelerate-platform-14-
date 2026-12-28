@@ -210,8 +210,8 @@ const enCore: Record<string, string> = {
   'about.hero.tag': 'Our Story',
   'about.hero.title1': 'Our',
   'about.hero.title2': 'Story',
-  'about.hero.subtitle': 'is not just another accelerator. We are partners on the journey, building technology and medical ventures from the ground up to global success.',
-  'about.hero.description': 'We bridge the gap between a brilliant idea and a market-ready product — through capital, technology, and strategic execution. With an end-to-end suite including business consulting, product development, intellectual property, and fundraising, we accompany entrepreneurs at every step of the way.',
+  'about.hero.subtitle': 'builds startups together with their founders: one team that works with you from the start, from testing the idea to meeting investors.',
+  'about.hero.description': 'We work with founders on the business plan, the product, marketing, intellectual property and preparation for fundraising.',
   // Founders
   'about.founders.tag': 'Partners & Founders',
   'about.founders.title': 'Partners & Founders',

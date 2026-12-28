@@ -5,9 +5,8 @@
  * All UI text uses useLanguage() / t() for i18n.
  */
 
+import { PageHead } from '@/components/layout/PageHead';
 import { Suspense } from 'react';
-import Link from 'next/link';
-import { Phone, Mail, MapPin, MessageCircle, Clock } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { ContactForm } from './ContactForm';
 import { NavigationButtons, LocationMap } from '@/components/ui/NavigationButtons';
@@ -20,134 +19,65 @@ export default function ContactContent() {
   return (
     <main id="main-content">
       {/* Hero */}
-      <section className="relative bg-page pt-14 pb-12 md:pt-20 md:pb-14">
-        <div className="container-corporate">
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-sm text-fg/65">
-              <li>
-                <Link href="/" className="hover:text-fg transition-colors">
-                  {t('contact.breadcrumb.home')}
-                </Link>
-              </li>
-              <li>
-                <span className="mx-2">/</span>
-              </li>
-              <li className="text-mark">
-                {t('contact.breadcrumb.current')}
-              </li>
-            </ol>
-          </nav>
+      <PageHead
+  back={{ href: '/', label: t('contact.breadcrumb.home') }}
+  title={<>{t('contact.hero.title1')} <br />{t('contact.hero.title2')}</>}
+  sub={t('contact.hero.text')}
+  speak
+/>
 
-          <h1 data-speakable className="heading-display text-fg mb-6">
-            {t('contact.hero.title1')}
-            <br />
-            <span className="text-mark">
-              {t('contact.hero.title2')}
-            </span>
-          </h1>
-          <p data-speakable className="text-xl text-fg/75 max-w-2xl leading-relaxed">
-            {t('contact.hero.text')}
-          </p>
-        </div>
-      </section>
-
-      {/* Contact Content — form first (it is the point of the page), one
-          details card beside it. Redesigned 2026-12-01: the old layout had
-          seven separate boxes and read as cluttered. */}
-      <section className="pb-20 md:pb-28 bg-page">
-        <div className="container-corporate">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Contact Form */}
-            <div className="lg:col-span-7 rounded-sm border border-fg/15 bg-fg/[0.03] p-6 md:p-10">
-              <h2 className="text-2xl font-bold text-fg">{t('lead.offer.title')}</h2>
-              <p className="text-fg/75 mt-2 mb-8 leading-relaxed">{t('lead.offer.sub')}</p>
-              <Suspense fallback={<div className="py-12 text-center text-fg/65">{t('contact.form.loading')}</div>}>
-                <ContactForm />
-              </Suspense>
-            </div>
-
-            {/* Contact details */}
-            <aside className="lg:col-span-5 space-y-6">
-              <div className="rounded-sm border border-fg/15 bg-fg/[0.03] p-6 md:p-8">
-                <h2 className="text-lg font-semibold text-fg mb-6">{t('contact.details.title')}</h2>
-                <ul className="divide-y divide-fg/15">
-                  <li className="pb-5">
-                    <TrackedLink
-                      trackAction="click.phone"
-                      trackMeta={{ location: 'contact-page' }}
-                      href="tel:+972555647538"
-                      className="flex items-center gap-4 group"
-                    >
-                      <span className="w-11 h-11 rounded-sm bg-fg/[0.04] group-hover:bg-accent flex items-center justify-center flex-shrink-0 transition-colors">
-                        <Phone className="w-5 h-5 text-fg/75 group-hover:text-ink transition-colors" aria-hidden="true" />
-                      </span>
-                      <span>
-                        <span className="block text-sm text-fg/65">{t('contact.info.phone')}</span>
-                        <span className="block font-medium text-fg" dir="ltr">055-564-7538</span>
-                      </span>
-                    </TrackedLink>
-                  </li>
-                  <li className="py-5">
-                    <button
-                      type="button"
-                      onClick={() => openWhatsAppGate({ location: 'contact-page' })}
-                      className="flex items-center gap-4 group text-start"
-                    >
-                      <span className="w-11 h-11 rounded-sm bg-emerald-500/10 group-hover:bg-emerald-500 flex items-center justify-center flex-shrink-0 transition-colors">
-                        <MessageCircle className="w-5 h-5 text-good group-hover:text-fg transition-colors" aria-hidden="true" />
-                      </span>
-                      <span>
-                        <span className="block text-sm text-fg/65">WhatsApp</span>
-                        <span className="block font-medium text-good">{t('contact.details.whatsapp')}</span>
-                      </span>
-                    </button>
-                  </li>
-                  <li className="py-5">
-                    <TrackedLink
-                      trackAction="click.email"
-                      trackMeta={{ location: 'contact-page' }}
-                      href="mailto:info@weccelerate.co.il"
-                      className="flex items-center gap-4 group"
-                    >
-                      <span className="w-11 h-11 rounded-sm bg-fg/[0.04] group-hover:bg-accent flex items-center justify-center flex-shrink-0 transition-colors">
-                        <Mail className="w-5 h-5 text-fg/75 group-hover:text-ink transition-colors" aria-hidden="true" />
-                      </span>
-                      <span>
-                        <span className="block text-sm text-fg/65">{t('contact.info.email')}</span>
-                        <span className="block font-medium text-fg">info@weccelerate.co.il</span>
-                      </span>
-                    </TrackedLink>
-                  </li>
-                  <li className="py-5">
-                    <div className="flex items-start gap-4">
-                      <span className="w-11 h-11 rounded-sm bg-fg/[0.04] flex items-center justify-center flex-shrink-0">
-                        <MapPin className="w-5 h-5 text-fg/75" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-sm text-fg/65">{t('contact.details.office')}</p>
-                        <p className="font-medium text-fg mb-3">{t('contact.info.addressValue')}</p>
-                        <NavigationButtons variant="dark" size="md" />
-                      </div>
-                    </div>
-                  </li>
-                  <li className="pt-5">
-                    <div className="flex items-start gap-4">
-                      <span className="w-11 h-11 rounded-sm bg-fg/[0.04] flex items-center justify-center flex-shrink-0">
-                        <Clock className="w-5 h-5 text-fg/75" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-sm text-fg/65">{t('contact.hours.title')}</p>
-                        <p className="font-medium text-fg">{t('contact.hours.weekdays')}</p>
-                        <p className="text-sm text-fg/65">{t('contact.hours.weekend')}</p>
-                      </div>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <LocationMap variant="dark" height="220px" className="rounded-sm" />
-            </aside>
+      {/* Form first: it is the point of the page. */}
+      <section className="pm-body">
+        <div className="container-corporate grid gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-24 items-start">
+          <div>
+            <h2>{t('lead.offer.title')}</h2>
+            <p className="mt-3 mb-8 text-lg">{t('lead.offer.sub')}</p>
+            <Suspense fallback={<div className="py-12">{t('contact.form.loading')}</div>}>
+              <ContactForm />
+            </Suspense>
           </div>
+
+          <aside>
+            <h2 className="mb-6">{t('contact.details.title')}</h2>
+            <dl className="pm-facts one">
+              <div>
+                <dt>{t('contact.info.phone')}</dt>
+                <dd>
+                  <TrackedLink trackAction="click.phone" trackMeta={{ location: 'contact-page' }} href="tel:+972555647538" className="pm-link">
+                    <span dir="ltr">055-564-7538</span>
+                  </TrackedLink>
+                </dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>
+                  <button type="button" onClick={() => openWhatsAppGate({ location: 'contact-page' })} className="pm-link">
+                    {t('contact.details.whatsapp')}
+                  </button>
+                </dd>
+              </div>
+              <div>
+                <dt>{t('contact.info.email')}</dt>
+                <dd>
+                  <TrackedLink trackAction="click.email" trackMeta={{ location: 'contact-page' }} href="mailto:info@weccelerate.co.il" className="pm-link">
+                    info@weccelerate.co.il
+                  </TrackedLink>
+                </dd>
+              </div>
+              <div>
+                <dt>{t('contact.details.office')}</dt>
+                <dd>
+                  <p className="mb-3">{t('contact.info.addressValue')}</p>
+                  <NavigationButtons variant="dark" size="md" />
+                </dd>
+              </div>
+              <div>
+                <dt>{t('contact.hours.title')}</dt>
+                <dd>{t('contact.hours.weekdays')}<br />{t('contact.hours.weekend')}</dd>
+              </div>
+            </dl>
+            <LocationMap variant="dark" height="240px" className="mt-2 rounded-[18px]" />
+          </aside>
         </div>
       </section>
     </main>

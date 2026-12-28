@@ -280,9 +280,9 @@ export const productJourneys: ProductJourney[] = [
         labelEn: 'Regulation and funding',
         title: 'ייעוץ רגולטורי וסבבי גיוס',
         titleEn: 'Regulatory consulting and funding rounds',
-        text: 'ייעוץ רגולטורי עם ד״ר סוזן אלפרט מה-FDA, ובזכות החומרים העסקיים היזמיות סגרו סבב של 1M$ והכניסו מנכ״ל שבתפקידו הקודם ניהל חברה בנאסד״ק — עד גיוסים של מעל 5M$ והכנה לשוק הבינלאומי.',
+        text: 'ייעוץ רגולטורי עם ד״ר סוזן אלפרט מה-FDA, ובזכות החומרים העסקיים היזמיות סגרו סבב גיוס והכניסו מנכ״ל שבתפקידו הקודם ניהל חברה בנאסד״ק והתכוננו לשוק הבינלאומי.',
         textEn:
-          'Regulatory consulting with Dr. Susan Alpert (ex-FDA), and on the strength of the business materials the founders closed a $1M round and brought in a CEO who previously ran a Nasdaq-listed company — reaching over $5M raised and preparation for international markets.',
+          'Regulatory consulting with Dr. Susan Alpert (ex-FDA), and on the strength of the business materials the founders closed a funding round and brought in a CEO who previously ran a Nasdaq-listed company and prepared for international markets.',
         image:
           'https://cdn.prod.website-files.com/623e41e1f88efb16cda26216/6408562da0d6de4156d594f2_OL7A4832_1-01.jpg',
         credit: 'צילום: מתוך Calcalist360',

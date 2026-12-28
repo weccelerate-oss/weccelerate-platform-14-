@@ -25,13 +25,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Send,
-  User,
-  Mail,
-  Phone,
-  Building2,
-  MessageSquare,
-  Briefcase,
-} from 'lucide-react';
+            } from 'lucide-react';
 
 // =============================================================================
 // VALIDATION SCHEMA (dynamic — needs t() at runtime)
@@ -90,7 +84,6 @@ interface FormFieldProps {
   type?: string;
   required?: boolean;
   error?: string;
-  icon?: React.ComponentType<{ className?: string }>;
   children?: React.ReactNode;
 }
 
@@ -99,7 +92,6 @@ function FormField({
   label,
   required = false,
   error,
-  icon: Icon,
   children,
 }: FormFieldProps) {
   return (
@@ -109,11 +101,6 @@ function FormField({
         {required && <span className="text-bad mr-1">*</span>}
       </label>
       <div className="relative">
-        {Icon && (
-          <div className="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none">
-            <Icon className="w-5 h-5 text-fg/65" />
-          </div>
-        )}
         {children}
       </div>
       {error && (
@@ -230,7 +217,6 @@ export function ContactForm() {
     { value: 'scale', label: t('contact.form.stage.scale') },
   ];
 
-  const isRtl = dir === 'rtl';
   const busy = isPending || redirecting;
 
   return (
@@ -271,7 +257,6 @@ export function ContactForm() {
         label={t('contact.form.name')}
         required
         error={getFieldError('name')}
-        icon={User}
       >
         <input
           type="text"
@@ -285,7 +270,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('name') ? 'true' : undefined}
           aria-describedby={getFieldError('name') ? 'name-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            w-full border text-fg placeholder-fg/65
             focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
             disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('name') ? 'border-red-500' : 'border-fg/15'}
@@ -301,7 +286,6 @@ export function ContactForm() {
         label={t('contact.form.email')}
         required
         error={getFieldError('email')}
-        icon={Mail}
       >
         <input
           type="email"
@@ -315,7 +299,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('email') ? 'true' : undefined}
           aria-describedby={getFieldError('email') ? 'email-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            w-full border text-fg placeholder-fg/65
             focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
             disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('email') ? 'border-red-500' : 'border-fg/15'}
@@ -331,7 +315,6 @@ export function ContactForm() {
         label={t('contact.form.phone')}
         required
         error={getFieldError('phone')}
-        icon={Phone}
       >
         <input
           type="tel"
@@ -345,7 +328,7 @@ export function ContactForm() {
           aria-invalid={getFieldError('phone') ? 'true' : undefined}
           aria-describedby={getFieldError('phone') ? 'phone-error' : undefined}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            w-full border text-fg placeholder-fg/65
             focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
             disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('phone') ? 'border-red-500' : 'border-fg/15'}
@@ -362,7 +345,6 @@ export function ContactForm() {
         id="company"
         label={t('contact.form.company')}
         error={getFieldError('company')}
-        icon={Building2}
       >
         <input
           type="text"
@@ -373,7 +355,7 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65
+            w-full border text-fg placeholder-fg/65
             focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
             disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('company') ? 'border-red-500' : 'border-fg/15'}
@@ -387,7 +369,6 @@ export function ContactForm() {
         id="stage"
         label={t('contact.form.stage')}
         error={getFieldError('stage')}
-        icon={Briefcase}
       >
         <select
           id="stage"
@@ -422,7 +403,6 @@ export function ContactForm() {
         id="message"
         label={t('contact.form.message')}
         error={getFieldError('message')}
-        icon={MessageSquare}
       >
         <textarea
           id="message"
@@ -432,7 +412,7 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={busy}
           className={`
-            w-full ${isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'} py-3 bg-fg/[0.04] border text-fg placeholder-fg/65 resize-none
+            w-full border text-fg placeholder-fg/65 resize-none
             focus:outline-none focus:ring-2 focus:ring-mark/50 focus:border-transparent
             disabled:bg-fg/[0.03] disabled:opacity-50 disabled:cursor-not-allowed
             ${getFieldError('message') ? 'border-red-500' : 'border-fg/15'}

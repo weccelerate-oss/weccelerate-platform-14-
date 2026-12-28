@@ -16,7 +16,7 @@ export function GuideFigure({ figure }: { figure: GuideFigureData }) {
           className="w-full h-auto rounded-sm border border-fg/15 bg-white"
         />
       </a>
-      <figcaption className="mt-2 text-sm text-fg/75">
+      <figcaption className="mt-2 text-[15px] text-[#555]">
         {figure.caption}
         {figure.credit && (
           <>
@@ -26,7 +26,7 @@ export function GuideFigure({ figure }: { figure: GuideFigureData }) {
                 href={figure.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-fg"
+                className="underline underline-offset-4"
               >
                 {figure.credit}
               </a>

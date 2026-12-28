@@ -5,6 +5,7 @@
  * guides grouped by category, with hreflang link back to the Hebrew hub.
  */
 
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -89,27 +90,15 @@ export default function GuidesHubPageEn() {
         id="main-content"
         dir="ltr"
       >
-        <div className="mx-auto max-w-4xl px-4 py-12 md:py-16" lang="en">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/65">
-            <Link href="/" className="hover:text-fg/85 transition-colors">
-              Home
-            </Link>
-            <span className="mx-2">›</span>
-            <span aria-current="page" className="text-fg/85">
-              Guides
-            </span>
-          </nav>
-
-          <header className="mb-10">
-            <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
-              WeCcelerate Startup Guides
-            </h1>
-            <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/75">
-              {GUIDES_EN.length} in-depth guides for founders building startups in Israel —
+        <PageHead
+  back={{ href: '/', label: 'Home' }}
+  title={<>WeCcelerate Startup Guides</>}
+  sub={<span data-speakable>{GUIDES_EN.length} in-depth guides for founders building startups in Israel —
               MedTech regulation, Helsinki Committee, FDA 510(k), fundraising, and the
-              Venture Builder model. Written by the WeCcelerate team, updated for 2026.
-            </p>
-          </header>
+              Venture Builder model. Written by the WeCcelerate team, updated for 2026.</span>}
+/>
+<div className="container-corporate pm-body" lang="en">
+          
 
           <div className="space-y-12">
             {categories.map(({ category, label, guides }) => (
@@ -121,7 +110,7 @@ export default function GuidesHubPageEn() {
                     <li key={g.slug}>
                       <Link
                         href={`/en/guides/${g.slug}`}
-                        className="group block rounded-sm border border-fg/15 bg-gradient-to-b from-fg/[0.03] to-transparent p-5 transition-all duration-300 hover:border-mark/40 hover:from-accent/13"
+                        className="pm-box group block transition-all duration-300"
                       >
                         <div className="mb-2 text-xs text-fg/65">
                           {g.readingTimeMinutes} min read · Updated {g.lastUpdated}
@@ -135,37 +124,6 @@ export default function GuidesHubPageEn() {
               </section>
             ))}
           </div>
-
-          <section className="mt-16 relative overflow-hidden rounded-sm border border-mark/30 bg-gradient-to-br from-accent/18 via-transparent to-accent/12 p-8 text-center">
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  'none',
-              }}
-            />
-            <div className="relative z-10">
-              <h2 className="mb-3 text-2xl font-bold text-fg">Looking for something specific?</h2>
-              <p className="mb-6 text-fg/85">
-                The Hebrew catalog has 24 guides. If you read Hebrew, start there.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Link
-                  href="/guides"
-                  hrefLang="he"
-                  className="rounded-sm bg-gradient-to-r from-accent to-accent px-6 py-3 font-bold text-ink shadow-lg shadow-transparent transition-all hover:shadow-xl hover:shadow-transparent"
-                >
-                  Hebrew Catalog (24 guides) →
-                </Link>
-                <Link
-                  href="/contact"
-                  className="rounded-sm border border-fg/30 px-6 py-3 font-semibold text-fg transition-all hover:border-fg/40 hover:bg-fg/[0.03]"
-                >
-                  Get in touch
-                </Link>
-              </div>
-            </div>
-          </section>
         </div>
       </main>
     </>

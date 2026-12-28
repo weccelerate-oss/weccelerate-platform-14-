@@ -40,7 +40,7 @@ function BentoCard({ step, index }: { step: StepData; index: number }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 transition-all duration-500" />
       <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
         <div className="absolute top-5 right-5 sm:top-6 sm:right-6">
-          <div className="w-10 h-10 rounded-sm bg-accent/33 border border-mark/30 backdrop-blur-sm flex items-center justify-center group-hover:bg-accent/55 transition-colors duration-500">
+          <div className="pm-card w-10 h-10 flex items-center justify-center transition-colors duration-500">
             <span className="text-mark font-bold text-sm">{step.id}</span>
           </div>
         </div>
@@ -53,7 +53,6 @@ function BentoCard({ step, index }: { step: StepData; index: number }) {
             ))}
           </div>
         )}
-        <div className="absolute bottom-0 left-6 right-6 sm:left-8 sm:right-8 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
     </motion.div>
   );
@@ -77,9 +76,9 @@ export default function StickyScroll() {
   }));
 
   return (
-    <section className="relative py-20 sm:py-28 overflow-hidden">
+    <section className="section-padding relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-panel to-page" />
-      <div className="container-corporate relative z-10 mb-12 sm:mb-16 text-center">
+      <div className="container-corporate relative z-10 mb-12 sm:mb-16">
         <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-block text-mark text-sm font-bold mb-4">{t('service.digital.timeline.tag')}</motion.span>
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight">{t('service.digital.timeline.heading')}</motion.h2>
       </div>

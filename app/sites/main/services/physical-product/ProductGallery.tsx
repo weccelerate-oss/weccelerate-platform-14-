@@ -53,12 +53,12 @@ export default function ProductGallery() {
   const isHe = lang === 'he';
 
   return (
-    <section className="relative py-20 sm:py-28 overflow-hidden">
+    <section className="section-padding relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-panel to-page" />
 
       <div className="container-corporate relative z-10">
         {/* Heading */}
-        <div className="text-center mb-12 sm:mb-16">
+        <div className="mb-12 sm:mb-16">
           <span className="inline-flex items-center gap-2 font-mono text-mark text-xs mb-4">
             <Boxes className="w-3.5 h-3.5" />
             IN_PRODUCTION
@@ -66,7 +66,7 @@ export default function ProductGallery() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-fg tracking-tight mb-4">
             {isHe ? 'מוצרים נוספים בתהליך פיתוח' : 'More Products in Development'}
           </h2>
-          <p className="text-lg text-fg/65 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-fg/65 max-w-2xl leading-relaxed">
             {isHe
               ? 'לאחר איתור מפעלים — מוצרים חדשניים בדרך לשוק.'
               : 'After factory sourcing — innovative products on their way to market.'}
@@ -82,7 +82,7 @@ export default function ProductGallery() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.4, delay: Math.min(index, 11) * 0.04 }}
-              className="group relative aspect-square overflow-hidden rounded-sm border border-fg/15 bg-fg/[0.03]"
+              className="pm-card group relative aspect-square overflow-hidden"
             >
               <Image
                 src={product.image}
@@ -112,7 +112,7 @@ export default function ProductGallery() {
             {conferences.map((conference) => (
               <div
                 key={conference.videoId}
-                className="overflow-hidden rounded-sm border border-fg/15 bg-fg/[0.03] p-4 sm:p-5"
+                className="pm-box overflow-hidden"
               >
                 <CaseVideo
                   videoId={conference.videoId}

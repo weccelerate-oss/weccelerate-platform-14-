@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { PageHead } from '@/components/layout/PageHead';
 import { useLanguage } from '@/lib/i18n';
 import { PrivacyBody } from './privacy-content';
 
@@ -14,53 +14,12 @@ export function PrivacyContent() {
   return (
     <main id="main-content" dir={dir}>
       {/* Hero Section */}
-      <section
-        className="relative py-20 md:py-28 bg-page"
-        aria-labelledby="privacy-hero-heading"
-      >
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-l from-page via-page/95 to-panel/90" />
-
-        {/* Gold accent line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
-
-        {/* Content */}
-        <div className="relative z-10 container-corporate w-full">
-          <div className="max-w-3xl">
-            {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-sm text-fg/65">
-                <li>
-                  <Link href="/" className="hover:text-fg transition-colors">
-                    {t('terms.breadcrumb.home')}
-                  </Link>
-                </li>
-                <li><span className="mx-2">/</span></li>
-                <li className="text-mark">
-                  {dir === 'rtl' ? 'מדיניות פרטיות' : 'Privacy Policy'}
-                </li>
-              </ol>
-            </nav>
-
-            <h1
-              id="privacy-hero-heading"
-              className="heading-display text-fg mb-6"
-            >
-              {dir === 'rtl' ? 'מדיניות' : 'Privacy'}
-              <br />
-              <span className="text-mark">
-                {dir === 'rtl' ? 'פרטיות' : 'Policy'}
-              </span>
-            </h1>
-
-            <p className="text-lg text-fg/75 leading-relaxed max-w-2xl">
-              {dir === 'rtl'
-                ? 'עדכון אחרון: פברואר 2026'
-                : 'Last Updated: February 2026'}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHead
+  back={{ href: '/', label: t('terms.breadcrumb.home') }}
+  title={dir === 'rtl' ? 'מדיניות פרטיות' : 'Privacy Policy'}
+  titleId="privacy-hero-heading"
+  meta={dir === 'rtl' ? 'עדכון אחרון: פברואר 2026' : 'Last Updated: February 2026'}
+/>
 
       {/* Privacy Content */}
       <section className="section-padding bg-page">

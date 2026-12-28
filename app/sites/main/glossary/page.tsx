@@ -1,3 +1,4 @@
+import { PageHead } from '@/components/layout/PageHead';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { constructMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -550,25 +551,17 @@ export default function GlossaryPage() {
  />
 
  <main className="min-h-screen bg-page" id="main-content">
- <div className="mx-auto max-w-5xl px-4 py-12 md:py-16" dir="rtl">
- <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg/75">
- <Link href="/" className="hover:text-mark">בית</Link>
- <span className="mx-2">›</span>
- <span aria-current="page" className="text-fg">מילון יזמות</span>
- </nav>
-
- <header className="mb-10">
- <h1 className="mb-4 text-3xl font-bold text-fg md:text-5xl">
- מילון יזמות וסטארטאפים
- </h1>
- <p data-speakable className="max-w-3xl text-lg leading-relaxed text-fg/85">
- מילון מקיף של {TERMS.length} מונחים מרכזיים בעולם היזמות והסטארטאפים בישראל.
+ <PageHead
+  back={{ href: '/', label: 'בית' }}
+  title={<>מילון יזמות וסטארטאפים</>}
+  sub={<span data-speakable>מילון מקיף של {TERMS.length} מונחים מרכזיים בעולם היזמות והסטארטאפים בישראל.
  כל מונח מוגדר בעברית עם תרגום לאנגלית והקשר לעולם הישראלי. WeCcelerate, בונה מיזמים בישראל, ריכזה את המונחים הקריטיים שכל יזם ישראלי צריך להכיר —
- מ-MVP ועד אקזיט, מ-SAFE עד ועדת הלסינקי.
- </p>
- </header>
+ מ-MVP ועד אקזיט, מ-SAFE עד ועדת הלסינקי.</span>}
+/>
+<div className="container-corporate pm-body" dir="rtl">
+ 
 
- <nav aria-label="קטגוריות" className="mb-12 border border-fg/15 bg-fg/[0.04] p-5">
+ <nav aria-label="קטגוריות" className="pm-box mb-12">
  <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg/75">
  קטגוריות
  </h2>
@@ -600,7 +593,7 @@ export default function GlossaryPage() {
  <div
  key={term.id}
  id={term.id}
- className="scroll-mt-24 border border-fg/15 bg-fg/[0.03] p-5"
+ className="pm-box scroll-mt-24"
  >
  <dt className="mb-2 flex flex-wrap items-baseline gap-2">
  <span className="text-xl font-bold text-fg">{term.hebrew}</span>
@@ -621,19 +614,6 @@ export default function GlossaryPage() {
  </section>
  ))}
  </div>
-
- <section className="mt-16 border border-fg/15 bg-panel p-8 text-center text-fg">
- <h2 className="mb-3 text-2xl font-bold">חסר מונח?</h2>
- <p className="mb-6 text-fg/75">
- נשמח להוסיף — שלחו הצעה ל-info@weccelerate.co.il.
- </p>
- <Link
- href="/contact"
- className="inline-block bg-fg/[0.03] px-6 py-3 font-semibold text-fg transition hover:bg-fg/[0.06]"
- >
- יצירת קשר →
- </Link>
- </section>
  </div>
  </main>
  </>

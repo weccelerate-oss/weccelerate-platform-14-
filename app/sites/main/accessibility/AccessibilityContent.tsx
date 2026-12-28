@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { PageHead } from '@/components/layout/PageHead';
 import { useLanguage } from '@/lib/i18n';
 import {
   Accessibility,
@@ -52,52 +52,12 @@ export function AccessibilityContent() {
   return (
     <main id="main-content" dir={dir}>
       {/* Hero Section */}
-      <section
-        className="relative py-20 md:py-28 bg-page"
-        aria-labelledby="a11y-hero-heading"
-      >
-        <div className="absolute inset-0 bg-gradient-to-l from-page via-page/95 to-panel/90" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-fg/15 to-transparent" />
-
-        <div className="relative z-10 container-corporate w-full">
-          <div className="max-w-3xl">
-            {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-sm text-fg/65">
-                <li>
-                  <Link
-                    href="/"
-                    className="hover:text-fg transition-colors"
-                  >
-                    {t('accessibility.breadcrumb.home')}
-                  </Link>
-                </li>
-                <li>
-                  <span className="mx-2">/</span>
-                </li>
-                <li className="text-mark">
-                  {t('accessibility.breadcrumb.current')}
-                </li>
-              </ol>
-            </nav>
-
-            <h1
-              id="a11y-hero-heading"
-              className="heading-display text-fg mb-6"
-            >
-              {t('accessibility.hero.title1')}
-              <br />
-              <span className="text-mark">
-                {t('accessibility.hero.title2')}
-              </span>
-            </h1>
-
-            <p className="text-lg text-fg/75 leading-relaxed max-w-2xl">
-              {t('accessibility.hero.updated')}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHead
+  back={{ href: '/', label: t('accessibility.breadcrumb.home') }}
+  title={<>{t('accessibility.hero.title1')} {t('accessibility.hero.title2')}</>}
+  titleId="a11y-hero-heading"
+  meta={t('accessibility.hero.updated')}
+/>
 
       {/* Content */}
       <section className="section-padding bg-page">
@@ -181,7 +141,7 @@ export function AccessibilityContent() {
             </div>
 
             {/* Contact */}
-            <div className="bg-fg/[0.03] border border-fg/15 rounded-sm p-8">
+            <div className="pm-box">
               <h2 className="text-2xl font-bold text-fg mb-4">
                 {t('accessibility.contact.title')}
               </h2>

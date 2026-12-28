@@ -186,11 +186,11 @@ export const caseStudies: CaseStudy[] = [
     descriptionEn:
       'A physician-led medical venture that needed FDA-grade regulatory groundwork and investor-ready business materials ahead of its funding rounds.',
     process:
-      'ליווי בהעמקת התוכנית העסקית מהסבב הראשון, ייעוץ רגולטורי עם ד״ר סוזן אלפרט מה-FDA והערכת שווי. בזכות החומרים העסקיים היזמיות סיימו סבב גיוס נוסף והכניסו מנכ״ל שבתפקידו הקודם ניהל חברה בנאסד״ק — עד לגיוסים של מעל 5M$ והכנה לשוק הבינלאומי.',
+      'ליווי בהעמקת התוכנית העסקית מהסבב הראשון, ייעוץ רגולטורי עם ד״ר סוזן אלפרט מה-FDA והערכת שווי. בזכות החומרים העסקיים היזמיות סיימו סבב גיוס נוסף והכניסו מנכ״ל שבתפקידו הקודם ניהל חברה בנאסד״ק והתכוננו לשוק הבינלאומי.',
     processEn:
       'Deepening the business plan from the first round, regulatory consulting with Dr. Susan Alpert (ex-FDA) and a valuation. On the strength of those materials the founders closed a further round and brought in a CEO who previously ran a Nasdaq-listed company — followed by further funding and preparation for international markets.',
-    highlight: 'מעל 5M$ גיוסים והכנה לשוק הבינלאומי',
-    highlightEn: 'Over $5M raised and readiness for international markets',
+    highlight: 'מקום ראשון בתחרות Shark Tank בכנס TCT 2024',
+    highlightEn: 'First place in the Shark Tank competition at TCT 2024',
     images: [
       '/images/cases/medtech-1.jpg',
       '/images/cases/medtech-2.jpg',
