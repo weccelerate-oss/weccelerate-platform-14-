@@ -440,6 +440,22 @@ export function CorporateNavbar() {
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
 
+              {/* Goes to the page's own lead form, or to /contact when there is none. Not decided by
+                  pathname: on prerendered pages the server sees the rewritten path. */}
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  const form = document.getElementById('lead-form');
+                  if (!form) return;
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="inline-flex min-h-11 items-center rounded-sm bg-accent px-3 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white sm:px-5 sm:text-base"
+              >
+                {lang === 'en' ? 'Intro call' : 'שיחת היכרות'}
+              </a>
+
               {/* Mobile Menu Toggle */}
               <button
                 ref={mobileToggleRef}

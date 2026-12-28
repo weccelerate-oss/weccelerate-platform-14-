@@ -13,10 +13,9 @@ import {
 
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { StagePicker } from '@/components/sections/StagePicker';
-import { ServiceEcosystem } from '@/components/sections/ServiceEcosystem';
 import { VideoShowcase } from './VideoShowcase';
 import { EventsShowcase } from './EventsShowcase';
-import { SketchHome } from './SketchHome';
+import { FounderHome } from './FounderHome';
 import { useLanguage } from '@/lib/i18n';
 
 // =============================================================================
@@ -167,7 +166,7 @@ const alumniCompanies = [
 // =============================================================================
 
 /** Short quotes that talk about the people, not about results. Shown verbatim. */
-function sketchQuotes(lang: 'he' | 'en') {
+function homeQuotes(lang: 'he' | 'en') {
   return verifiedReviews.map((r) =>
     lang === 'en'
       ? { id: r.id, quote: r.quoteEn, by: `${r.nameEn}, Google review` }
@@ -179,14 +178,19 @@ export function HomepageContent({ news, events, videos }: HomepageContentProps) 
   const { lang } = useLanguage();
   return (
     <main id="main-content">
-      <SketchHome key={lang} lang={lang} quotes={sketchQuotes(lang)} picker={<StagePicker />}>
-        {/* the class names set the order on phones; sk-later sections are for larger screens (sketch-home.css) */}
-        <div className="sk-services"><ServiceEcosystem /></div>
-        <div className="sk-partners"><PartnersSection /></div>
-        <div className="sk-later"><VideosSection videos={videos} /></div>
-        <div className="sk-alumni"><AlumniSection /></div>
-        <div className="sk-later"><PressSection articles={news} /><NewsSection events={events} /></div>
-      </SketchHome>
+      <FounderHome
+        lang={lang}
+        quotes={homeQuotes(lang)}
+        picker={<StagePicker />}
+        partners={<PartnersSection />}
+        more={
+          <>
+            <AlumniSection />
+            {/* long lists: on phones they stay in the menu pages */}
+            <div className="fh-later"><VideosSection videos={videos} /><PressSection articles={news} /><NewsSection events={events} /></div>
+          </>
+        }
+      />
     </main>
   );
 }

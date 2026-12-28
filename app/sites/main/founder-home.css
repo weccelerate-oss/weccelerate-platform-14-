@@ -1,0 +1,94 @@
+/* Homepage (FounderHome.tsx). In the components layer so LeadForm's Tailwind utilities win. */
+@layer components{
+.fh{--yellow:#ffc42e;--blue:#2347e0;background:#fff;color:#10182b;font-size:18px;line-height:1.6}
+.fh{
+h1,h2{line-height:1.05;text-wrap:balance}
+.fh-wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.fh-sec{padding-block:clamp(60px,8vw,112px)}
+.fh-sec h2{font-size:clamp(34px,4.6vw,60px);margin-bottom:clamp(24px,3vw,44px)}
+.fh-sec h3{font-size:25px;font-weight:700;line-height:1.2}
+.fh-lead{font-size:20px;max-width:34em;margin:-14px 0 34px}
+.fh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:4px;background:#10182b;color:#fff;font-weight:700;font-size:19px;transition:background .2s}
+.fh-btn:hover{background:var(--blue)}
+.fh-link{display:inline-block;padding-block:8px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.fh-link:hover{text-decoration-thickness:4px}
+& :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fh-ink :focus-visible{outline-color:var(--yellow)}
+
+.fh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(680px,calc(100svh - 137px));background:var(--yellow)}
+.fh-say{align-self:center;padding:48px clamp(24px,4vw,64px) 48px 24px;padding-inline:max(20px,calc((100vw - 1240px)/2)) clamp(24px,4vw,64px)}
+.fh-say h1{font-size:clamp(40px,4.7vw,70px)}
+.fh-say h1 span{display:block;font-weight:500}
+.fh-sub{font-weight:700;font-size:clamp(19px,1.6vw,23px);line-height:1.35;margin:22px 0 10px}
+.fh-say>p{max-width:32em}
+.fh-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:30px}
+.fh-photo{position:relative;background:#0b0b0d;min-height:300px}
+.fh-photo img{object-fit:cover;object-position:50% 40%}
+
+.fh-ventures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.fh-ventures>li{display:flex;flex-direction:column;align-items:flex-start;font-size:17px}
+.fh-pic{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#e9edfb;margin-bottom:18px}
+.fh-pic img{object-fit:cover}
+.fh-contain img{object-fit:contain;padding:14px}
+.fh-what{font-weight:600;margin:4px 0 8px}
+.fh-ventures .fh-link{margin-top:auto}
+.fh-exit{margin-top:44px;padding-top:26px;border-top:2px solid #10182b;font-size:20px}
+
+.fh-ink{background:#10182b;color:#fff}
+.fh-videos{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:28px;margin-bottom:22px}
+.fh-player{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.fh-player iframe,.fh-player>button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fh-player img,.fh-thumb img{object-fit:cover}
+.fh-play{position:absolute;inset:0;margin:auto;width:88px;height:88px;display:grid;place-items:center;border-radius:50%;background:var(--yellow);color:#10182b;transition:transform .2s}
+.fh-play svg{width:36px;height:36px;fill:currentColor}
+.fh-player button:hover .fh-play{transform:scale(1.08)}
+.fh-videos ul{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.fh-videos li button{display:flex;align-items:center;gap:16px;width:100%;text-align:start;font-weight:600;line-height:1.3;border-radius:4px}
+.fh-thumb{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:4px;overflow:hidden}
+.fh-videos [aria-current=true]{color:var(--yellow)}
+.fh-videos [aria-current=true] .fh-thumb{outline:3px solid var(--yellow)}
+
+.fh-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fh-steps>li{display:flex;flex-direction:column;padding:clamp(24px,3vw,42px);border-radius:4px;background:#e9edfb}
+.fh-steps>li:nth-child(2){background:var(--yellow)}
+.fh-steps>li:nth-child(3){background:#ffd9d3}
+.fh-steps>li:nth-child(4){background:var(--blue);color:#fff}
+.fh-steps h3{font-size:clamp(27px,2.6vw,36px);margin-bottom:10px}
+.fh-steps ul{display:flex;flex-wrap:wrap;gap:4px 26px;list-style:disc;padding-inline-start:20px;margin:18px 0;font-weight:600}
+.fh-more{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:auto}
+.fh-med{margin-top:30px;font-size:20px}
+
+.fh-quotes{background:#f3f5fb}
+.fh-quotes .fh-wrap>div{columns:2;column-gap:48px}
+.fh-quotes figure{break-inside:avoid;margin:0 0 36px}
+.fh-quotes blockquote{margin:0;font-size:21px;line-height:1.5}
+.fh-quotes figcaption{margin-top:10px;font-weight:600;font-size:16px}
+
+.fh-end{background:var(--yellow)}
+.fh-end .fh-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.fh-end .fh-lead{margin:0 0 16px}
+.fh-card{background:#10182b;color:#fff;border-radius:4px;padding:clamp(22px,3vw,40px)}
+[id]{scroll-margin-top:96px}
+
+@media(max-width:1100px){.fh-ventures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+.fh-hero{grid-template-columns:minmax(0,1fr);min-height:0}
+.fh-photo{order:-1;min-height:0;aspect-ratio:16/10}
+.fh-say{padding:26px 20px 34px}
+.fh-say h1{font-size:clamp(34px,9.6vw,54px)}
+.fh-btn{width:100%}
+.fh-go{justify-content:center} /* keeps the link clear of the floating buttons in the corners */
+.fh-videos,.fh-end .fh-wrap{grid-template-columns:minmax(0,1fr)}
+.fh-quotes .fh-wrap>div{columns:1}
+}
+@media(max-width:640px){
+.fh-ventures,.fh-steps{grid-template-columns:minmax(0,1fr)}
+.fh-sec h2{margin-bottom:26px}.fh-lead{margin-top:-10px}
+.fh-steps{gap:12px}
+}
+}
+}
+/* the form is always visible on ink here, so its submit button takes the brand yellow */
+.fh .fh-card button[type=submit]{background:#ffc42e;color:#10182b}
+@media(max-width:820px){.fh .fh-later{display:none}}
+@media(prefers-reduced-motion:reduce){.fh *{transition:none!important}}
