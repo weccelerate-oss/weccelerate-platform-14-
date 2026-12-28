@@ -201,7 +201,7 @@ function buildOrganizationSchema() {
         name: 'FOMO',
         alternateName: ['פומו', 'FOMO פומו'],
         url: 'https://fomo7.co.il/',
-        description: 'חברת הבת של WeCcelerate לשיווק ודיגיטל: קמפיינים ממומנים, קריאייטיב, הפקות וידאו ודפי נחיתה.',
+        description: 'נרכשה על ידי WeCcelerate והיא חברת הבת שלה לשיווק ודיגיטל: קמפיינים ממומנים, קריאייטיב, הפקות וידאו ודפי נחיתה.',
         parentOrganization: { '@id': `${SITE_CONFIG.url}/#organization` },
       },
       {
