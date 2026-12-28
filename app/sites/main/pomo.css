@@ -252,3 +252,6 @@ body:has(.pm-sheet){overflow:hidden}
 .pm :is(main,article,.pm-lead) select{appearance:none;padding-inline-end:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center/20px}
 .pm [dir=ltr] :is(main,article,.pm-lead) select,.pm :is(main,article)[dir=ltr] select,[dir=ltr] .pm select{background-position:right 14px center}
 .pm select~svg,.pm select~div:has(>svg:only-child){display:none}
+.pm .pm-lead-form :is(p,span,li,div)[class*="text-fg/6"]{color:#555}
+.pm [class*="text-[11px]"]{font-size:14px}
+.pm form a:not(.pm-btn){text-decoration:underline;text-underline-offset:4px}

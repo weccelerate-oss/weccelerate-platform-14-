@@ -610,7 +610,7 @@ export default function EnGlossaryPage() {
  · {term.hebrew}
  </span>
  </dt>
- <dd className="leading-relaxed text-fg/85">{term.definition}</dd>
+ <dd className="leading-relaxed text-fg/85">{term.definition}
  {term.guideHebrewSlug && (
  <Link
  href={
@@ -618,11 +618,12 @@ export default function EnGlossaryPage() {
  ? `/en/guides/${enGuideSlug}`
  : `/guides/${term.guideHebrewSlug}`
  }
- className="mt-3 inline-block text-sm font-medium text-mark hover:underline"
+ className="mt-3 block w-fit text-sm font-medium text-mark hover:underline"
  >
  Full guide →
  </Link>
  )}
+ </dd>
  </div>
  );
  })}

@@ -599,15 +599,16 @@ export default function GlossaryPage() {
  <span className="text-xl font-bold text-fg">{term.hebrew}</span>
  <span className="text-sm text-fg/75">· {term.english}</span>
  </dt>
- <dd className="leading-relaxed text-fg/85">{term.definition}</dd>
+ <dd className="leading-relaxed text-fg/85">{term.definition}
  {term.guideSlug && (
  <Link
  href={`/guides/${term.guideSlug}`}
- className="mt-3 inline-block text-sm font-medium text-mark hover:underline"
+ className="mt-3 block w-fit text-sm font-medium text-mark hover:underline"
  >
  המדריך המלא ←
  </Link>
  )}
+ </dd>
  </div>
  ))}
  </dl>
