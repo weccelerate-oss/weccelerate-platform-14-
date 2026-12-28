@@ -64,7 +64,7 @@ const listClassLtr = 'text-fg/75 leading-relaxed mb-4 list-disc pl-6 space-y-2';
 function HebrewPrivacy() {
   return (
     <article dir="rtl" lang="he" className="prose-terms">
-      <p className="text-fg/65 text-sm mb-8">עדכון אחרון: פברואר 2026</p>
+      <p className="text-fg/65 text-sm mb-8">עדכון אחרון: דצמבר 2026</p>
 
       <h2 className={sectionHeadingClass}>1. כללי</h2>
       <p className={paragraphClass}>
@@ -142,6 +142,12 @@ function HebrewPrivacy() {
         פרטים והתאמת האתר להעדפותיך האישיות. באפשרותך לשנות את הגדרות הדפדפן שלך
         כדי לחסום שימוש בעוגיות.
       </p>
+      <p className={paragraphClass}>
+        לניתוח השימוש באתר אנו נעזרים ב-Google Analytics וב-Microsoft Clarity.
+        Clarity מתעד את אופן השימוש בדפים, כגון לחיצות, גלילה ותנועת עכבר.
+        המידע נאסף ומעובד גם על ידי ספקים אלה, לפי מדיניות הפרטיות שלהם. פנייה
+        ב-WhatsApp כפופה גם לתנאי השימוש ולמדיניות הפרטיות של WhatsApp.
+      </p>
 
       <h2 className={sectionHeadingClass}>8. זכות עיון ותיקון מידע</h2>
       <p className={paragraphClass}>
@@ -176,7 +182,7 @@ function HebrewPrivacy() {
 function EnglishPrivacy() {
   return (
     <article dir="ltr" lang="en" className="prose-terms">
-      <p className="text-fg/65 text-sm mb-8">Last Updated: February 2026</p>
+      <p className="text-fg/65 text-sm mb-8">Last Updated: December 2026</p>
 
       <h2 className={sectionHeadingClass}>1. General</h2>
       <p className={paragraphClass}>
@@ -271,6 +277,13 @@ function EnglishPrivacy() {
         statistical data, verifying details, and adapting the Site to your
         personal preferences. You can change your browser settings to block
         cookies.
+      </p>
+      <p className={paragraphClass}>
+        To analyse how the Site is used we use Google Analytics and Microsoft
+        Clarity. Clarity records how pages are used, such as clicks, scrolling
+        and mouse movement. These providers also collect and process the
+        information under their own privacy policies. Contacting us on WhatsApp
+        is also subject to WhatsApp&apos;s terms and privacy policy.
       </p>
 
       <h2 className={sectionHeadingClass}>

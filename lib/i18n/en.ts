@@ -932,7 +932,7 @@ const enCore: Record<string, string> = {
   'login.form.showPassword': 'Show password',
   'login.form.hidePassword': 'Hide password',
   'login.form.security1': 'Connection is secured with SSL encryption.',
-  'login.form.security2': 'We never share your information with third parties.',
+  'login.form.security2': 'Your information is handled under our privacy policy.',
 
   // =========================================================================
   // VIDEOS PAGE — VideoSections
@@ -1001,7 +1001,7 @@ const enCore: Record<string, string> = {
   'accessibility.breadcrumb.current': 'Accessibility Statement',
   'accessibility.hero.title1': 'Accessibility',
   'accessibility.hero.title2': 'Statement',
-  'accessibility.hero.updated': 'Last updated: March 2026',
+  'accessibility.hero.updated': 'Last updated: December 2026',
   'accessibility.intro.title': 'Commitment to Accessibility',
   'accessibility.intro.text': 'WeCcelerate is committed to making its website and digital services accessible to people with disabilities, in accordance with the Israeli Equal Rights for Persons with Disabilities Law (1998) and the Web Accessibility Regulations (2013). We strive to ensure that the website meets the WCAG 2.1 AA standard.',
   'accessibility.actions.title': 'What have we done to make the site accessible?',
@@ -1033,7 +1033,7 @@ const enCore: Record<string, string> = {
   'accessibility.contact.name': 'Accessibility Coordinator: Alon Pinhas',
   'accessibility.contact.email': 'Email: info@weccelerate.co.il',
   'accessibility.contact.phone': 'Phone: 055-564-7538',
-  'accessibility.contact.response': 'We are committed to addressing all accessibility inquiries within 7 business days.',
+  'accessibility.contact.response': 'Every accessibility inquiry is reviewed and handled as soon as possible.',
   'accessibility.disclaimer.title': 'Disclaimer',
   'accessibility.disclaimer.text': 'Despite our extensive efforts to make all pages and content on the site accessible, some content may not yet be fully accessible. We continue to work on improving accessibility and adapting the site to meet the latest accessibility standards.',
 
@@ -1042,7 +1042,7 @@ const enCore: Record<string, string> = {
   'lead.offer.sub': 'We go over the idea, the stage you are at, and the next step. No commitment.',
   'lead.form.button': 'Book an intro call',
   'lead.trust.reply': 'We get back to you soon',
-  'lead.trust.privacy': 'Your details are never shared',
+  'lead.trust.privacy': 'Your details are used to contact you only',
   'lead.section.tag': 'Next step',
   'lead.sticky.cta': 'Intro call',
   'lead.slidein.title': 'Want to talk this through with an advisor?',
@@ -1063,7 +1063,7 @@ const enCore: Record<string, string> = {
   'wa.gate.success': 'The chat opened in a new window. If not, use the button.',
   'wa.gate.open': 'Open the WhatsApp chat',
   'wa.gate.close': 'Close',
-  'wa.gate.privacy': 'Details are used to contact you only and are never shared.',
+  'wa.gate.privacy': 'Details are used to contact you only, under our privacy policy.',
   'thanks.tag': 'Received',
   'thanks.title': 'Thank you, we have your details',
   'thanks.sub': 'An advisor from the team will review them and call you for an intro conversation.',

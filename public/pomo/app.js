@@ -26,7 +26,7 @@ const form = $('#lead'), done = $('#done');
 const rules = {
   name: v => v.trim().length > 1 || 'כתבו שם מלא',
   phone: v => /^[\d+\-\s()]{9,16}$/.test(v.trim()) || 'כתבו מספר טלפון תקין, למשל 050-1234567',
-  email: v => /^\S+@\S+\.\S{2,}$/.test(v.trim()) || 'כתבו כתובת אימייל תקינה',
+  email: v => !v.trim() || /^\S+@\S+\.\S{2,}$/.test(v.trim()) || 'כתבו כתובת אימייל תקינה',
   stage: v => !!v || 'בחרו את השלב שבו אתם נמצאים',
 };
 const check = id => {
@@ -41,7 +41,7 @@ form.addEventListener('submit', e => {
   const bad = Object.keys(rules).filter(id => !check(id));
   if (bad.length) return $('#' + bad[0]).focus();
   const g = id => $('#' + id).value.trim();
-  const msg = ['היי WeCcelerate, אשמח לשיחת היכרות.', 'שם: ' + g('name'), 'טלפון: ' + g('phone'), 'אימייל: ' + g('email'), 'שלב: ' + g('stage'), ...(form.dataset.idea ? ['', form.dataset.idea] : [])].join('\n');
+  const msg = ['היי WeCcelerate, אשמח לשיחת היכרות.', 'שם: ' + g('name'), 'טלפון: ' + g('phone'), ...(g('email') ? ['אימייל: ' + g('email')] : []), 'שלב: ' + g('stage'), ...(form.dataset.idea ? ['', form.dataset.idea] : [])].join('\n');
   $('#wa').href = 'https://wa.me/972555647538?text=' + encodeURIComponent(msg);
   window.open($('#wa').href, '_blank', 'noopener');
   form.hidden = true; done.hidden = false; $('#done-t').focus();

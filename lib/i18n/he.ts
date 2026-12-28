@@ -934,7 +934,7 @@ const heCore: Record<string, string> = {
   'login.form.showPassword': 'הצג סיסמה',
   'login.form.hidePassword': 'הסתר סיסמה',
   'login.form.security1': 'ההתחברות מאובטחת באמצעות הצפנת SSL.',
-  'login.form.security2': 'לעולם לא נשתף את המידע שלך עם צד שלישי.',
+  'login.form.security2': 'המידע שלך נשמר ומטופל לפי מדיניות הפרטיות.',
 
   // =========================================================================
   // VIDEOS PAGE — VideoSections
@@ -1003,7 +1003,7 @@ const heCore: Record<string, string> = {
   'accessibility.breadcrumb.current': 'הצהרת נגישות',
   'accessibility.hero.title1': 'הצהרת',
   'accessibility.hero.title2': 'נגישות',
-  'accessibility.hero.updated': 'עדכון אחרון: מרץ 2026',
+  'accessibility.hero.updated': 'עדכון אחרון: דצמבר 2026',
   'accessibility.intro.title': 'מחויבות לנגישות',
   'accessibility.intro.text': 'חברת WeCcelerate (וויסלרייט) מחויבת להנגשת האתר והשירותים הדיגיטליים שלה לאנשים עם מוגבלויות, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, תשנ"ח-1998, ותקנות הנגישות לשירותי אינטרנט, תשע"ג-2013. אנו פועלים להבטיח שהאתר עומד בדרישות תקן WCAG 2.1 ברמת AA.',
   'accessibility.actions.title': 'מה עשינו כדי להנגיש את האתר?',
@@ -1035,7 +1035,7 @@ const heCore: Record<string, string> = {
   'accessibility.contact.name': 'רכז נגישות: אלון פנחס',
   'accessibility.contact.email': 'אימייל: info@weccelerate.co.il',
   'accessibility.contact.phone': 'טלפון: 055-564-7538',
-  'accessibility.contact.response': 'אנו מתחייבים לטפל בכל פנייה בנושא נגישות בתוך 7 ימי עסקים.',
+  'accessibility.contact.response': 'כל פנייה בנושא נגישות תיבדק ותטופל בהקדם האפשרי.',
   'accessibility.disclaimer.title': 'הצהרה',
   'accessibility.disclaimer.text': 'למרות מאמצינו הרבים להנגיש את כלל הדפים והתכנים באתר, ייתכן שחלק מהתכנים טרם הונגשו או טרם הונגשו באופן מלא. אנו ממשיכים לעבוד על שיפור הנגישות ולהתאים את האתר לעמידה בתקני הנגישות העדכניים ביותר.',
 
@@ -1044,7 +1044,7 @@ const heCore: Record<string, string> = {
   'lead.offer.sub': 'נעבור על הרעיון, על השלב שבו אתם נמצאים ועל הצעד הבא.',
   'lead.form.button': 'קבעו שיחת היכרות',
   'lead.trust.reply': 'חוזרים אליכם בהקדם',
-  'lead.trust.privacy': 'הפרטים לא מועברים לאף גורם',
+  'lead.trust.privacy': 'הפרטים משמשים ליצירת קשר בלבד',
   'lead.section.tag': 'הצעד הבא',
   'lead.sticky.cta': 'שיחת היכרות',
   'lead.slidein.title': 'רוצים לדבר על זה עם יועץ?',
@@ -1065,7 +1065,7 @@ const heCore: Record<string, string> = {
   'wa.gate.success': 'הצ׳אט נפתח בחלון חדש. אם לא, לחצו על הכפתור.',
   'wa.gate.open': 'פתחו את הצ׳אט בוואטסאפ',
   'wa.gate.close': 'סגירה',
-  'wa.gate.privacy': 'הפרטים משמשים ליצירת קשר בלבד ולא מועברים לאף גורם.',
+  'wa.gate.privacy': 'הפרטים משמשים ליצירת קשר בלבד, לפי מדיניות הפרטיות.',
   'thanks.tag': 'קיבלנו',
   'thanks.title': 'תודה, הפרטים אצלנו',
   'thanks.sub': 'יועץ מהצוות יעבור על הפרטים ויחזור אליכם לשיחת היכרות.',

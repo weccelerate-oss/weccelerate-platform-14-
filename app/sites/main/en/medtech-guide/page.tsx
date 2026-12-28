@@ -186,12 +186,12 @@ export default function EnMedTechGuidePillar() {
               Why MedTech founders choose WeCcelerate
             </h2>
             <p data-speakable className="text-fg leading-relaxed">
-              WeCcelerate is the only Venture Builder in Israel with an strategic partnership
-              with Leumit Health Services — one of the four Israeli HMOs. This unlocks five advantages
-              unavailable elsewhere: (1) structured access to anonymized clinical data for AI model training;
+              WeCcelerate is an Israeli Venture Builder with a strategic partnership
+              with Leumit Health Services, one of the four Israeli HMOs. Depending on the venture and
+              subject to the required approvals, the track can include: (1) structured access to anonymized clinical data for AI model training;
               (2) clinical pilots in Leumit clinics with real patients; (3) advisory from medical specialists
               across 13 disciplines; (4) regulatory guidance for FDA, CE, and Helsinki from senior advisors —
-              some former FDA staff; (5) faster recognition by MedTech investors (Leumit endorsement = trust signal).
+              some former FDA staff; (5) preparation for meetings with MedTech investors.
             </p>
           </section>
 

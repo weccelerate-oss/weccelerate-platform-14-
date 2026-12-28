@@ -1,0 +1,47 @@
+/* The site's additions to the agency's homepage: footer block, accessibility menu, WhatsApp button. */
+footer .starts{margin-top:44px;padding-top:26px;border-top:1px solid rgb(255 255 255/.25)}footer .starts p{max-width:70ch;margin-bottom:22px}
+footer .starts ul{display:flex;flex-wrap:wrap;gap:0 26px}
+@media(max-width:600px){footer .starts ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
+footer .nav-to{display:flex;flex-wrap:wrap;gap:0 20px}
+
+/* above the reader (15), under the header and its menu (20) */
+.float{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:18;width:56px;height:56px;border:0;border-radius:50%;padding:14px;color:#fff;cursor:pointer;box-shadow:0 4px 18px rgb(0 0 0/.3)}
+.float svg{display:block;width:28px;height:28px}
+#a11y-btn{right:24px;background:#2563eb}#a11y-btn svg,.a11y-h svg,.wa-x svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#a11y-btn circle{fill:currentColor;stroke:none}
+#a11y-btn.on::after{content:"";position:absolute;top:0;right:0;width:15px;height:15px;border-radius:50%;background:var(--sun);border:2px solid #2563eb}
+#wa-btn{left:24px;background:#25d366}#wa-btn svg{fill:#fff}
+.float:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #000}
+@media(max-width:860px){.float{width:50px;height:50px;padding:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.float svg{width:26px;height:26px}#a11y-btn{right:14px}#wa-btn{left:14px}.at-form #wa-btn{display:none}}
+
+#a11y-panel{position:fixed;right:24px;bottom:92px;z-index:19;width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 180px);overflow-y:auto;overscroll-behavior:contain;background:#111;color:#fff;border:1px solid rgb(255 255 255/.3);border-radius:20px;padding:16px;display:grid;gap:8px;font-size:16px;line-height:1.4;box-shadow:0 12px 40px rgb(0 0 0/.5)}
+@media(max-width:860px){#a11y-panel{right:14px;bottom:76px}}
+#a11y-panel button{cursor:pointer;border:0;background:#2a2a2a;color:#fff;border-radius:12px;min-height:44px}
+#a11y-panel button:hover{background:#3a3a3a}#a11y-panel button:disabled{opacity:.45;cursor:default}
+.a11y-h{display:flex;justify-content:space-between;align-items:center;font-size:19px}#a11y-panel .a11y-h button{width:44px;padding:11px;background:none}
+.a11y-size{display:flex;align-items:center;gap:8px}.a11y-size span{flex:1}.a11y-size button{width:44px;font-size:22px}.a11y-size output{min-width:58px;text-align:center}
+.a11y-t{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;text-align:start}
+.a11y-t i{width:40px;height:24px;border-radius:12px;background:#777;position:relative}.a11y-t i::after{content:"";position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:#fff}
+.a11y-t[aria-checked=true] i{background:var(--sun)}.a11y-t[aria-checked=true] i::after{right:20px;background:#000}
+#a11y-panel a{justify-self:center;padding:10px;font-size:15px}
+#a11y-guide{position:fixed;left:0;right:0;top:40vh;height:40px;z-index:40;pointer-events:none;border-block:2px solid var(--sun);box-shadow:0 0 0 200vmax rgb(0 0 0/.4)}
+
+.a11y-high-contrast{--grey:#222;filter:contrast(1.35)}.a11y-grayscale{filter:grayscale(1)}.a11y-high-contrast.a11y-grayscale{filter:contrast(1.35) grayscale(1)}
+.a11y-stop-animations :is(*,::before,::after){animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+.a11y-highlight-links a{outline:2px solid currentColor!important;outline-offset:2px;text-decoration:underline!important;text-underline-offset:3px}
+.a11y-large-cursor,.a11y-large-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M8 4l28 20H20l-4 16z' fill='%23000' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 8 4,auto!important}
+/* larger text: the opening grows with it instead of cutting it */
+.a11y-big .opening.pin{height:auto}.a11y-big .pin .hero{position:relative}.a11y-big .hero{height:auto;min-height:100vh}.a11y-big .hero{grid-template-rows:auto}.a11y-big .scene{height:46vh}
+.a11y-big .btn{white-space:normal!important}.a11y-big .hero-t .row{flex-wrap:wrap!important}
+
+#wa-gate{width:min(440px,100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:28px;padding:28px 24px;background:#fff;color:#000;overflow-y:auto;overscroll-behavior:contain}
+#wa-gate::backdrop{background:rgb(0 0 0/.65)}
+#wa-gate form,.wa-done{display:grid;gap:14px}#wa-gate h2{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:0;margin:0;padding-inline-end:44px}#wa-gate h2:focus{outline:0}
+#wa-gate fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#wa-gate legend{font-weight:600;padding:0;margin-bottom:8px}
+#wa-gate fieldset label{position:relative;cursor:pointer}#wa-gate fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#wa-gate fieldset span{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid #767676;border-radius:99px;font-size:16px}
+#wa-gate fieldset :checked+span{background:#000;border-color:#000;color:#fff}#wa-gate fieldset :focus-visible+span{outline:3px solid #000;outline-offset:3px}
+#wa-gate .f input{min-height:50px}#wa-gate small{font-size:14px;color:#444}
+#wa-gate .btn{background:#25d366;color:#000}
+.wa-x{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;padding:11px;border:0;background:none;cursor:pointer}
+.a11y-big .head{font-size:18px}.a11y-big .head .btn{font-size:17px!important;white-space:nowrap!important}
+.a11y-big .hero h1 span{white-space:normal!important}@media(max-width:860px){.a11y-big .hero h1{font-size:min(12vw,56px)!important}}

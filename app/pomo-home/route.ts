@@ -61,7 +61,7 @@ export async function GET() {
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>try{if(localStorage.getItem('weccelerate-lang')==='en')location.replace('/?lang=en'+location.hash)}catch(e){}</script>
+<script>try{if(localStorage.getItem('weccelerate-lang')==='en')location.replace('/?lang=en'+location.hash);if(JSON.parse(localStorage.getItem('weccelerate-a11y')||'{}').stopAnimations){var mm=matchMedia.bind(window);window.matchMedia=function(q){return mm(/reduced-motion: ?reduce/.test(q)?'all':q)}}}catch(e){}</script>
 <title>${title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${description}">
@@ -94,7 +94,7 @@ ${verify}
 <link rel="stylesheet" href="/pomo/style.css">
 <link rel="stylesheet" href="/pomo/phone.css" media="(max-width:860px)">
 <link rel="stylesheet" href="/pomo/cards.css" media="(max-width:860px)">
-<style>footer .starts{margin-top:44px;padding-top:26px;border-top:1px solid rgb(255 255 255/.25)}footer .starts p{max-width:70ch;margin-bottom:22px}footer .starts ul{display:flex;flex-wrap:wrap;gap:0 26px}@media(max-width:600px){footer .starts ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}</style>
+<link rel="stylesheet" href="/pomo/extras.css">
 <script type="application/ld+json">${schema.replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${faqSchema(body)}</script>
 ${tracking()}

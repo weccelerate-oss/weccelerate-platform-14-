@@ -454,7 +454,7 @@ export const servicesEn: Service[] = [
         },
         {
           title: 'Investment Agreement',
-          text: 'Close deals with peace of mind. We lead the contract process with relevant attorneys. Working with Herzog Fox & Neeman from the high-tech department — the best documents to protect you as an investor.',
+          text: 'Close deals with peace of mind. We lead the contract process with relevant attorneys. Working with Herzog Fox & Neeman from the high-tech department on the investment documents.',
           image: '/images/investors-contract.png',
         },
         {

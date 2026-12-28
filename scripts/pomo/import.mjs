@@ -5,6 +5,8 @@
  *    design's own reader, see lib/pomo-home/bridge.ts)
  *  - <head> is replaced by the site's SEO head (app/pomo-home/route.ts)
  *  - clips whose file is missing are left out
+ *  - email is optional in the contact form, and the footer gets the links the
+ *    inner pages have (guides, services, contact, maps, English)
  *
  * Usage: node scripts/pomo/import.mjs <folder with the design's files>
  */
@@ -24,12 +26,16 @@ const reword = (t) => WORDING.reduce((a, [o, n], i) => { const p = a.split(o); h
 const read = (f) => fs.readFileSync(path.join(src, f), 'utf8');
 const prefix = (t) => t.replace(/(["'`(])(img\/|video\/|content\/)/g, '$1/pomo/$2');
 
+const swap = (t, a, b) => { if (t.split(a).length !== 2) throw new Error('expected once: ' + a); return t.replace(a, () => b); };
+
 const REAL = {
   guides: '/guides', events: '/events', videos: '/videos', about: '/about', 'all-team': '/team',
   investors: '/investors', 'ip-patents': '/ip-patents', 'in-the-press': '/press', updates: '/blog', faq: '/faq',
   glossary: '/glossary', privacy: '/privacy', terms: '/terms', accessibility: '/accessibility', 'leumit-track': '/medtech',
   accelerator: '/accelerator', 'funding-guide': '/funding-guide', 'medtech-guide': '/medtech-guide',
 };
+// legal texts open on the site itself: a copy inside the design could fall behind the binding version
+const LEGAL = new Set(['privacy', 'terms', 'accessibility']);
 const real = (k) => REAL[k] ?? (k.startsWith('services-') ? '/services/' + k.slice(9) : k.startsWith('guides-') ? '/guides/' + k.slice(7) : null);
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -39,7 +45,10 @@ const collect = (t) => { for (const m of t.matchAll(/(?:img|video)\/[\w./-]+\.(?
 const write = (f, t) => { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.writeFileSync(path.join(out, f), t); };
 
 for (const f of ['style.css', 'phone.css', 'cards.css', 'lenis.js', 'app.js', 'check.js', 'road.js', 'film.js', 'touch.js', 'pages.js']) {
-  const t = read(f); collect(t); write(f, prefix(t));
+  let t = read(f);
+  // name and phone are enough for a lead (Maor, 2026-12-24)
+  if (f === 'app.js') t = swap(swap(t, 'email: v => /', 'email: v => !v.trim() || /'), "'אימייל: ' + g('email'), ", "...(g('email') ? ['אימייל: ' + g('email')] : []), ");
+  collect(t); write(f, prefix(t));
 }
 
 // founder clips
@@ -71,11 +80,17 @@ ${[
 ].map(([k, t]) => `      <li><a href="#${k}">${t}</a></li>`).join('\n')}
     </ul></div>
 `;
-const html = reword(read('index.html')).replace('  <div class="legal">', (m) => MORE + m);
-if (!html.includes('class="starts"')) throw new Error('footer not found');
+const PLACE = encodeURIComponent('רחוב הרכבת 58 תל אביב');
+const html = [
+  ['  <div class="legal">', MORE + '  <div class="legal">'],
+  ['<label for="email">אימייל</label>', '<label for="email">אימייל (לא חובה)</label>'],
+  ['<span>רחוב הרכבת 58, תל אביב</span>', `<span>רחוב הרכבת 58, תל אביב</span><span class="nav-to"><a href="https://waze.com/ul?q=${PLACE}" target="_blank" rel="noopener">ניווט ב-Waze</a><a href="https://www.google.com/maps/search/?api=1&amp;query=${PLACE}" target="_blank" rel="noopener">Google Maps</a></span>`],
+  ['<li><a href="https://weccelerate.co.il/login">כניסה לפורטל</a></li>', '<li><a href="/services">כל השירותים</a></li><li><a href="/contact">צור קשר</a></li><li><a href="/login">כניסה לפורטל</a></li>'],
+  ['<a class="by"', '<a href="/?lang=en" lang="en" rel="nofollow">English</a><a class="by"'],
+].reduce((t, [a, b]) => swap(t, a, b), reword(read('index.html')));
 collect(html);
 let body = html.slice(html.indexOf('<body>') + 6, html.indexOf('<script src="lenis.js">')).trim();
-body = prefix(body).replace(/href="#([\w-]+)"/g, (m, k) => { const r = real(k); return r ? `href="${r}" data-k="${k}"` : m; });
+body = prefix(body).replace(/href="#([\w-]+)"/g, (m, k) => { const r = real(k); return LEGAL.has(k) ? `href="${r}"` : r ? `href="${r}" data-k="${k}"` : m; });
 fs.writeFileSync('lib/pomo-home/body.html', body + '\n');
 
 const unused = WORDING.filter((_, i) => !hits[i]).map(([o]) => o);
@@ -87,5 +102,6 @@ for (const f of used) {
   fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true });
   fs.copyFileSync(path.join(src, f), path.join(out, f));
 }
-buildSync({ entryPoints: ['lib/pomo-home/bridge.ts'], outfile: `${out}/bridge.js`, bundle: true, minify: true, format: 'iife', target: 'es2020', tsconfig: 'tsconfig.json' });
+fs.copyFileSync('lib/pomo-home/extras.css', `${out}/extras.css`);
+buildSync({ entryPoints: ['lib/pomo-home/bridge.ts'], outfile: `${out}/bridge.js`, bundle: true, minify: true, format: 'iife', target: 'es2020', tsconfig: 'tsconfig.json', define: { 'process.env.NEXT_PUBLIC_WHATSAPP_PHONE': '""' } });
 console.log({ copied: used.size - lost.length, clipsLeftOut: missing, filesMissing: lost });
