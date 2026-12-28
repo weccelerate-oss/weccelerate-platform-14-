@@ -126,7 +126,7 @@ html:has(.pm){scroll-padding-top:100px}
 .pm-links>li{position:relative}
 .pm-links>li>:is(a,button):not(.pm-btn){display:inline-flex;align-items:center;gap:5px;padding-block:12px;font-size:17px;white-space:nowrap;cursor:pointer}
 .pm-links>li>:is(a,button):not(.pm-btn):is(:hover,[aria-current]){text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
-.pm-top .pm-btn{min-height:44px;padding:8px 20px;font-size:16px}
+.pm-top .pm-btn{min-height:44px;white-space:nowrap;padding:8px 20px;font-size:16px}
 .pm-drop{position:absolute;top:100%;inset-inline-start:-20px;width:330px;background:#fff;color:#000;border-radius:0 0 0 28px;padding:10px 20px 18px;box-shadow:0 18px 50px rgb(0 0 0/.25)}
 [dir=ltr] .pm-drop{border-radius:0 0 28px 0}
 .pm-drop a{display:block;padding:12px 0;border-bottom:1px solid #ccc;line-height:1.35}
@@ -158,11 +158,11 @@ body:has(.pm-sheet){overflow:hidden}
 .pm-foot .legal>:first-child{margin-inline-end:auto}
 .pm-foot .legal :is(a,button){text-decoration:underline;text-underline-offset:5px;padding-block:8px}
 
-@media(max-width:1099px){
+@media(max-width:1239px){
   .pm-links{display:none}.pm-burger{display:block}
   .pm-top>.container-corporate{height:66px}.pm-top .logo img{width:150px}
 }
-@media(min-width:1100px){.pm-sheet{display:none}}
+@media(min-width:1240px){.pm-sheet{display:none}}
 @media(max-width:860px){
   .pm-head-t{padding-block:18px 34px;gap:16px}
   .pm-head>.container-corporate{flex-direction:column;align-items:stretch;gap:0}
