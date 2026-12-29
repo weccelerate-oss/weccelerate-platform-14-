@@ -419,7 +419,7 @@ const enCore: Record<string, string> = {
   'team.group.firefly.title': 'Firefly: the investment fund',
   'team.group.firefly.text': 'Firefly connects startups with investors and supports investments. It was founded in March 2023 by WeCcelerate partners Alon Pinhas, Avraham Hinoch and Ido Sabag together with former senior Shin Bet officials.',
   'team.group.firefly.link': 'Visit Firefly',
-  'team.group.fomo.yakir': 'Owner & CEO',
+  'team.group.fomo.yakir': 'CEO',
   'team.group.fomo.zohar': 'Deputy CEO',
   'team.group.fomo.mati': 'PPC Managing Partner',
   'team.group.fomo.noa': 'Video & AI Lead',

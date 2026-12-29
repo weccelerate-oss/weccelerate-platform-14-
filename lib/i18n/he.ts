@@ -421,7 +421,7 @@ const heCore: Record<string, string> = {
   'team.group.firefly.title': 'Firefly: קרן ההשקעות',
   'team.group.firefly.text': 'Firefly מחברת בין סטארטאפים למשקיעים ומלווה השקעות. הקימו אותה במרץ 2023 שותפי WeCcelerate, אלון פנחס, אברהם הינוך ועידו סבג, יחד עם בכירים לשעבר בשב"כ.',
   'team.group.firefly.link': 'לאתר של Firefly',
-  'team.group.fomo.yakir': 'בעלים ומנכ"ל',
+  'team.group.fomo.yakir': 'מנכ"ל',
   'team.group.fomo.zohar': 'משנה למנכ"ל',
   'team.group.fomo.mati': 'מנהל שותף PPC',
   'team.group.fomo.noa': 'מנהלת וידאו ו-AI',
