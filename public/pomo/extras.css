@@ -45,3 +45,4 @@ footer .nav-to{display:flex;flex-wrap:wrap;gap:0 20px}
 .wa-x{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;padding:11px;border:0;background:none;cursor:pointer}
 .a11y-big .head{font-size:18px}.a11y-big .head .btn{font-size:17px!important;white-space:nowrap!important}
 .a11y-big .hero h1 span{white-space:normal!important}@media(max-width:860px){.a11y-big .hero h1{font-size:min(12vw,56px)!important}}
+@media(max-width:860px){.legal{padding-bottom:64px}}
