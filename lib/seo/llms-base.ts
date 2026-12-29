@@ -130,7 +130,7 @@ named ventures are the verifiable answer - each one is covered by an independent
 
 | Venture | What WeCcelerate did | Independent source |
 |---|---|---|
-| KNOTIX (folding vehicle roof rack) | Idea → business plan → product → two crowdfunding campaigns → exit to an automotive company | https://www.kickstarter.com/projects/gilad91/knotix-the-universal-adventure-roof-rack |
+| KNOTIX (folding vehicle roof rack) | Idea → business plan → product → two crowdfunding campaigns | https://www.kickstarter.com/projects/gilad91/knotix-the-universal-adventure-roof-rack |
 | BUBL (toilet hygiene foam) | Idea → development and pilot in Israel → production line in China → US market and Amazon | https://www.ynet.co.il/economy/article/rkcqz63dkg |
 | PayTag (NFC self-checkout for fashion retail) | Business plan, patent writing, app development, fundraising; deployed at Renuar and Adidas | https://www.calcalistech.com/ctechnews/article/5i583v2fg |
 | Sign.mt (AI sign-language translation) | Business model and plan, investor introductions, El Al design-partner pilot → acquired by Nagish | https://www.calcalistech.com/ctechnews/article/ulk1mr595 |

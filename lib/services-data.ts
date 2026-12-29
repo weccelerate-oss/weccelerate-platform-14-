@@ -29,7 +29,7 @@ export const servicesHe: Service[] = [
     id: 'business-consulting',
     title: 'ייעוץ עסקי ואסטרטגי',
     shortDescription:
-      'תדעו בדיוק לאן אתם הולכים — עם תוכנית עסקית חדה, מודל פיננסי שמשכנע משקיעים, ומצגת שגורמת להם להוציא צ׳ק.',
+      'תדעו בדיוק לאן אתם הולכים — עם תוכנית עסקית חדה, מודל פיננסי שמשכנע משקיעים, ומצגת ברורה ומסודרת למשקיעים.',
     isPremium: false,
     imageSrc: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop',
     fullContent: {
@@ -132,7 +132,7 @@ export const servicesHe: Service[] = [
     id: 'marketing',
     title: 'שיווק, פרסום ויח"צ',
     shortDescription:
-      'תמלאו את המשפך בלידים ותבנו מותג שאנשים מדברים עליו. קמפיינים שמביאים תוצאות, יח"צ שבונה אמינות ונוכחות דיגיטלית שמוכרת.',
+      'תמלאו את המשפך בלידים ותבנו מותג שאנשים מדברים עליו. קמפיינים ממוקדים לקהל שלכם, יח"צ שבונה אמינות ונוכחות דיגיטלית שמוכרת.',
     isPremium: false,
     imageSrc: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
     fullContent: {

@@ -735,9 +735,9 @@ const enCore: Record<string, string> = {
   'medtech.breadcrumb.current': 'MedTech',
   'medtech.hero.title1': 'Medical Accelerator',
   'medtech.hero.title2': 'In Partnership with Leumit',
-  'medtech.hero.text': "Israel's exclusive medical acceleration track — expert medical opinions, full regulatory support, market research and early-stage guidance for medical startups.",
+  'medtech.hero.text': "A medical acceleration track in partnership with Leumit Health Services — expert medical opinions, full regulatory support, market research and early-stage guidance for medical startups.",
   'medtech.partnership.tag': 'Strategic Partnership',
-  'medtech.partnership.title': 'Exclusive Partnership with Leumit Health Services',
+  'medtech.partnership.title': 'Strategic Partnership with Leumit Health Services',
   'medtech.partnership.text': 'Leumit Health Services, one of the largest HMOs in Israel, is our strategic partner. The partnership provides founders with unprecedented access to the medical world.',
   'medtech.partnership.item1': 'Expert medical opinions for clinical relevance assessment',
   'medtech.partnership.item2': 'Full regulatory support at every stage',
@@ -773,7 +773,7 @@ const enCore: Record<string, string> = {
   'medtech.regulatory.fda.title': 'CE & Regulatory Approvals',
   'medtech.regulatory.fda.text': 'Professional guidance in international regulatory pathways — CE Marking and Israeli Ministry of Health approvals.',
   'medtech.cta.title': 'Have a Breakthrough Medical Idea?',
-  'medtech.cta.text': 'Join the Medical Accelerator track and get exclusive access to the medical world.',
+  'medtech.cta.text': 'Join the Medical Accelerator track and get access to the medical world.',
   'medtech.cta.button': 'Apply Now',
 
   // =========================================================================

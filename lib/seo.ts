@@ -34,12 +34,12 @@ export const SITE_CONFIG = {
  he: 'וויסלרייט - ליווי מעטפת 360° מרעיון לסטארט-אפ מצליח. - Venture Builder ישראלי, המתמחה ב-MedTech, AI ואסטרטגיית IP. בשותפות עם לאומית שירותי בריאות.',
  },
  medium: {
- en: 'WeCcelerate provides 360° wrap-around support for startups - from idea to successful global venture. We help early-stage startups access enterprise-grade resources: business consulting, product development, marketing, investor matching, and an exclusive MedTech track with Leumit Health Care.',
- he: 'וויסלרייט מספקת ליווי מעטפת 360° לסטארטאפים - מרעיון לסטארט-אפ מצליח בכל העולם. עוזרים לסטארט-אפים בתחילת הדרך לקבל מעטפת של סטארט-אפ בשלב בוגר: ייעוץ עסקי, פיתוח מוצר, שיווק, חיבור למשקיעים ומסלול MedTech בלעדי עם לאומית.',
+ en: 'WeCcelerate provides 360° wrap-around support for startups - from idea to successful global venture. We help early-stage startups access enterprise-grade resources: business consulting, product development, marketing, investor matching, and a MedTech track with Leumit Health Care.',
+ he: 'וויסלרייט מספקת ליווי מעטפת 360° לסטארטאפים - מרעיון לסטארט-אפ מצליח בכל העולם. עוזרים לסטארט-אפים בתחילת הדרך לקבל מעטפת של סטארט-אפ בשלב בוגר: ייעוץ עסקי, פיתוח מוצר, שיווק, חיבור למשקיעים ומסלול MedTech עם לאומית.',
  },
  long: {
- en: 'WeCcelerate is an Israeli Venture Builder, operating from Tel Aviv and Jerusalem. We provide 360° wrap-around support - guiding entrepreneurs from idea to successful global startup. We help early-stage startups access enterprise-grade resources across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates an exclusive Medical Accelerator track with access to anonymized medical data, clinical pilots, Helsinki Committee guidance, and regulatory support. From MVP development and CTO services to IP strategy, patent registration, investor preparation, and investor matching - WeCcelerate is the Innovation Hub where startups become ventures.',
- he: 'וויסלרייט הוא - Venture Builder ישראלי, הפועל מתל אביב וירושלים. אנו מספקים ליווי מעטפת 360° - מרעיון לסטארט-אפ מצליח בכל העולם. עוזרים לסטארט-אפים בתחילת הדרך לקבל מעטפת של סטארט-אפ בשלב בוגר בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator בלעדי עם גישה לדאטה רפואי אנונימי, פיילוטים קליניים, הכוונה לוועדת הלסינקי ותמיכה רגולטורית. מפיתוח MVP ושירותי CTO ועד אסטרטגיית IP, רישום פטנטים, הכנה למשקיעים וחיבור למשקיעים - וויסלרייט הוא מרכז החדשנות שבו סטארטאפים הופכים למיזמים.',
+ en: 'WeCcelerate is an Israeli Venture Builder, operating from Tel Aviv and Jerusalem. We provide 360° wrap-around support - guiding entrepreneurs from idea to successful global startup. We help early-stage startups access enterprise-grade resources across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates a Medical Accelerator track with access to anonymized medical data, clinical pilots, Helsinki Committee guidance, and regulatory support. From MVP development and CTO services to IP strategy, patent registration, investor preparation, and investor matching - WeCcelerate is the Innovation Hub where startups become ventures.',
+ he: 'וויסלרייט הוא - Venture Builder ישראלי, הפועל מתל אביב וירושלים. אנו מספקים ליווי מעטפת 360° - מרעיון לסטארט-אפ מצליח בכל העולם. עוזרים לסטארט-אפים בתחילת הדרך לקבל מעטפת של סטארט-אפ בשלב בוגר בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator עם גישה לדאטה רפואי אנונימי, פיילוטים קליניים, הכוונה לוועדת הלסינקי ותמיכה רגולטורית. מפיתוח MVP ושירותי CTO ועד אסטרטגיית IP, רישום פטנטים, הכנה למשקיעים וחיבור למשקיעים - וויסלרייט הוא מרכז החדשנות שבו סטארטאפים הופכים למיזמים.',
  },
  },
  
@@ -565,8 +565,8 @@ export const SERVICES = [
  he: 'מסלול MedTech (בשיתוף לאומית)',
  },
  description: {
- en: 'Exclusive healthcare innovation track with Leumit Health Services. Access to medical data, clinical pilots, physician consultations, and regulatory guidance.',
- he: 'מסלול חדשנות רפואית בלעדי עם לאומית שירותי בריאות. גישה לדאטה רפואי, פיילוטים קליניים, התייעצות עם רופאים והכוונה רגולטורית.',
+ en: 'Healthcare innovation track with Leumit Health Services. Access to medical data, clinical pilots, physician consultations, and regulatory guidance.',
+ he: 'מסלול חדשנות רפואית עם לאומית שירותי בריאות. גישה לדאטה רפואי, פיילוטים קליניים, התייעצות עם רופאים והכוונה רגולטורית.',
  },
  url: '/services/medtech',
  priceRange: '₪₪₪₪₪',
@@ -626,8 +626,8 @@ export const FAQ_ITEMS = [
  en: 'What is WeCcelerate?',
  },
  answer: {
- he: 'וויסלרייט (WeCcelerate) היא פלטפורמת האצת סטארטאפים ופיתוח מוצרים טכנולוגיים מובילה בישראל. אנו מסייעים ליזמים בכל תחומי הטכנולוגיה - מאפליקציות ובינה מלאכותית ועד IoT ומוצרים פיזיים. יתרון ייחודי שלנו הוא מסלול MedTech בלעדי בשיתוף לאומית שירותי בריאות.',
- en: 'WeCcelerate is Israel\'s leading startup acceleration and tech product development platform. We support entrepreneurs across all tech sectors - from apps and AI to IoT and physical products. Our unique advantage is an exclusive MedTech track in partnership with Leumit Health Services.',
+ he: 'וויסלרייט (WeCcelerate) היא פלטפורמת האצת סטארטאפים ופיתוח מוצרים טכנולוגיים מובילה בישראל. אנו מסייעים ליזמים בכל תחומי הטכנולוגיה - מאפליקציות ובינה מלאכותית ועד IoT ומוצרים פיזיים. יתרון ייחודי שלנו הוא מסלול MedTech בשיתוף לאומית שירותי בריאות.',
+ en: 'WeCcelerate is Israel\'s leading startup acceleration and tech product development platform. We support entrepreneurs across all tech sectors - from apps and AI to IoT and physical products. Our unique advantage is a MedTech track in partnership with Leumit Health Services.',
  },
  },
  {
@@ -656,8 +656,8 @@ export const FAQ_ITEMS = [
  en: 'What is the advantage of the MedTech track with Leumit?',
  },
  answer: {
- he: 'מסלול ה-MedTech בשיתוף לאומית מספק יתרונות בלעדיים: גישה לדאטה רפואי אנונימי של מאות אלפי מבוטחים, אפשרות לפיילוטים קליניים במרפאות, התייעצות עם רופאים ומומחים, הכוונה רגולטורית (CE, משרד הבריאות) ואמינות מוגברת מול משקיעים.',
- en: 'The MedTech track with Leumit provides exclusive advantages: access to anonymized medical data from hundreds of thousands of patients, clinical pilot opportunities in clinics, consultation with physicians and experts, regulatory guidance (CE, Ministry of Health), and enhanced credibility with investors.',
+ he: 'מסלול ה-MedTech בשיתוף לאומית מספק יתרונות: גישה לדאטה רפואי אנונימי של מאות אלפי מבוטחים, אפשרות לפיילוטים קליניים במרפאות, התייעצות עם רופאים ומומחים, הכוונה רגולטורית (CE, משרד הבריאות) ואמינות מוגברת מול משקיעים.',
+ en: 'The MedTech track with Leumit provides advantages: access to anonymized medical data from hundreds of thousands of patients, clinical pilot opportunities in clinics, consultation with physicians and experts, regulatory guidance (CE, Ministry of Health), and enhanced credibility with investors.',
  },
  },
  {

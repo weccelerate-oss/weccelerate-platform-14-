@@ -37,7 +37,7 @@ export const pressHe: Record<string, string> = {
 
   // Per-mention titles
   'press.item.leumit-partnership.title':
-    'שותפות אסטרטגית בלעדית עם לאומית שירותי בריאות למסלול MedTech',
+    'שותפות אסטרטגית עם לאומית שירותי בריאות למסלול MedTech',
   'press.item.iia-recognition.title':
     'הכרה של רשות החדשנות הישראלית כחברת מו"פ',
   'press.item.snc-member.title': 'חברות ב-Start-Up Nation Central',
@@ -54,7 +54,7 @@ export const pressHe: Record<string, string> = {
 
   // Per-mention excerpts
   'press.item.leumit-partnership.excerpt':
-    'שותפות בלעדית עם לאומית שירותי בריאות למסלול MedTech: גישה לדאטה רפואי אנונימי של מאגר נתונים קליני בשותפות לאומית, פיילוטים קליניים במרפאות, ותמיכה רגולטורית.',
+    'שותפות אסטרטגית עם לאומית שירותי בריאות למסלול MedTech: גישה לדאטה רפואי אנונימי של מאגר נתונים קליני בשותפות לאומית, פיילוטים קליניים במרפאות, ותמיכה רגולטורית.',
   'press.item.iia-recognition.excerpt':
     'WeCcelerate מוכרת על ידי רשות החדשנות הישראלית כחברת מחקר ופיתוח.',
   'press.item.snc-member.excerpt':
@@ -102,7 +102,7 @@ export const pressEn: Record<string, string> = {
 
   // Per-mention titles
   'press.item.leumit-partnership.title':
-    'Exclusive strategic partnership with Leumit Health Services for the MedTech track',
+    'Strategic partnership with Leumit Health Services for the MedTech track',
   'press.item.iia-recognition.title':
     'Recognized by the Israel Innovation Authority as an R&D company',
   'press.item.snc-member.title': 'Member of Start-Up Nation Central',
@@ -119,7 +119,7 @@ export const pressEn: Record<string, string> = {
 
   // Per-mention excerpts
   'press.item.leumit-partnership.excerpt':
-    'An exclusive partnership with Leumit Health Services for the MedTech track: access to anonymized medical data from a clinical database in partnership with Leumit, clinical pilots in clinics, and regulatory support.',
+    'A strategic partnership with Leumit Health Services for the MedTech track: access to anonymized medical data from a clinical database in partnership with Leumit, clinical pilots in clinics, and regulatory support.',
   'press.item.iia-recognition.excerpt':
     'WeCcelerate is recognized by the Israel Innovation Authority as a research and development company.',
   'press.item.snc-member.excerpt':

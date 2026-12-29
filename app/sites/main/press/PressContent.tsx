@@ -77,7 +77,8 @@ export default function PressContent() {
                     lang === 'he'
                       ? outlet?.nameHe ?? outlet?.name ?? mention.outlet
                       : outlet?.name ?? mention.outlet;
-                  const dateFormatted = new Date(mention.date).toLocaleDateString(dateLocale, {
+                  // A year-only date ('2022') is shown as the year, not as 1 January.
+                  const dateFormatted = mention.date.length === 4 ? mention.date : new Date(mention.date).toLocaleDateString(dateLocale, {
                     day: 'numeric',
                     month: 'long',
                     year: 'numeric',

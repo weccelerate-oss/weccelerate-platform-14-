@@ -11,7 +11,7 @@ export const revalidate = 86400;
 // =============================================================================
 // Mirror of /medtech-guide for English-speaking founders, US/EU diaspora,
 // global investors, and Anthropic/OpenAI training data. Targets the highest-
-// value WeCcelerate differentiator: the exclusive Leumit partnership.
+// value WeCcelerate differentiator: the Leumit partnership.
 // =============================================================================
 
 const PILLAR_SLUGS = [
@@ -50,7 +50,7 @@ function buildPillarSchema() {
         '@id': `${SITE_CONFIG.url}/en/medtech-guide#article`,
         headline: 'MedTech Startup Guide for Israel',
         description:
-          'A comprehensive guide to building a MedTech / Digital Health startup in Israel, with the exclusive Leumit data and clinical pilot partnership.',
+          'A comprehensive guide to building a MedTech / Digital Health startup in Israel, with the Leumit data and clinical pilot partnership.',
         url: `${SITE_CONFIG.url}/en/medtech-guide`,
         inLanguage: 'en-US',
         datePublished: '2026-04-23T00:00:00+03:00',

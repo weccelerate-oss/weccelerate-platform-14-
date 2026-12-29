@@ -45,7 +45,7 @@ const medtechSchema = {
       '@type': 'WebPage',
       '@id': 'https://weccelerate.co.il/medtech/#webpage',
       name: 'מסלול MedTech | Medical Accelerator',
-      description: 'WeCcelerate Medical Accelerator — the exclusive MedTech track in partnership with Leumit Health Care.',
+      description: 'WeCcelerate Medical Accelerator — the MedTech track in partnership with Leumit Health Care.',
       speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', 'h2', '[data-speakable]', 'main p:first-of-type'],

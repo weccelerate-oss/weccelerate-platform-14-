@@ -147,8 +147,8 @@ export const productJourneys: ProductJourney[] = [
     services: ['business-consulting'],
     caseId: 'knotix',
     name: 'KNOTIX',
-    tagline: 'גגון מתקפל לרכב — מתוכנית עסקית ועד אקזיט',
-    taglineEn: 'A folding roof rack — from a business plan to an exit',
+    tagline: 'גגון מתקפל לרכב — מתוכנית עסקית ועד מימון המונים',
+    taglineEn: 'A folding roof rack — from a business plan to crowdfunding',
     stages: [
       {
         label: 'תוכנית',
@@ -182,13 +182,13 @@ export const productJourneys: ProductJourney[] = [
         image: '/images/cases/success1a.png',
       },
       {
-        label: 'אקזיט',
-        labelEn: 'Exit',
-        title: 'אקזיט',
-        titleEn: 'An exit',
-        text: 'החברה נמכרה לחברה גדולה ומוכרת בתחום הרכב. זו הנקודה שאליה תוכנית עסקית טובה אמורה להוביל — לא למסמך יפה, אלא לקונה.',
+        label: 'סרטון',
+        labelEn: 'Video',
+        title: 'סרטון הקמפיין',
+        titleEn: 'The campaign video',
+        text: 'הסרטון שהציג את הגגון לתומכים בקמפיין.',
         textEn:
-          'The company was acquired by a large, well-known automotive company. That is where a good business plan is supposed to lead — not to a pretty document, but to a buyer.',
+          'The video that presented the rack to campaign backers.',
         videoId: 'PTAJmcPl0Tw',
       },
     ],

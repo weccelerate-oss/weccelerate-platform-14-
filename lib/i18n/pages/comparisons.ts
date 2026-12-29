@@ -52,7 +52,7 @@ export const comparisonsHe: Record<string, string> = {
   'comparisons.8200-eisp.strength':
     'רשת בוגרי 8200 — אחת הרשתות החזקות ביותר בעולם הסייבר.',
   'comparisons.8200-eisp.advantage':
-    'WeCcelerate פתוח לכל יזם ללא קשר לרקע, מתפקד כ-Venture Builder מלא עם צוות אופרטיבי, ומתמחה ב-MedTech דרך השותפות הבלעדית עם לאומית.',
+    'WeCcelerate פתוח לכל יזם ללא קשר לרקע, מתפקד כ-Venture Builder מלא עם צוות אופרטיבי, ומתמחה ב-MedTech דרך השותפות האסטרטגית עם לאומית.',
 
   // The Junction
   'comparisons.the-junction.what':
@@ -63,7 +63,7 @@ export const comparisonsHe: Record<string, string> = {
   'comparisons.the-junction.strength':
     'מפותח ע"י VC, חיבור ישיר ל-F2 Capital כמשקיע פוטנציאלי.',
   'comparisons.the-junction.advantage':
-    'WeCcelerate מספקת מעורבות אופרטיבית עמוקה בהרבה — צוות פיתוח מלא, ייעוץ עסקי, מסלול MedTech בלעדי. The Junction = מנטורינג; WeCcelerate = co-founding.',
+    'WeCcelerate מספקת מעורבות אופרטיבית עמוקה בהרבה — צוות פיתוח מלא, ייעוץ עסקי, מסלול MedTech בשיתוף לאומית. The Junction = מנטורינג; WeCcelerate = co-founding.',
 
   // MassChallenge Israel
   'comparisons.masschallenge-israel.what':
@@ -183,7 +183,7 @@ export const comparisonsEn: Record<string, string> = {
   'comparisons.8200-eisp.strength':
     'The 8200 alumni network — one of the strongest networks in the cyber world.',
   'comparisons.8200-eisp.advantage':
-    'WeCcelerate is open to any founder regardless of background, operates as a full Venture Builder with an operational team, and specializes in MedTech through its exclusive partnership with Leumit.',
+    'WeCcelerate is open to any founder regardless of background, operates as a full Venture Builder with an operational team, and specializes in MedTech through its strategic partnership with Leumit.',
 
   // The Junction
   'comparisons.the-junction.what':
@@ -194,7 +194,7 @@ export const comparisonsEn: Record<string, string> = {
   'comparisons.the-junction.strength':
     'VC-developed, with a direct connection to F2 Capital as a potential investor.',
   'comparisons.the-junction.advantage':
-    'WeCcelerate provides far deeper operational involvement — a full development team, business consulting, an exclusive MedTech track. The Junction = mentorship; WeCcelerate = co-founding.',
+    'WeCcelerate provides far deeper operational involvement — a full development team, business consulting, a MedTech track with Leumit. The Junction = mentorship; WeCcelerate = co-founding.',
 
   // MassChallenge Israel
   'comparisons.masschallenge-israel.what':

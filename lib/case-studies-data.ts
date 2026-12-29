@@ -69,8 +69,8 @@ export const caseStudies: CaseStudy[] = [
       'ליווינו את היזמים משלב הרעיון הראשוני, דרך בניית תוכנית עסקית מקיפה ופיתוח המוצר, ועד להצלחה מרשימה בשתי פלטפורמות גיוס המונים מובילות.',
     processEn:
       'We accompanied the founders from the initial idea, through a full business plan and product development, to a standout result on two leading crowdfunding platforms.',
-    highlight: 'אקזיט: החברה נמכרה לחברה גדולה בתחום הרכב',
-    highlightEn: 'An exit: acquired by a major automotive company',
+    highlight: 'שני קמפיינים של מימון המונים: Kickstarter ו-Indiegogo',
+    highlightEn: 'Two crowdfunding campaigns: Kickstarter and Indiegogo',
     videoId: 'PTAJmcPl0Tw',
     images: [
       '/images/cases/success1b.png',

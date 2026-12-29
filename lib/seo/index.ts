@@ -91,12 +91,12 @@ export const BRAND = {
  en: 'WeCcelerate is a leading Venture Builder in Tel Aviv & Jerusalem, specializing in MedTech, AI, and IP strategy for startups. Partnered with Leumit Health Care.',
  },
  medium: {
- he: 'וויסלרייט (WeCcelerate) היא Venture Builder ישראלי בתל אביב וירושלים. אנו מתמחים ב-MedTech, בינה מלאכותית ואסטרטגיית IP, עם שותפות בלעדית עם לאומית שירותי בריאות.',
+ he: 'וויסלרייט (WeCcelerate) היא Venture Builder ישראלי בתל אביב וירושלים. אנו מתמחים ב-MedTech, בינה מלאכותית ואסטרטגיית IP, עם שותפות אסטרטגית עם לאומית שירותי בריאות.',
  en: 'WeCcelerate is an Israeli Venture Builder in Tel Aviv & Jerusalem. We specialize in MedTech, AI, and IP strategy, with an strategic partnership with Leumit Health Care.',
  },
  long: {
- he: 'וויסלרייט הוא - Venture Builder ישראלי, הפועל מתל אביב וירושלים. אנו מלווים יזמים מהרעיון לשוק בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator בלעדי עם גישה לדאטה רפואי, פיילוטים קליניים, הכוונה רגולטורית ותמיכה בוועדת הלסינקי.',
- en: 'WeCcelerate is an Israeli Venture Builder, operating from Tel Aviv and Jerusalem. We guide entrepreneurs from idea to market across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates an exclusive Medical Accelerator track with access to medical data, clinical pilots, and regulatory support.',
+ he: 'וויסלרייט הוא - Venture Builder ישראלי, הפועל מתל אביב וירושלים. אנו מלווים יזמים מהרעיון לשוק בתחומי MedTech, בינה מלאכותית וטכנולוגיה עמוקה. השותפות האסטרטגית שלנו עם לאומית שירותי בריאות יוצרת מסלול Medical Accelerator עם גישה לדאטה רפואי, פיילוטים קליניים, הכוונה רגולטורית ותמיכה בוועדת הלסינקי.',
+ en: 'WeCcelerate is an Israeli Venture Builder, operating from Tel Aviv and Jerusalem. We guide entrepreneurs from idea to market across MedTech, AI, and deep-tech sectors. Our strategic partnership with Leumit Health Care creates a Medical Accelerator track with access to medical data, clinical pilots, and regulatory support.',
  },
  },
 } as const;

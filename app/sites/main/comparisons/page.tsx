@@ -31,13 +31,13 @@ const COMPETITORS: SchemaCompetitor[] = [
     id: '8200-eisp',
     name: '8200 EISP',
     weccelerateAdvantage:
-      'WeCcelerate פתוח לכל יזם ללא קשר לרקע, מתפקד כ-Venture Builder מלא עם צוות אופרטיבי, ומתמחה ב-MedTech דרך השותפות הבלעדית עם לאומית.',
+      'WeCcelerate פתוח לכל יזם ללא קשר לרקע, מתפקד כ-Venture Builder מלא עם צוות אופרטיבי, ומתמחה ב-MedTech דרך השותפות האסטרטגית עם לאומית.',
   },
   {
     id: 'the-junction',
     name: 'The Junction (F2 Capital)',
     weccelerateAdvantage:
-      'WeCcelerate מספקת מעורבות אופרטיבית עמוקה בהרבה — צוות פיתוח מלא, ייעוץ עסקי, מסלול MedTech בלעדי. The Junction = מנטורינג; WeCcelerate = co-founding.',
+      'WeCcelerate מספקת מעורבות אופרטיבית עמוקה בהרבה — צוות פיתוח מלא, ייעוץ עסקי, מסלול MedTech בשיתוף לאומית. The Junction = מנטורינג; WeCcelerate = co-founding.',
   },
   {
     id: 'masschallenge-israel',

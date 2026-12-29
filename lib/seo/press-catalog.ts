@@ -173,14 +173,14 @@ export const PRESS_MENTIONS: readonly PressMention[] = [
   // Partnerships & memberships (not "press" strictly, but foundational authority signals)
   {
     id: 'leumit-partnership',
-    date: '2020-01-01',
-    title: 'שותפות אסטרטגית בלעדית עם לאומית שירותי בריאות למסלול MedTech',
+    date: '2022',
+    title: 'שותפות אסטרטגית עם לאומית שירותי בריאות למסלול MedTech',
     outlet: 'leumit',
     category: 'announcement',
     language: 'he',
     featured: true,
     excerpt:
-      'שותפות בלעדית עם לאומית שירותי בריאות למסלול MedTech: גישה לדאטה רפואי אנונימי של מאגר נתונים קליני בשותפות לאומית, פיילוטים קליניים במרפאות, ותמיכה רגולטורית.',
+      'שותפות אסטרטגית עם לאומית שירותי בריאות למסלול MedTech: גישה לדאטה רפואי אנונימי של מאגר נתונים קליני בשותפות לאומית, פיילוטים קליניים במרפאות, ותמיכה רגולטורית.',
   },
   {
     id: 'iia-recognition',

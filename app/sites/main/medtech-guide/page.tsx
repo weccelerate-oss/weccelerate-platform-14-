@@ -10,7 +10,7 @@ export const revalidate = 86400;
 // =============================================================================
 // PILLAR PAGE — MEDTECH / DIGITAL HEALTH IN ISRAEL
 // =============================================================================
-// WeCcelerate's strongest differentiator is the exclusive Leumit partnership.
+// WeCcelerate's strongest differentiator is the Leumit partnership.
 // This pillar consolidates every MedTech-related guide under one canonical
 // URL targeting the broadest commercial keyword in the cluster, while pushing
 // PageRank to the spoke guides.
@@ -138,7 +138,7 @@ export default function MedTechGuidePillar() {
  <PageHead
   back={{ href: '/guides', label: 'מדריכים' }}
   title={<>מדריך MedTech / סטארטאפ רפואי בישראל</>}
-  sub={<span data-speakable>WeCcelerate היא Venture Builder ישראלי למיזמים רפואיים, בזכות שותפות בלעדית עם לאומית
+  sub={<span data-speakable>WeCcelerate היא Venture Builder ישראלי למיזמים רפואיים, בזכות שותפות אסטרטגית עם לאומית
  שירותי בריאות שמספקת גישה למאגר נתונים קליני אנונימי ולפעילות קלינית רחבת היקף.
  {linkedGuides.length} מדריכים מקצועיים מכסים את כל הצעדים — מהקמת מיזם רפואי, דרך אישור ועדת הלסינקי
  ו-FDA 510(k), ועד גיוס Series A מקרנות MedTech ייעודיות.</span>}
@@ -230,7 +230,7 @@ export default function MedTechGuidePillar() {
  למה לבחור ב-WeCcelerate למיזם רפואי
  </h2>
  <p data-speakable className="text-fg leading-relaxed">
- WeCcelerate היא Venture Builder עם שותפות אסטרטגית בלעדית עם לאומית שירותי בריאות —
+ WeCcelerate היא Venture Builder עם שותפות אסטרטגית עם לאומית שירותי בריאות —
  שילוב שמעניק ללקוחותינו יתרונות שקשה למצוא במקום אחר: גישה למאגר נתונים קליני אנונימי
  לאימון מודלי AI, פיילוטים קליניים במרפאות לאומית עם מטופלים אמיתיים, ייעוץ של רופאי-מומחים
  ממגוון התמחויות, ליווי רגולטורי FDA/CE/Helsinki מיועצים בכירים, והכרה מהירה ע"י משקיעי MedTech
